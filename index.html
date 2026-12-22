@@ -181,15 +181,15 @@ input,textarea{font-family:inherit;color:var(--ink)}
 .item.extra .dot{border-style:dotted}
 .linkbtn{border:0;background:none;color:var(--chalk);font-size:16px;font-weight:800;text-decoration:underline;padding:8px 4px;min-height:44px}
 .page.solo{flex:none;width:100%;max-width:none;padding:40px max(70px,calc(50% - 620px));background:var(--paper);display:flex;flex-direction:column;justify-content:center}
-.page.solo .tasks{max-width:none;gap:16px;margin-top:24px}
+.page.solo .tasks{max-width:none;gap:12px;margin-top:20px}
 .page.solo .kicker{font-size:24px}
 .page.solo .title{font-size:84px}
 .page.solo .bar{width:170px;height:12px}
 .page.solo .lead{font-size:27px;max-width:none}
-.page.solo .task{font-size:28px;padding:22px 28px;gap:18px;border-radius:16px}
+.page.solo .task{font-size:28px;padding:17px 28px;gap:18px;border-radius:16px}
 .page.solo .task .tdot{font-size:30px}
 .page.solo .task small{font-size:21px;margin-top:4px}
-.page.solo .bigacts{margin-top:28px}
+.page.solo .bigacts{margin-top:20px}
 .page.solo .btn.big{min-height:84px;font-size:30px;padding:0 44px;border-radius:18px}
 .page.solo .smallacts{gap:30px;margin-top:16px}
 .page.solo .linkbtn{font-size:22px}
@@ -295,6 +295,7 @@ input,textarea{font-family:inherit;color:var(--ink)}
 .tl.self .item .tx small{font-size:14.5px;color:var(--ink2)}
 .tl.self .item .dot{width:32px;height:32px;font-size:15px}
 .tl.self .lesson span{font-size:22px}
+.credit{margin-top:8px;padding-top:6px;border-top:1px solid var(--line-b);font-size:21px;font-weight:700;color:var(--ink2)}
 </style>
 <script>
 /* 根號：把文字裡的 √8、√(k²×a) 換成「勾＋上橫線一筆連成」的根號。
@@ -936,6 +937,7 @@ function renderSimpleMap(){
         <button class="btn big" id="mGo">${started?'繼續上次學習 →':'開始今天的任務 →'}</button>
       </div>
       <div class="smallacts"><button class="linkbtn" id="mProg">我的進度 ▸</button><button class="linkbtn" id="mFull">看完整學習地圖（自由選關）</button><button class="linkbtn" id="mFinal">最後挑戰</button></div>
+      <div class="credit">本內容參考來源：盧昭雯老師補強課程教案與蘇漢哲老師互動式網頁發想。</div>
     </div>
     </div>`;
   $('mGo').onclick=()=>{ if(!started && todo.length) openItem(todo[0]); else continueLearning(); };
