@@ -117,6 +117,11 @@ input,textarea{font-family:inherit;color:var(--ink)}
 #toast p{font-size:17px;font-weight:700;line-height:1.6}
 #toast .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
 .portrait #toast{bottom:170px;left:40px;right:40px;width:auto}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.choice .ch{display:flex;flex-direction:column;gap:8px;text-align:left;border:2px solid var(--ink);background:var(--ink);color:#fff;border-radius:14px;padding:20px 20px;min-height:150px;cursor:pointer}
+.choice .ch b{font-family:var(--f-display);font-size:28px;font-weight:900}
+.choice .ch span{font-size:17px;font-weight:700;line-height:1.55;opacity:.92}
+.choice .ch.alt{background:#fff;color:var(--ink)}
 .btn{min-height:48px;padding:0 20px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-size:17px;font-weight:800}
 .btn.alt{background:#fff;color:var(--ink)}
 .btn.rust{background:var(--rust);border-color:var(--rust)}
@@ -1029,18 +1034,29 @@ function switchUser(u){
   closeFrames(); W={i:0,s:null,tried:{}}; F={i:0,tries:0,first:[],shown:false,fb:''};
   save(); show('map');
 }
-function loginModal(){
-  const u=G.user||{};
-  modal(`<h2>${G.user?'換人':'請先登入'}</h2><p>登入後，老師可以看到你在四站的進度。每個人的進度分開保存。只是自己練習，可以選「自學模式」。</p>
+function loginModal(step){
+  if(step!=='form'){
+    modal(`<h2>${G.user?'換人':'今天要怎麼使用？'}</h2><p>請選一種。</p>
+      <div class="choice">
+        <button class="ch" id="lgClass"><b>在課堂上</b><span>輸入班級、座號，老師看得到你的進度。</span></button>
+        <button class="ch alt" id="lgSkip"><b>自己練習</b><span>不必輸入，進度只存在這台裝置。</span></button>
+      </div>`,()=>{
+      $('lgClass').onclick=()=>loginModal('form');
+      $('lgSkip').onclick=()=>{ closeModal(); if(G.user) switchUser(null); else { G.seen=true; save(); renderTop(); } };
+    });
+    return;
+  }
+  modal(`<h2>輸入班級和座號</h2><p>每個人的進度分開保存，老師看得到你在四站的進度。</p>
     <label>班級（例：801）</label><input id="lgCls" inputmode="numeric" value="">
     <label>座號</label><input id="lgSeat" inputmode="numeric" value="">
     <label>姓名（可不填）</label><input id="lgName" value="">
     <div class="err" id="lgErr"></div>
-    <div class="acts"><button class="btn alt" id="lgSkip">自學模式</button><button class="btn" id="lgGo">開始</button></div>`,()=>{
-    $('lgSkip').onclick=()=>{ closeModal(); if(G.user) switchUser(null); else { G.seen=true; save(); renderTop(); } };
+    <div class="acts"><button class="btn alt" id="lgBack">← 上一步</button><button class="btn" id="lgGo">開始</button></div>`,()=>{
+    $('lgBack').onclick=()=>loginModal();
     $('lgGo').onclick=()=>{ const cls=$('lgCls').value.trim(), seat=String(+$('lgSeat').value.trim()), name=$('lgName').value.trim().slice(0,12);
       if(!/^\d{1,4}$/.test(cls)||!/^\d{1,2}$/.test(seat)){ $('lgErr').textContent='請輸入班級（數字）與座號（1～2 位數字）。'; return; }
       closeModal(); switchUser({cls,seat,name}); RT.log({st:'',lv:'',type:'login'}); flush(); };
+    setTimeout(()=>$('lgCls')&&$('lgCls').focus(),50);
   });
 }
 
