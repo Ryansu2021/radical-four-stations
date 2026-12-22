@@ -122,6 +122,8 @@ input,textarea{font-family:inherit;color:var(--ink)}
 .choice .ch b{font-family:var(--f-display);font-size:28px;font-weight:900}
 .choice .ch span{font-size:17px;font-weight:700;line-height:1.55;opacity:.92}
 .choice .ch.alt{background:#fff;color:var(--ink)}
+.wcmp{margin-top:10px;font-size:24px;font-weight:900;line-height:1.7;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 16px;display:inline-block}
+.wcmp b{color:var(--teal)}
 .btn{min-height:48px;padding:0 20px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-size:17px;font-weight:800}
 .btn.alt{background:#fff;color:var(--ink)}
 .btn.rust{background:var(--rust);border-color:var(--rust)}
@@ -875,10 +877,26 @@ function renderSimpleMap(){
 const WARM=[9,16,4,2];
 let W={i:0,s:null,tried:{}};
 function renderWarm(){
-  const A=WARM[W.i], s=W.s, cell=46, n=6, ox=40, oy=30;
-  let g=`<svg viewBox="0 0 ${n*cell+80} ${n*cell+60}" class="wsvg">`;
+  const A=WARM[W.i], s=W.s, two=A===2, cell=two?96:46, n=two?3:6, ox=40, oy=30;
+  let g=`<svg viewBox="0 0 ${n*cell+(two?200:80)} ${n*cell+(two?110:60)}" class="wsvg">`;
   for(let i=0;i<=n;i++){ g+=`<line x1="${ox+i*cell}" y1="${oy}" x2="${ox+i*cell}" y2="${oy+n*cell}" stroke="#e3e1da"/><line x1="${ox}" y1="${oy+i*cell}" x2="${ox+n*cell}" y2="${oy+i*cell}" stroke="#e3e1da"/>`; }
-  if(s){ const sq=s*s, c= sq===A?'#127369':(sq<A?'#3d6fb0':'#b4532f');
+  const twoDone = two && W.tried[1] && W.tried[2];
+  if(two){
+    /* 面積 2：試過的正方形都留在圖上，從同一個角疊放，直接比大小 */
+    const sqs=[1,2,3].filter(v=>W.tried[v]).map(v=>({v,side:v,c:v===1?'#3d6fb0':(v===2?'#b4532f':'#7a3017'),lab:'面積 '+v*v,dash:''}));
+    if(twoDone) sqs.push({v:'r',side:Math.SQRT2,c:'#127369',lab:'面積 2',dash:'9 6'});
+    const mx=Math.max(0,...sqs.map(q=>q.side)), lx=ox+mx*cell+34;
+    sqs.sort((a,b)=>b.side-a.side).forEach(q=>{ const w=q.side*cell, y=oy+n*cell-w;
+      g+=`<rect x="${ox}" y="${y}" width="${w}" height="${w}" fill="${q.c}" fill-opacity="${q.v==='r'?.22:.10}" stroke="${q.c}" stroke-width="${q.v==='r'?5:4}" ${q.dash?`stroke-dasharray="${q.dash}"`:''}/>`; });
+    sqs.forEach(q=>{ const w=q.side*cell, y=oy+n*cell-w;
+      g+=`<circle cx="${ox+w}" cy="${y}" r="5" fill="${q.c}"/><line x1="${ox+w}" y1="${y}" x2="${lx-6}" y2="${y}" stroke="${q.c}" stroke-width="2" stroke-dasharray="3 4"/>`;
+      g+=`<text x="${lx}" y="${y+8}" font-size="22" font-weight="900" fill="${q.c}">${q.lab}</text>`; });
+    /* 底邊尺：0、1、√2、2、3 */
+    const yb=oy+n*cell;
+    [0,1,2,3].forEach(t=>{ g+=`<line x1="${ox+t*cell}" y1="${yb}" x2="${ox+t*cell}" y2="${yb+10}" stroke="#6f7486" stroke-width="2"/><text x="${ox+t*cell}" y="${yb+32}" text-anchor="middle" font-size="20" font-weight="800" fill="#4f5668">${t}</text>`; });
+    if(twoDone){ const xr=ox+Math.SQRT2*cell; g+=`<line x1="${xr}" y1="${yb-6}" x2="${xr}" y2="${yb+14}" stroke="#127369" stroke-width="4"/><text x="${xr}" y="${yb+56}" text-anchor="middle" font-size="22" font-weight="900" fill="#127369">√2</text>`; }
+  }
+  if(s && !two){ const sq=s*s, c= sq===A?'#127369':(sq<A?'#3d6fb0':'#b4532f');
     g+=`<rect x="${ox}" y="${oy+(n-s)*cell}" width="${s*cell}" height="${s*cell}" fill="${c}" fill-opacity=".18" stroke="${c}" stroke-width="4"/>`;
     g+=`<text x="${ox+s*cell/2}" y="${oy+(n-s)*cell+s*cell/2+8}" text-anchor="middle" font-size="24" font-weight="900" fill="${c}">面積 ${sq}</text>`;
     g+=`<text x="${ox+s*cell/2}" y="${oy+n*cell+30}" text-anchor="middle" font-size="20" font-weight="800" fill="${c}">邊長 ${s}</text>`; }
@@ -887,16 +905,15 @@ function renderWarm(){
   if(s){ const sq=s*s;
     if(sq===A) msg=`<div class="wfb ok">✔ ${s} × ${s} = ${A}，面積 ${A} 的正方形，邊長是 ${s}。</div>`;
     else msg=`<div class="wfb ${sq<A?'lo':'hi'}">${s} × ${s} = ${sq}，${sq<A?'比':'比'} ${A} ${sq<A?'小':'大'}。</div>`; }
-  const twoDone = A===2 && W.tried[1] && W.tried[2];
-  if(twoDone) msg+=`<div class="wfb ok">邊長 1 太小（面積 1），邊長 2 太大（面積 4）。面積 2 的正方形，邊長介於 1 和 2 之間，<b>沒有整數</b>。我們把這個數寫成 <b>√2</b>：√2 × √2 = 2，√2 ≈ 1.414。</div>`;
+  if(twoDone) msg+=`<div class="wfb ok">邊長 1 太小（面積 1），邊長 2 太大（面積 4）。面積 2 的正方形，邊長介於 1 和 2 之間，<b>沒有整數</b>。我們把這個數寫成 <b>√2</b>：√2 × √2 = 2，√2 ≈ 1.414。</div><div class="wcmp">面積　1 &lt; <b>2</b> &lt; 4<br>邊長　1 &lt; <b>√2</b> &lt; 2</div>`;
   const ok = s && s*s===A;
   $('vWarm').innerHTML=`<div class="page l"><div class="kicker">暖身 ${W.i+1} / ${WARM.length}</div>
       <div class="title" style="font-size:44px">面積 ${A} 的正方形，邊長是多少？</div><div class="bar"></div>
       <p class="lead">點下面的邊長，左下角會畫出那個大小的正方形。找找看哪個邊長剛好拼出面積 ${A}。</p>
-      <div class="wbtns">${[1,2,3,4,5].map(v=>`<button class="wb ${s===v?'on':''}" data-v="${v}">邊長 ${v}</button>`).join('')}</div>
+      <div class="wbtns">${(two?[1,2,3]:[1,2,3,4,5]).map(v=>`<button class="wb ${s===v?'on':''}" data-v="${v}">邊長 ${v}</button>`).join('')}</div>
       ${msg}
       <div class="bigacts">${ok&&W.i<3?`<button class="btn big" id="wNext">下一題 →</button>`:''}${twoDone?`<button class="btn big" id="wEnd">我知道了，去拼面積 8 →</button>`:''}</div>
-    </div><div class="page r wr">${g}<p class="lead" style="text-align:center">${A===2?'試試邊長 1 和邊長 2，再比一比。':'一小格的面積是 1。'}</p></div>`;
+    </div><div class="page r wr">${g}<p class="lead" style="text-align:center">${two?(twoDone?'正方形都疊在同一個角：面積 2 夾在面積 1 和面積 4 中間，邊長也夾在 1 和 2 中間。':'試過的正方形會留在圖上。試試邊長 1 和邊長 2，再比一比。'):'一小格的面積是 1。'}</p></div>`;
   $('vWarm').querySelectorAll('.wb').forEach(b=>b.onclick=()=>{ W.s=+b.dataset.v; if(A===2) W.tried[W.s]=true; RT.log({st:'暖',lv:A,type:'answer',ok:W.s*W.s===A?1:(A===2?'':0),detail:'邊長'+W.s}); renderWarm(); });
   if($('wNext')) $('wNext').onclick=()=>{ W.i++; W.s=null; renderWarm(); };
   if($('wEnd')) $('wEnd').onclick=()=>{ G.warm=Date.now(); save(); RT.log({st:'暖',lv:'',type:'done',ok:1,detail:'warm'}); W={i:0,s:null,tried:{}}; openStation('blk',0); };
