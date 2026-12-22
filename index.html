@@ -297,66 +297,221 @@ input,textarea{font-family:inherit;color:var(--ink)}
 .tl.self .lesson span{font-size:22px}
 .credit{margin-top:8px;padding-top:6px;border-top:1px solid var(--line-b);font-size:21px;font-weight:700;color:var(--ink2)}
 
-/* 自學首頁 */
-.home .page{display:flex;flex-direction:column;min-height:0}
-.home-l{padding:28px 48px 20px!important}
-.home-l .title{font-size:52px;margin:2px 0 0;white-space:nowrap}
-.home-l .hq{flex:1 1 auto;min-height:120px;display:flex;justify-content:center;align-items:center;margin:4px 0}
-.home-l .hq svg{height:100%;max-height:380px;width:auto;max-width:100%}
-.hgoal{font-size:22px;font-weight:700;color:var(--ink2);line-height:1.5;margin:4px 0 12px}
-.hgoal b{color:var(--teal)}
-.home-l .btn.big{align-self:flex-start;font-size:24px;padding:14px 30px}
-.home-l .smallacts{margin-top:10px;align-items:center;gap:14px}
-.home-l .selfhint{font-size:15px;color:var(--ink3);font-weight:700}
-.home-l .credit{font-size:16px}
-.home-r{padding:22px 34px 18px!important;gap:6px}
-.hrow-lab{font-size:17px;font-weight:900;color:var(--ink2);margin-top:2px}
-.hrow{flex:1 1 0;min-height:0;display:flex;align-items:stretch;gap:10px}
-.hcard{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px;text-align:left}
-.hcard:hover{border-color:var(--c)}
-.hcard.hi{border:3px solid var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 18%,transparent)}
-.hcard.pulse{animation:hpulse .5s 3}
-@keyframes hpulse{50%{transform:scale(1.03)}}
-.hcard .pic{flex:1 1 auto;min-height:0;max-height:150px;width:100%;display:flex;justify-content:center}
-.hcard .pic svg{height:100%;width:auto;max-width:100%}
-.hcard .txt{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;min-width:0}
-.hcard .no{display:none;color:#fff;font-weight:900;font-size:14px;border-radius:5px;padding:1px 8px}
-.hcard b{font-family:var(--f-display);font-size:26px;font-weight:900;line-height:1.2}
-.hcard em{font-style:normal;font-size:18px;font-weight:800;color:var(--ink2);line-height:1.3}
-.hcard .dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-top:3px}
-.hcard .dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--c);background:#fff}
-.hcard .dots i.on{background:var(--c)}
-.hcard .tag{position:absolute;top:-11px;right:12px;background:var(--c);color:#fff;font-size:13px;font-weight:900;border-radius:20px;padding:2px 10px}
-.hcard .tag.ok{background:var(--teal)}
-.hcard.sdone:not(.hi){opacity:.85}
-.harrow,.hgap{flex:0 0 auto;width:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:var(--ink3);gap:4px}
-.hgap{font-size:0}
-.bchip{border:1.5px dashed #b4532f;background:#fff7f2;color:#7a3017;font-size:14px;font-weight:800;border-radius:8px;padding:3px 7px;line-height:1.3;max-width:100%}
-.bchip.done{border-style:solid;background:#eaf6f0;border-color:#3f8f6b;color:#0d4f48}
-.harrow .bchip,.hgap .bchip{white-space:normal;text-align:center}
-.hmid{display:flex;justify-content:center}
-.hfinal{display:flex;align-items:center;gap:12px;justify-content:flex-end;margin-top:4px}
-.hstar{flex:1;max-width:520px;border:2.5px solid #1c2130;background:#fff;border-radius:12px;font-size:20px;font-weight:900;padding:9px 16px}
-.hstar.hi{background:#1c2130;color:#fff}
-.hstar.sdone{border-color:var(--teal);color:var(--teal)}
-.hd-top{display:flex;align-items:center;gap:16px}
-.hd-name{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:28px;font-weight:900}
-.hd-name .no{color:#fff;font-size:16px;border-radius:6px;padding:2px 10px;font-family:inherit}
-.hd-body{flex:1;min-height:0;display:flex;gap:18px;align-items:stretch;margin-top:10px}
-.hd-pic{flex:0 0 auto;width:150px;display:flex;align-items:flex-start}
+/* ===== 自學首頁 v2：極光亮色 ===== */
+.aurora{--ai:#1B1B3A;--ai2:#4A4F72;--ai3:#7A7FA3;--glass:rgba(255,255,255,.66);--gl-b:rgba(255,255,255,.95);--fs:1}
+.aurora.bigtxt{--fs:1.16}
+.aurora #stage{background:radial-gradient(55% 55% at 6% 8%,rgba(110,231,210,.55),transparent 70%),radial-gradient(45% 55% at 96% 6%,rgba(186,170,255,.6),transparent 70%),radial-gradient(60% 60% at 72% 104%,rgba(255,196,170,.55),transparent 70%),radial-gradient(40% 40% at 30% 100%,rgba(147,197,253,.45),transparent 70%),#F2F4FB}
+.aurora #book{background:transparent;box-shadow:none;border-radius:0}
+.aurora #corner{display:none}
+.aurora #top .brand{font-family:var(--f-body);color:var(--ai)}
+.aurora #top .brand b{background:linear-gradient(90deg,#0FA39A,#6366F1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.aurora .pill{background:var(--glass);border-color:var(--gl-b);color:var(--ai2);backdrop-filter:blur(10px)}
+.aurora .pill.ok{background:linear-gradient(90deg,#0FA39A,#6366F1);border-color:transparent;color:#fff}
+.aurora #tools{background:var(--glass);border-color:var(--gl-b);backdrop-filter:blur(14px);box-shadow:0 14px 34px -16px rgba(70,60,160,.45)}
+.aurora #tPrev,.aurora #tNext,.aurora #tStx{display:none}
+.spread.home2{display:grid;grid-template-columns:minmax(440px,34%) 1fr;gap:26px;padding:14px 22px 12px}
+.portrait .spread.home2{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:18px;padding:12px 20px}
+.home2 .page{padding:0!important;background:none!important;display:flex;flex-direction:column;min-height:0;min-width:0;color:var(--ai)}
+.home2 .hero{background:var(--glass)!important;border:1.5px solid var(--gl-b);backdrop-filter:blur(18px);border-radius:32px;padding:30px 36px 20px!important;box-shadow:0 30px 60px -36px rgba(70,60,160,.5)}
+.hk{align-self:flex-start;font-size:calc(var(--fs)*17px);font-weight:900;letter-spacing:2px;color:#fff;background:linear-gradient(90deg,#0FA39A,#6366F1);border-radius:99px;padding:4px 16px}
+.ht{font-size:calc(var(--fs)*58px);font-weight:900;line-height:1.15;margin:12px 0 0;letter-spacing:1px;white-space:nowrap}
+.ht span{background:linear-gradient(90deg,#6366F1,#D946EF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hq{flex:1 1 auto;min-height:110px;display:flex;justify-content:center;align-items:center;margin:6px 0}
+.hq svg{height:100%;max-height:360px;width:auto;max-width:100%}
+.qpulse{transform-box:fill-box;transform-origin:center;animation:qp 2.4s ease-in-out infinite}
+@keyframes qp{50%{transform:scale(1.08)}}
+.hgoal{font-size:calc(var(--fs)*23px);font-weight:800;color:var(--ai2);line-height:1.5;margin:2px 0 10px}
+.hgoal b{color:#4F46E5}
+.hdiag{font-size:calc(var(--fs)*18px);font-weight:800;color:var(--ai2);margin-bottom:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hdiag b{color:#0F766E}
+.hgo{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.gbtn{border:0;border-radius:20px;background:linear-gradient(100deg,#4F46E5,#0E7490);color:#fff;font-size:calc(var(--fs)*27px);font-weight:900;padding:18px 34px;box-shadow:0 14px 30px -12px rgba(79,70,229,.75),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s}
+.gbtn:hover{transform:translateY(-2px)}
+.gbtn.sm{font-size:20px;padding:0 26px;min-height:52px;border-radius:14px}
+.lnk{border:0;background:none;color:#4F46E5;font-weight:900;font-size:calc(var(--fs)*17px);text-decoration:underline;text-underline-offset:3px;padding:4px 2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:1.5px solid #D9DCF0;background:#fff;border-radius:99px;padding:7px 14px;font-size:calc(var(--fs)*16px);font-weight:800;color:var(--ai2)}
+.chip.on{background:var(--ai);border-color:var(--ai);color:#fff}
+.home2 .credit{margin-top:12px;padding-top:8px;border-top:1px solid #E1E3F2;font-size:calc(var(--fs)*15px);font-weight:700;color:var(--ai3)}
+/* 路線軌道 */
+.tright{position:relative}
+.trk{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:46px 1fr 132px 1fr;grid-template-rows:1fr 58px 1fr 58px auto}
+.trk-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.tr-off{fill:none;stroke:#D4D8EA;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.tr-on{fill:none;stroke:url(#tg);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.tr-glow{fill:none;stroke:url(#tg);stroke-width:14;opacity:.5;filter:url(#tgl)}
+.tr-flow{fill:none;stroke:url(#tg);stroke-width:6;stroke-linecap:round;stroke-dasharray:4 16;animation:flow 1.1s linear infinite}
+.dash{stroke-dasharray:2 12}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.tlab{position:absolute;left:0;width:40px;transform:translateY(-50%);writing-mode:vertical-rl;font-size:calc(var(--fs)*17px);font-weight:900;color:#fff;background:linear-gradient(180deg,#6366F1,#0FA39A);border-radius:99px;padding:14px 0;text-align:center;letter-spacing:3px;display:flex;align-items:center;justify-content:center}
+.tcard{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px 14px 14px;border-radius:28px;background:var(--glass);border:1.5px solid var(--gl-b);backdrop-filter:blur(16px);box-shadow:0 22px 44px -30px rgba(70,60,160,.55);text-align:center;color:var(--ai);transition:transform .15s,box-shadow .15s;z-index:1}
+.tcard:hover{transform:translateY(-3px);box-shadow:0 26px 50px -26px rgba(70,60,160,.6)}
+.tcard.c-blk{grid-area:1/2}.tcard.c-cut{grid-area:1/4}.tcard.c-sq{grid-area:3/2}.tcard.c-pen{grid-area:3/4}
+.tcard.hi{background:#fff;border:3px solid transparent;background-image:linear-gradient(#fff,#fff),linear-gradient(135deg,var(--g1),var(--g2));background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 0 0 7px color-mix(in srgb,var(--g1) 18%,transparent),0 24px 48px -22px color-mix(in srgb,var(--g2) 70%,transparent)}
+.tcard.pulse{animation:hpulse .55s 3}
+@keyframes hpulse{50%{transform:scale(1.04)}}
+.tcard .pic{flex:1 1 auto;min-height:0;width:100%;display:flex;justify-content:center}
+.tcard .pic svg{height:100%;width:auto;max-width:100%;max-height:190px}
+.tcard .tx{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tcard .nm{font-size:calc(var(--fs)*29px);font-weight:900;line-height:1.2;white-space:nowrap}
+.tcard .nm i{font-style:normal;margin-right:8px;background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tcard .tq{font-size:calc(var(--fs)*20px);font-weight:800;color:var(--ai2)}
+.tcard .ring{position:absolute;right:12px;top:12px;width:54px;height:54px}
+.tcard .saytag{position:absolute;left:14px;bottom:10px;font-size:15px}
+.tcard .tag{position:absolute;top:-14px;left:18px;font-size:calc(var(--fs)*15px);font-weight:900;color:#fff;border-radius:99px;padding:4px 14px;background:linear-gradient(90deg,var(--g1),var(--g2));box-shadow:0 6px 14px -6px var(--g2)}
+.tcard .tag.ok{left:auto;right:74px;background:#0F766E;box-shadow:none}
+.tcard.sdone:not(.hi) .pic{opacity:.8}
+.tfinal{grid-area:5/2/6/5;justify-self:center;width:min(560px,90%);border:0;border-radius:20px;padding:12px 20px;font-size:calc(var(--fs)*23px);font-weight:900;color:var(--ai);background:var(--glass);border:1.5px solid var(--gl-b);backdrop-filter:blur(14px);box-shadow:0 16px 34px -22px rgba(70,60,160,.55);z-index:1}
+.tfinal b{background:linear-gradient(135deg,#F59E0B,#E11D48);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tfinal.hi{background:linear-gradient(100deg,#4F46E5,#0E7490);color:#fff;border-color:transparent}
+.tfinal.hi b{color:#FDE68A;-webkit-text-fill-color:#FDE68A}
+.tfinal.sdone{color:#0F766E}
+.bnode{position:absolute;transform:translate(-50%,-50%);z-index:2;display:flex;align-items:center;gap:5px;border-radius:99px;padding:5px 12px;background:#fff;border:2px solid #C7CBEA;font-size:calc(var(--fs)*15px);font-weight:900;color:var(--ai2);box-shadow:0 6px 14px -8px rgba(70,60,160,.5);white-space:nowrap}
+.bnode i{font-style:normal}
+.bnode.s1,.bnode.s2{border-color:#F59E0B;color:#92400E}
+.bnode.s3{background:linear-gradient(90deg,#0FA39A,#6366F1);border-color:transparent;color:#fff}
+/* 動畫圖 */
+.anim .pp{transform-box:fill-box;transform-origin:center;animation:pp 6s infinite both}
+.anim .late{animation:late 6s 1.6s infinite both}
+.anim .draw{stroke-dasharray:100;animation:drw 6s infinite both}
+.anim .sl{animation:sl 6s infinite both}
+.anim .sp{transform-box:fill-box;transform-origin:center;animation:spn 6s infinite both}
+.anim .gl{animation:gl 6s 1.3s infinite both}
+@keyframes pp{0%{transform:scale(0);opacity:0}9%{transform:scale(1.12);opacity:1}14%,86%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+@keyframes late{0%,6%{opacity:0}14%,86%{opacity:1}100%{opacity:0}}
+@keyframes drw{0%{stroke-dashoffset:100;opacity:1}14%,86%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes sl{0%{transform:translate(var(--dx),var(--dy));opacity:0}14%,86%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0);opacity:0}}
+@keyframes spn{0%{transform:rotate(-140deg) scale(.5);opacity:0}14%,86%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes gl{0%,6%{opacity:0;stroke-width:0}16%,86%{opacity:1;stroke-width:6}100%{opacity:0}}
+.calm .anim *,.calm .qpulse,.calm .tr-flow{animation:none!important}
+@media (prefers-reduced-motion:reduce){.anim *,.qpulse,.tr-flow{animation:none!important}}
+/* 站的關卡 */
+.hd{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+.hd-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.hd-name{font-size:calc(var(--fs)*34px);font-weight:900}
+.hd-name i{font-style:normal;margin-right:10px;background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hd-q{font-size:calc(var(--fs)*20px);font-weight:800;color:var(--ai2)}
+.hd-body{flex:1;min-height:0;display:flex;gap:20px}
+.hd-pic{flex:0 0 auto;width:200px;display:flex;align-items:flex-start;background:var(--glass);border-radius:24px;padding:12px}
 .hd-pic svg{width:100%}
-.hd-tiles{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:10px}
-.ltile{position:relative;background:#fff;border:2.5px solid var(--c);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px}
-.ltile .lv{font-size:19px;font-weight:900;color:var(--ink3)}
-.ltile .nm{font-size:36px;font-weight:900;color:var(--ink)}
-.ltile .st{font-size:14px;font-weight:900;color:var(--ink3);min-height:18px}
-.ltile.done{background:var(--c);border-color:var(--c)}
+.hd-tiles{flex:1;display:grid;grid-auto-rows:1fr;gap:12px;min-height:0}
+.ltile{border-radius:22px;background:var(--glass);border:1.5px solid var(--gl-b);backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ai);box-shadow:0 16px 30px -24px rgba(70,60,160,.6)}
+.ltile:hover{transform:translateY(-2px)}
+.ltile .lv{font-size:calc(var(--fs)*19px);font-weight:900;color:var(--ai3)}
+.ltile .nm{font-size:calc(var(--fs)*40px);font-weight:900}
+.ltile .st{font-size:calc(var(--fs)*16px);font-weight:900;min-height:20px;color:var(--ai3)}
+.ltile.done{background:linear-gradient(135deg,var(--g1),var(--g2));border-color:transparent}
 .ltile.done .lv,.ltile.done .nm,.ltile.done .st{color:#fff}
-.hd-foot{display:flex;justify-content:flex-end;margin-top:8px}
-.hd-foot .bchip{font-size:15px;padding:6px 12px}
-.portrait .home-l{flex:0 0 auto!important}
-.portrait .home-l .hq{height:230px;flex:none}
-.portrait .home-r{flex:1}
+.hd-foot{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.hd-foot .chip{font-size:calc(var(--fs)*18px);padding:9px 18px}
+/* 手機 */
+.aurora.phone #top .pill:not(.ok),.aurora.phone #top .brand small{display:none}
+.aurora.phone #book{bottom:76px}
+.aurora.phone #tools{width:auto;bottom:12px}
+.aurora.phone.portrait .spread.home2{padding:8px 10px;gap:12px}
+.aurora.phone .hero{padding:18px 20px 14px!important;border-radius:24px}
+.aurora.phone .ht{font-size:calc(var(--fs)*40px)}
+.aurora.phone.portrait .hq{flex:none;height:150px}
+.aurora.phone .hgoal{font-size:calc(var(--fs)*19px)}
+.aurora.phone .gbtn{font-size:calc(var(--fs)*22px);padding:14px 24px}
+.aurora.phone .chips{gap:6px;margin-top:10px}
+.aurora.phone .chip{font-size:calc(var(--fs)*14px);padding:5px 10px}
+.aurora.phone .home2 .credit{font-size:12px}
+.aurora.phone .trk{grid-template-columns:30px 1fr 74px 1fr;grid-template-rows:1fr 46px 1fr 46px auto}
+.aurora.phone .tlab{width:26px;font-size:13px;padding:8px 0;letter-spacing:1px}
+.aurora.phone .tcard{padding:12px 6px 8px;border-radius:20px}
+.aurora.phone .tcard .nm{font-size:calc(var(--fs)*20px)}
+.aurora.phone .tcard .nm i{margin-right:4px}
+.aurora.phone .tcard .tq{font-size:calc(var(--fs)*14px)}
+.aurora.phone .tcard .ring{width:38px;height:38px;right:6px;top:6px}
+.aurora.phone .tcard .tag{font-size:12px;left:10px;padding:2px 9px;top:-11px}
+.aurora.phone .tcard .tag.ok{right:46px}
+.aurora.phone .bnode{font-size:12px;padding:3px 7px}
+.aurora.phone .tfinal{font-size:calc(var(--fs)*18px);padding:10px 12px}
+.aurora.phone .hd-pic{display:none}
+.aurora.phone .ltile .nm{font-size:28px}
+.aurora.phone.portrait .modal{width:480px;padding:22px 22px}
+.aurora.phone .modal > *{zoom:1}
+.aurora.phone:not(.portrait) .ht{font-size:calc(var(--fs)*40px)}
+/* 說明／診斷／軌跡彈窗 */
+.sayw h2{display:flex;align-items:center;gap:10px}
+.spk{border:1.5px solid var(--line);background:#fff;border-radius:99px;width:38px;height:38px;font-size:18px}
+.sayw .sub{font-size:18px;color:var(--ink2);font-weight:700;margin:6px 0}
+.sback{display:inline-block;margin:2px 0 4px;font-size:16px}
+.smodes{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:8px}
+.smode{border:2px solid #DADDF0;background:#fff;border-radius:18px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;transition:transform .12s}
+.smode:hover{transform:translateY(-2px);border-color:#6366F1}
+.smode i{font-style:normal;font-size:30px;line-height:1.1}
+.smode b{font-size:19px;font-weight:900;color:var(--ink)}
+.smode span{font-size:14px;font-weight:700;color:var(--ink2);line-height:1.35}
+.smode[data-m=frame]{border-color:#F59E0B;background:#FFFBEB}
+.sscale{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--ink3);margin-top:6px;padding:4px 10px;border-radius:99px;background:linear-gradient(90deg,#ECFDF5,#EEF2FF,#FDF4FF)}
+.sfex{font-size:19px;font-weight:800;background:#EEF2FF;border-radius:12px;padding:8px 14px;margin:8px 0;color:#312E81}
+.sfs{font-size:23px;font-weight:800;line-height:2.1;color:var(--ink)}
+.modal input.sf{width:76px;height:50px;font-size:26px;font-weight:900;text-align:center;padding:2px 4px;border:2.5px solid #A5B4FC;border-radius:10px;vertical-align:middle}
+.modal input.sf.bad{border-color:#DC2626;background:#FEF2F2}
+.svoice{display:flex;align-items:center;gap:14px;margin:8px 0}
+.mic{width:66px;height:66px;border-radius:50%;border:0;background:linear-gradient(135deg,#E11D48,#F97316);color:#fff;font-size:30px;box-shadow:0 10px 20px -10px #E11D48;flex:0 0 auto}
+.mic.on{animation:micp 1s infinite}
+@keyframes micp{50%{box-shadow:0 0 0 12px rgba(225,29,72,.18)}}
+#sMicT{font-size:16px;font-weight:800;color:var(--ink2)}
+.modal textarea.stxt{height:120px;font-size:21px;line-height:1.5;font-weight:700}
+.swords{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:15px;font-weight:800;color:var(--ink3)}
+.wchip{border:1.5px solid #C7D2FE;background:#EEF2FF;color:#3730A3;border-radius:99px;padding:3px 12px;font-size:16px;font-weight:800}
+.dtools{display:flex;gap:8px;align-items:center;margin:6px 0}
+.dcol{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #C7CBEA}
+.dcol.on{box-shadow:0 0 0 3px #4F46E5}
+.dbtn{border:1.5px solid #D9DCF0;background:#fff;border-radius:99px;padding:5px 14px;font-size:15px;font-weight:800}
+.dbtn.on{background:var(--ink);color:#fff}
+.scan{width:100%;height:auto;border:2px solid #DADDF0;border-radius:14px;touch-action:none;background:#fff;display:block}
+.modal input.scap{margin-top:8px;font-size:18px}
+.smine{display:flex;gap:12px;align-items:flex-start;margin:8px 0}
+.smine img{width:260px;border:1.5px solid #E1E3F2;border-radius:10px}
+.smine q,.trs q{font-size:19px;font-weight:700;line-height:1.55;background:#fff;border-radius:12px;padding:8px 14px;border:1.5px solid #E1E3F2;quotes:"「" "」"}
+.skeys{display:flex;flex-direction:column;gap:6px}
+.modal label.skey{display:flex;align-items:center;gap:10px;margin:0;font-size:19px;font-weight:800;background:#fff;border:1.5px solid #E1E3F2;border-radius:12px;padding:8px 12px;cursor:pointer}
+.modal label.skey input{width:24px;height:24px;flex:0 0 auto}
+.smodel{margin-top:10px;font-size:17px;font-weight:700}
+.smodel summary{cursor:pointer;color:#4F46E5;font-weight:900}
+.smodel p{margin-top:6px;background:#ECFDF5;border-radius:10px;padding:8px 12px;color:#065F46}
+.dgrow{display:flex;gap:20px;align-items:center}
+.dgpic{width:220px;flex:0 0 auto}
+.dgopts{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dgo{font-size:24px!important;justify-content:center;text-align:center!important;min-height:60px!important}
+.dgin{display:flex;align-items:center;gap:6px;font-size:26px;margin:10px 0}
+.trl{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.trow{background:#fff;border:1.5px solid #E1E3F2;border-radius:14px;padding:8px 14px}
+.trh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.trh b{font-size:19px}
+.trn{color:#fff;font-weight:900;border-radius:8px;padding:1px 9px;font-size:15px}
+.trp{font-size:15px;font-weight:800;color:var(--ink2);background:#F3F4FA;border-radius:99px;padding:2px 10px}
+.trh .lnk{margin-left:auto;font-size:15px}
+.trs{display:flex;align-items:center;gap:10px;margin-top:6px;flex-wrap:wrap}
+.trs img{height:70px;border:1px solid #E1E3F2;border-radius:8px}
+.trs q{font-size:16px;padding:4px 10px}
+.trm{font-size:13px;font-weight:900;color:#fff;background:#6366F1;border-radius:6px;padding:1px 8px}
+.trnone{font-size:15px;color:var(--ink3);font-weight:700}
+.trd{font-size:17px!important;font-weight:800!important;color:var(--ink)!important}
+.modal .opt.bad{border-color:#DC2626;background:#FEF2F2}
+.aurora.phone #tools{flex-wrap:nowrap;width:auto;border-radius:999px}
+.aurora.phone.portrait .hq{height:120px}
+.aurora.phone.portrait .hgoal{font-size:calc(var(--fs)*17px);margin-bottom:6px}
+.aurora.phone.portrait .ht{font-size:calc(var(--fs)*36px);margin-top:8px}
+.aurora.phone .home2 .credit{margin-top:8px;padding-top:4px}
+.aurora.phone.portrait .det .hero .hq,.aurora.phone.portrait .det .hero .hgoal,.aurora.phone.portrait .det .hero .chips,.aurora.phone.portrait .det .hero .credit,.aurora.phone.portrait .det .hero .hdiag,.aurora.phone.portrait .det .hero .hk{display:none}
+.aurora.phone.portrait .det .hero .ht{margin:0 0 8px}
+.aurora.phone .ltile .lv{font-size:15px}.aurora.phone .ltile .st{font-size:13px;min-height:0}
+.aurora.phone .hd-foot .chip{font-size:14px;padding:6px 10px}
+.aurora.phone .hd-name{font-size:26px}
+.aurora.portrait:not(.phone) .hero{display:grid!important;grid-template-columns:1fr 300px;grid-template-rows:auto auto auto auto 1fr auto;column-gap:24px}
+.aurora.portrait:not(.phone) .hero > *{grid-column:1}
+.aurora.portrait:not(.phone) .hero .hq{grid-column:2;grid-row:1/6;height:300px;margin:0}
+.aurora.portrait:not(.phone) .hero .credit{grid-column:1/3}
+.aurora.portrait:not(.phone) .hero .hgoal{margin-top:12px}
+.hd-pic{align-self:flex-start}
+.aurora.portrait:not(.phone) .hero .hk{justify-self:start}
+.tcard .pic{align-items:center}
+.tcard .pic svg{max-height:240px}
 </style>
 <script>
 /* 根號：把文字裡的 √8、√(k²×a) 換成「勾＋上橫線一筆連成」的根號。
@@ -720,17 +875,21 @@ const frames={};
 
 /* ---------- 版面縮放（不捲動） ---------- */
 function fit(){
+  const html=document.documentElement, aur=html.classList.contains('aurora');
   const portrait = innerHeight > innerWidth*1.05;
-  document.documentElement.classList.toggle('portrait',portrait);
-  /* 舞台高度固定，寬度跟著視窗比例伸縮（橫放 1400～2200），整個視窗都用上，不留左右空白 */
+  const phoneP = aur && portrait && innerWidth<600, phoneL = aur && !portrait && innerHeight<500;
+  html.classList.toggle('portrait',portrait); html.classList.toggle('phone',phoneP||phoneL);
+  /* 舞台高度固定，寬度跟著視窗比例伸縮（橫放 1400～2200），整個視窗都用上，不留左右空白；首頁在手機上改用較小的舞台，字才夠大 */
   const ar = innerWidth/innerHeight;
-  const W = portrait?Math.round(Math.min(1150,Math.max(860,1600*ar))):Math.round(Math.min(2200,Math.max(1400,1000*ar))), H = portrait?1600:1000;
+  let W = portrait?Math.round(Math.min(1150,Math.max(860,1600*ar))):Math.round(Math.min(2200,Math.max(1400,1000*ar))), H = portrait?1600:1000;
+  if(aur && portrait && !phoneP) W=Math.round(Math.min(1400,Math.max(860,1600*ar)));
+  if(phoneP){ W=500; H=Math.round(500/ar); } else if(phoneL){ H=640; W=Math.round(Math.min(2200,Math.max(1100,640*ar))); }
   const s = Math.min(innerWidth/W, innerHeight/H), st=$('stage');
   st.style.width=W+'px'; st.style.height=H+'px';
   st.style.transform=`scale(${s})`; st.style.left=((innerWidth-W*s)/2)+'px'; st.style.top=((innerHeight-H*s)/2)+'px';
-  $('rotateHint').classList.toggle('hidden', !(portrait && innerWidth<600 && !sessionStorage.getItem('rad4_portrait_ok')));
+  $('rotateHint').classList.toggle('hidden', aur || !(portrait && innerWidth<600 && !sessionStorage.getItem('rad4_portrait_ok')));
 }
-addEventListener('resize',()=>{ fit(); if(view==='map'&&(teacher||G.mapFull)){ clearTimeout(window.__rmT); window.__rmT=setTimeout(renderMap,200); } });
+addEventListener('resize',()=>{ fit(); if(view==='map'&&document.documentElement.classList.contains('aurora')){ clearTimeout(window.__hmT); window.__hmT=setTimeout(()=>renderMap(),150); } if(view==='map'&&(teacher||G.mapFull)){ clearTimeout(window.__rmT); window.__rmT=setTimeout(renderMap,200); } });
 
 /* ---------- 紀錄：本機一份；有登入且有雲端網址時才上傳，收到回覆才算同步 ---------- */
 function gasUrl(){ return localStorage.getItem('rad4_gas') || GAS_URL_DEFAULT; }
@@ -822,6 +981,7 @@ function frameOf(st){
 }
 function show(v){
   if(v!==view) hideToast();
+  if(v!=='map') setAurora(false);
   view=v;
   $('vMap').classList.toggle('hidden',v!=='map');
   $('dash').classList.toggle('hidden',v!=='dash');
@@ -916,8 +1076,9 @@ function continueLearning(){
 /* ---------- 學習地圖：學生簡易模式／完整地圖 ---------- */
 let mapLesson=null;
 function renderMap(){
-  $('vMap').classList.remove('home');
+  $('vMap').classList.remove('home','home2');
   if(!teacher && !G.user) return renderSelfHome();
+  setAurora(false);
   const full = teacher || G.mapFull;
   const selfMode = !teacher && !G.user, R = selfMode ? 'self' : G.route;
   if(!full) return renderSimpleMap();
@@ -983,83 +1144,193 @@ function twoCols(blocks){
   return `<div class="col">${blocks.slice(0,cut).join('')}</div><div class="col">${blocks.slice(cut).join('')}</div>`;
 }
 
-/* ---------- 自學首頁：圖為主、文字為輔 ---------- */
-let homeSt=null;
-const HOME_Q={blk:'一邊由幾段接成？', cut:'怎麼切才最簡？', sq:'重拼之後，邊長多少？', pen:'兩段接起來有多長？'};
-function homePic(id,c){
-  const S='<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">';
-  if(id==='blk'){ let g=''; for(let i=0;i<2;i++) for(let j=0;j<2;j++) g+=`<rect x="${22+i*38}" y="${14+j*38}" width="36" height="36" rx="3" fill="${c}" fill-opacity=".22" stroke="${c}" stroke-width="3"/>`;
-    return S+g+`<path d="M22 100v8h74v-8" fill="none" stroke="${c}" stroke-width="3.5"/><text x="59" y="104" text-anchor="middle" font-size="0" fill="${c}"></text></svg>`; }
-  if(id==='cut'){ let g=`<rect x="18" y="14" width="84" height="84" fill="#fff" stroke="${c}" stroke-width="4"/><rect x="18" y="14" width="28" height="28" fill="${c}" fill-opacity=".25"/>`;
-    for(let k=1;k<3;k++) g+=`<line x1="${18+k*28}" y1="14" x2="${18+k*28}" y2="98" stroke="${c}" stroke-width="2.5" stroke-dasharray="6 5"/><line x1="18" y1="${14+k*28}" x2="102" y2="${14+k*28}" stroke="${c}" stroke-width="2.5" stroke-dasharray="6 5"/>`;
-    return S+g+'</svg>'; }
-  if(id==='sq'){ return S+`<polygon points="60,8 112,60 60,112 8,60" fill="${c}" fill-opacity=".12" stroke="${c}" stroke-width="3.5"/><rect x="34" y="34" width="52" height="52" fill="${c}" fill-opacity=".3" stroke="${c}" stroke-width="3"/><polygon points="34,34 86,34 60,8" fill="#f2b366" stroke="${c}" stroke-width="2.5"/><polygon points="34,86 86,86 60,112" fill="#ee8a7e" stroke="${c}" stroke-width="2.5"/><polygon points="34,34 34,86 8,60" fill="#f2a6d0" stroke="${c}" stroke-width="2.5"/><polygon points="86,34 86,86 112,60" fill="#7fd99a" stroke="${c}" stroke-width="2.5"/></svg>`; }
-  return S+`<polygon points="60,10 108,58 60,58" fill="#ef9a7c" stroke="#333" stroke-width="2"/><polygon points="60,10 36,34 60,58" fill="#f2a6d0" stroke="#333" stroke-width="2"/><polygon points="36,34 12,58 36,82 60,82 60,58" fill="#f6c142" stroke="#333" stroke-width="2"/><polygon points="60,58 108,58 60,106 60,82" fill="#6ad47f" stroke="#333" stroke-width="2"/>
-    <line x1="12" y1="58" x2="36" y2="34" stroke="${c}" stroke-width="6" stroke-linecap="round"/><line x1="36" y1="34" x2="60" y2="10" stroke="#b4532f" stroke-width="6" stroke-linecap="round"/></svg>`;
+/* ---------- 自學首頁 v2：極光亮色、路線軌道、進門診斷、學習軌跡 ---------- */
+let homeSt=null, SREC=null;
+const HG={blk:['#0FA39A','#2563EB'],cut:['#E11D48','#F97316'],sq:['#7C3AED','#D946EF'],pen:['#65A30D','#0891B2']};
+const HOME_Q={blk:'一條邊由幾段接成？', cut:'怎麼切才最簡？', sq:'重拼之後，邊長多少？', pen:'兩段接起來有多長？'};
+const A11Y=(()=>{ try{ return JSON.parse(localStorage.getItem('rad4_a11y'))||{}; }catch(e){ return {}; } })();
+function a11yApply(){ const h=document.documentElement; h.classList.toggle('bigtxt',!!A11Y.big); h.classList.toggle('calm',!!A11Y.calm); }
+function a11ySave(){ try{ localStorage.setItem('rad4_a11y',JSON.stringify(A11Y)); }catch(e){} a11yApply(); }
+a11yApply();
+function speak(t){
+  try{ const s=window.speechSynthesis; if(!s) throw 0; if(s.speaking){ s.cancel(); return; }
+    const u=new SpeechSynthesisUtterance(t.replace(/(\d*)√(\d+)/g,(m,a,b)=>(a?a+' ':'')+'根號 '+b)); u.lang='zh-TW'; u.rate=.95; s.speak(u); }
+  catch(e){ showToast('這台裝置不支援朗讀。',[{t:'知道了',c:'alt',f:hideToast}],'info'); }
 }
+function setAurora(on){ const h=document.documentElement; if(h.classList.contains('aurora')!==on){ h.classList.toggle('aurora',on); fit(); } }
+
+function homePic(id){
+  const [a,b]=HG[id], gid='hg'+id+Math.random().toString(36).slice(2,6), U=`url(#${gid})`;
+  const S=`<svg class="anim a-${id}" viewBox="18 -6 124 130" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
+  if(id==='blk'){ let g=''; [[0,0],[1,0],[0,1],[1,1]].forEach(([i,j],k)=>{ g+=`<rect class="pp" style="animation-delay:${(k*.35).toFixed(2)}s" x="${45+i*36}" y="${6+j*36}" width="34" height="34" rx="6" fill="${U}" fill-opacity=".9"/>`; });
+    return S+g+`<path class="late" d="M45 86v8h70v-8" fill="none" stroke="${b}" stroke-width="4.5" stroke-linecap="round"/><text class="late" x="80" y="116" text-anchor="middle" font-size="15" font-weight="900" fill="${b}">2 段</text></svg>`; }
+  if(id==='cut'){ let g=`<rect x="38" y="4" width="84" height="84" rx="6" fill="#fff" stroke="${U}" stroke-width="5"/>`;
+    [1,2].forEach(k=>{ g+=`<line class="draw" style="animation-delay:${(k*.3).toFixed(1)}s" pathLength="100" x1="${38+k*28}" y1="4" x2="${38+k*28}" y2="88" stroke="${a}" stroke-width="3"/><line class="draw" style="animation-delay:${(.6+k*.3).toFixed(1)}s" pathLength="100" x1="38" y1="${4+k*28}" x2="122" y2="${4+k*28}" stroke="${a}" stroke-width="3"/>`; });
+    return S+g+`<rect class="late" x="40.5" y="6.5" width="25" height="25" rx="2" fill="${b}" fill-opacity=".55"/><path class="late" d="M38 98v8h84v-8" fill="none" stroke="${b}" stroke-width="4.5" stroke-linecap="round"/></svg>`; }
+  if(id==='sq'){
+    const T=[['50,30 110,30 80,0',0,-16,.95],['110,30 110,90 140,60',16,0,.75],['50,90 110,90 80,120',0,16,.6],['50,30 50,90 20,60',-16,0,.8]];
+    return S+`<rect x="50" y="30" width="60" height="60" fill="${U}" fill-opacity=".35" stroke="${b}" stroke-width="3"/>`+T.map(([p,dx,dy,o],k)=>`<polygon class="sl" style="--dx:${dx}px;--dy:${dy}px;animation-delay:${(k*.3).toFixed(1)}s" points="${p}" fill="${U}" fill-opacity="${o}" stroke="#fff" stroke-width="2"/>`).join('')+'</svg>'; }
+  return S+`<g transform="translate(20,2)">
+    <polygon class="sp" style="animation-delay:0s" points="60,10 108,58 60,58" fill="${U}" fill-opacity=".85" stroke="#fff" stroke-width="2"/>
+    <polygon class="sp" style="animation-delay:.3s" points="60,10 36,34 60,58" fill="${a}" fill-opacity=".55" stroke="#fff" stroke-width="2"/>
+    <polygon class="sp" style="animation-delay:.6s" points="36,34 12,58 36,82 60,82 60,58" fill="${b}" fill-opacity=".5" stroke="#fff" stroke-width="2"/>
+    <polygon class="sp" style="animation-delay:.9s" points="60,58 108,58 60,106 60,82" fill="${U}" fill-opacity=".65" stroke="#fff" stroke-width="2"/>
+    <line class="gl" x1="12" y1="58" x2="36" y2="34" stroke="#E11D48" stroke-width="6" stroke-linecap="round"/><line class="gl" x1="36" y1="34" x2="60" y2="10" stroke="#F97316" stroke-width="6" stroke-linecap="round"/></g></svg>`;
+}
+function heroSvg(){ return `<svg viewBox="0 -14 300 248" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hqg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0FA39A"/><stop offset="1" stop-color="#6366F1"/></linearGradient></defs>
+  <rect x="70" y="50" width="170" height="170" rx="12" fill="#6366F1" fill-opacity=".08" stroke="url(#hqg)" stroke-width="7"/>
+  <text x="155" y="126" text-anchor="middle" font-size="24" font-weight="800" fill="#4A4F72">面積</text>
+  <text x="155" y="184" text-anchor="middle" font-size="62" font-weight="900" fill="#1B1B3A">8</text>
+  <path d="M70 34v-10h170v10" fill="none" stroke="#E11D48" stroke-width="5" stroke-linecap="round"/>
+  <text class="qpulse" x="155" y="12" text-anchor="middle" font-size="28" font-weight="900" fill="#E11D48">邊長 = ？</text></svg>`; }
+function radHtml(t){ return t.replace(/√(\d+)/g,'<span class="rad"><span class="r">√</span><span class="ov">$1</span></span>'); }
 function stDone(id){ const {d,n}=stProg(id); return d>=n; }
 function stNextLv(id){ const p=G.prog[id]||{}, n=SMAP[id].levels.length; for(let i=0;i<n;i++){ const k=p[i]; if(!k||k==='demo') return i; } return 0; }
+const DIAG_R={
+  warm:{st:'暖身＋第 1 站', why:'先用暖身弄清楚「面積」和「邊長」的關係，再到第 1 站看邊長怎麼由一段一段接成。'},
+  blk:{st:'第 1 站 積木拼貼', why:'你已經知道邊長和面積的關係了！到第 1 站看看：根號外面的數，就是一條邊上有幾段。'},
+  cut:{st:'第 2 站 摺紙與切割', why:'你會把 √8 寫成 2√2，面積 18 還差一點。到第 2 站練習「怎麼切才最簡」。'},
+  choose:{st:'第 3 或第 4 站', why:'兩題都對，很厲害！可以直接挑戰第 3 或第 4 站；想複習，前兩站也隨時可以點。'}
+};
 function homeNext(){
-  if(!itemDone({warm:1})) return {lab:'從第 1 站開始 ▶', f:()=>show('warm'), hi:['blk']};
-  if(!stDone('blk')) return {lab:(stProg('blk').d?'繼續第 1 站 ▶':'從第 1 站開始 ▶'), f:()=>openStation('blk',stNextLv('blk')), hi:['blk']};
-  if(!stDone('cut')) return {lab:'前往第 2 站 ▶', f:()=>openStation('cut',stNextLv('cut')), hi:['cut']};
+  const d=G.diag, rec=d&&d.rec, started=!!G.warm||doneCount()>0;
+  if(!d && !started) return {lab:'先試一題，找到你的起點 ▶', f:openDiag, hi:['blk'], diag:1};
+  const skipWarm=rec&&rec!=='warm', skipBlk=rec==='cut'||rec==='choose', skipCut=rec==='choose';
+  if(!G.warm && !skipWarm && !stDone('blk') && !stProg('blk').d) return {lab:'從第 1 站開始 ▶', f:()=>show('warm'), hi:['blk']};
+  if(!stDone('blk') && !skipBlk) return {lab:stProg('blk').d?'繼續第 1 站 ▶':'從第 1 站開始 ▶', f:()=>openStation('blk',stNextLv('blk')), hi:['blk']};
+  if(!stDone('cut') && !skipCut) return {lab:stProg('cut').d?'繼續第 2 站 ▶':'前往第 2 站 ▶', f:()=>openStation('cut',stNextLv('cut')), hi:['cut']};
   const rest=['sq','pen'].filter(id=>!stDone(id));
-  if(rest.length===2) return {lab:'選第 3 或第 4 站 ▶', f:()=>{ document.querySelectorAll('.hcard.hi').forEach(c=>{ c.classList.remove('pulse'); void c.offsetWidth; c.classList.add('pulse'); }); }, hi:rest};
+  if(rest.length===2) return {lab:'選第 3 或第 4 站 ▶', f:()=>{ document.querySelectorAll('.tcard.hi').forEach(c=>{ c.classList.remove('pulse'); void c.offsetWidth; c.classList.add('pulse'); }); }, hi:rest};
   if(rest.length===1) return {lab:`前往第 ${SMAP[rest[0]].no} 站 ▶`, f:()=>openStation(rest[0],stNextLv(rest[0])), hi:rest};
   if(!itemDone({final:1})) return {lab:'最後挑戰 ★', f:()=>show('final'), hi:['final']};
-  return {lab:'四站都完成了！挑一站複習', f:()=>{}, hi:[]};
+  return {lab:'全部完成！看看我的學習軌跡', f:openTrace, hi:[]};
 }
-function bChip(b){ const s=bState(b); return `<button class="bchip ${s===3?'done':''}" data-br="${b}" title="過橋題：${esc(BRIDGES[b].title)}">🌉 ${B_ICON[s]} ${esc(BRIDGES[b].title)}</button>`; }
-function hCard(id,nx){
-  const s=SMAP[id], p=G.prog[id]||{};
-  const dots=s.levels.map((_,i)=>{ const k=p[i]; return `<i class="${k&&k!=='demo'?'on':''}" style="--c:${s.hex}"></i>`; }).join('');
-  return `<button class="hcard ${nx.hi.includes(id)?'hi':''} ${stDone(id)?'sdone':''}" data-hs="${id}" style="--c:${s.hex}">
-    <span class="pic">${homePic(id,s.hex)}</span>
-    <span class="txt"><span class="no" style="background:${s.hex}">0${s.no}</span><b><span style="color:${s.hex}">0${s.no}</span> ${esc(s.name)}</b><em>${esc(HOME_Q[id])}</em><span class="dots">${dots}</span></span>
-    ${nx.hi.includes(id)?'<span class="tag">建議下一站</span>':''}${stDone(id)?'<span class="tag ok">✔ 完成</span>':''}</button>`;
+function ring(d,n,c){ const r=17, C=2*Math.PI*r, f=n?d/n:0;
+  return `<svg class="ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="${r}" fill="none" stroke="#E4E7F2" stroke-width="5"/><circle cx="22" cy="22" r="${r}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 22 22)"/><text x="22" y="26.5" text-anchor="middle" font-size="12" font-weight="900" fill="#1B1B3A">${d}/${n}</text></svg>`; }
+function tCard(id,nx){
+  const s=SMAP[id], {d,n}=stProg(id), [a,b]=HG[id], hi=nx.hi.includes(id), dn=stDone(id), say=G.say[id];
+  return `<button class="tcard c-${id} ${hi?'hi':''} ${dn?'sdone':''}" data-hs="${id}" style="--g1:${a};--g2:${b}">
+    ${hi?'<span class="tag">建議下一站</span>':''}${dn?'<span class="tag ok">✔ 完成</span>':''}
+    <span class="pic">${homePic(id)}</span>
+    <span class="tx"><span class="nm"><i>0${s.no}</i>${esc(s.name)}</span><span class="tq">${esc(HOME_Q[id])}</span></span>
+    ${ring(d,n,b)}${say?'<span class="saytag" title="已說明">💬✔</span>':''}</button>`;
+}
+function bNode(b){ const s=bState(b); return `<button class="bnode s${s}" data-br="${b}" title="過橋題：${esc(BRIDGES[b].title)}（${B_TXT[s]}）"><b>橋 ${b.slice(1)}</b><i>${B_ICON[s]}</i></button>`; }
+function trackHtml(nx){
+  const fd=itemDone({final:1});
+  return `<div class="trk" id="trk"><svg class="trk-svg" id="trkSvg"></svg>
+    <div class="tlab r1">① 先學這兩站</div><div class="tlab r3">② 任選一站挑戰</div>
+    ${tCard('blk',nx)}${tCard('cut',nx)}${tCard('sq',nx)}${tCard('pen',nx)}
+    <button class="tfinal ${nx.hi.includes('final')?'hi':''} ${fd?'sdone':''}" data-final="1"><b>★</b> 最後挑戰：我真的會了嗎？${fd?' ✔':''}</button>
+    ${['b1','b2','b3','b4'].map(bNode).join('')}</div>`;
+}
+function drawTrack(){
+  const T=$('trk'); if(!T) return; const svg=$('trkSvg'), q=s=>T.querySelector(s);
+  const r=el=>({x:el.offsetLeft,y:el.offsetTop,w:el.offsetWidth,h:el.offsetHeight});
+  const c1=r(q('[data-hs=blk]')),c2=r(q('[data-hs=cut]')),c3=r(q('[data-hs=sq]')),c4=r(q('[data-hs=pen]')),fz=r(q('.tfinal'));
+  const W=T.offsetWidth,H=T.offsetHeight, cx=c=>c.x+c.w/2, cy=c=>c.y+c.h/2;
+  const midX=(c1.x+c1.w+c2.x)/2, yB=(c2.y+c2.h+c4.y)/2, yM=(c4.y+c4.h+fz.y)/2, nx=homeNext();
+  const segs=[
+    {d:`M${c1.x+c1.w} ${cy(c1)} H${c2.x}`, on:stDone('blk'), flow:nx.hi.includes('cut')},
+    {d:`M${cx(c2)} ${c2.y+c2.h} V${yB} M${cx(c4)} ${yB} H${cx(c3)} V${c3.y} M${cx(c4)} ${yB} V${c4.y}`, on:stDone('cut'), flow:nx.hi.includes('sq')||nx.hi.includes('pen')},
+    {d:`M${c3.x+c3.w} ${cy(c3)} H${c4.x}`, on:stDone('sq')||stDone('pen'), dash:1},
+    {d:`M${cx(c3)} ${c3.y+c3.h} V${yM} H${midX} M${cx(c4)} ${c4.y+c4.h} V${yM} H${midX} M${midX} ${yM} V${fz.y}`, on:stDone('sq')&&stDone('pen'), flow:nx.hi.includes('final')}];
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`<defs><linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="${H}"><stop offset="0" stop-color="#0FA39A"/><stop offset=".5" stop-color="#6366F1"/><stop offset="1" stop-color="#D946EF"/></linearGradient><filter id="tgl" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><feGaussianBlur stdDeviation="5"/></filter></defs>`+
+    segs.map(s=>s.on?`<path d="${s.d}" class="tr-glow"/><path d="${s.d}" class="tr-on ${s.dash?'dash':''}"/>`:`<path d="${s.d}" class="tr-off ${s.dash?'dash':''}"/>${s.flow?`<path d="${s.d}" class="tr-flow"/>`:''}`).join('');
+  const pos={b1:[midX,cy(c1)], b2:[midX,yB], b3:[midX,cy(c3)], b4:[midX,yM]};
+  T.querySelectorAll('.bnode').forEach(n=>{ const [x,y]=pos[n.dataset.br]; n.style.left=x+'px'; n.style.top=y+'px'; });
+  const l1=q('.tlab.r1'), l3=q('.tlab.r3'); l1.style.top=cy(c1)+'px'; l3.style.top=cy(c3)+'px';
 }
 function homeDetail(id){
-  const s=SMAP[id], p=G.prog[id]||{}, b=STATION_BRIDGE[id];
+  const s=SMAP[id], p=G.prog[id]||{}, b=STATION_BRIDGE[id], [a,c]=HG[id], y=G.say[id], bs=bState(b);
   const tiles=s.levels.map((nm,i)=>{ const k=p[i], d=k&&k!=='demo';
-    return `<button class="ltile ${d?'done':''}" data-st="${id}" data-lv="${i}" style="--c:${s.hex}"><span class="lv">第 ${i+1} 關</span><span class="nm">${esc(nm)}</span><span class="st">${d?'✔':(k==='demo'?'看過示範':'')}</span></button>`; }).join('');
-  return `<div class="hd-top"><button class="linkbtn" id="hBack">← 回到四站路線</button><span class="hd-name"><span class="no" style="background:${s.hex}">0${s.no}</span>${esc(s.name)}</span></div>
-    <div class="hd-body"><span class="hd-pic">${homePic(id,s.hex)}</span><div class="hd-tiles" style="grid-template-columns:repeat(${s.levels.length<=4?2:3},1fr)">${tiles}</div></div>
-    <div class="hd-foot">${bChip(b)}</div>`;
+    return `<button class="ltile ${d?'done':''}" data-st="${id}" data-lv="${i}"><span class="lv">第 ${i+1} 關</span><span class="nm">${esc(nm)}</span><span class="st">${d?'✔ 完成':(k==='demo'?'看過示範':'')}</span></button>`; }).join('');
+  return `<div class="hd" style="--g1:${a};--g2:${c}"><div class="hd-top"><button class="lnk" id="hBack">← 回到路線</button><span class="hd-name"><i>0${s.no}</i>${esc(s.name)}</span><span class="hd-q">${esc(HOME_Q[id])}</span></div>
+    <div class="hd-body"><span class="hd-pic">${homePic(id)}</span><div class="hd-tiles" style="grid-template-columns:repeat(${s.levels.length<=4?2:3},1fr)">${tiles}</div></div>
+    <div class="hd-foot"><button class="chip" data-say="${id}">${y?'💬 我的說明 ✔（再說一次）':'💬 我會說明'}</button><button class="chip br" data-br="${b}">橋 ${b.slice(1)} ${B_ICON[bs]}　過橋題：${esc(BRIDGES[b].title)}</button></div></div>`;
 }
-function radHtml(t){ return t.replace(/√(\d+)/g,'<span class="rad"><span class="r">√</span><span class="ov">$1</span></span>'); }
 function renderSelfHome(){
-  const nx=homeNext(), fd=itemDone({final:1});
-  const right = homeSt ? homeDetail(homeSt) : `
-    <div class="hrow-lab">① 先學這兩站</div>
-    <div class="hrow">${hCard('blk',nx)}<span class="harrow">→${bChip('b1')}</span>${hCard('cut',nx)}</div>
-    <div class="hmid">${bChip('b2')}</div>
-    <div class="hrow-lab">② 再選一站挑戰（先做哪一站都可以）</div>
-    <div class="hrow">${hCard('sq',nx)}<span class="hgap">${bChip('b3')}</span>${hCard('pen',nx)}</div>
-    <div class="hfinal">${bChip('b4')}<button class="hstar ${nx.hi.includes('final')?'hi':''} ${fd?'sdone':''}" data-final="1">★ 最後挑戰：我真的會了嗎？${fd?' ✔':''}</button></div>`;
-  $('vMap').innerHTML = `
-    <div class="page l home-l">
-      <div class="kicker">八年級數學・最簡根式</div>
-      <div class="title">一條邊<em>有多長？</em></div>
-      <div class="hq"><svg viewBox="0 -14 300 248" xmlns="http://www.w3.org/2000/svg">
-        <rect x="70" y="50" width="170" height="170" fill="#e7f3f1" stroke="#127369" stroke-width="6"/>
-        <text x="155" y="128" text-anchor="middle" font-size="24" font-weight="800" fill="#475569">面積</text>
-        <text x="155" y="178" text-anchor="middle" font-size="56" font-weight="900" fill="#1c2130">8</text>
-        <path d="M70 34v-10h170v10" fill="none" stroke="#b4532f" stroke-width="5"/>
-        <text x="155" y="16" text-anchor="middle" font-size="28" font-weight="900" fill="#b4532f">邊長 = ？</text></svg></div>
+  setAurora(true);
+  const nx=homeNext(), V=$('vMap'); V.classList.add('home2'); V.classList.toggle('det',!!homeSt);
+  const dg=G.diag&&!G.diag.skipped?`<div class="hdiag">起點建議：<b>${esc(DIAG_R[G.diag.rec].st)}</b><button class="lnk" id="hRe">重新試一題</button></div>`:'';
+  V.innerHTML=`<div class="page l hero">
+      <div class="hk">八年級數學・最簡根式</div>
+      <div class="ht">一條邊<span>有多長？</span></div>
+      <div class="hq">${heroSvg()}</div>
       <p class="hgoal">學完四站，你能<b>看圖找出邊長</b>，並寫成<b>最簡根式</b>。</p>
-      <button class="btn big" id="hGo">${nx.lab}</button>
-      <div class="smallacts"><button class="linkbtn" id="mProg">我的進度 ▸</button><span class="selfhint">要跟老師的課堂流程，請按下方「登入」。</span></div>
+      ${dg}
+      <div class="hgo"><button class="gbtn" id="hGo">${nx.lab}</button>${nx.diag?'<button class="lnk" id="hSkip">跳過，直接開始</button>':''}</div>
+      <div class="chips"><button class="chip" id="hTrace">📈 我的學習軌跡</button><button class="chip" id="hSpeak">🔊 朗讀</button><button class="chip ${A11Y.big?'on':''}" id="hBig">Aa 大字</button><button class="chip ${A11Y.calm?'on':''}" id="hCalm">◐ 減少動畫</button></div>
       <div class="credit">本內容參考來源：盧昭雯老師補強課程教案與蘇漢哲老師互動式網頁發想。</div>
     </div>
-    <div class="page r home-r ${homeSt?'detail':''}">${right}</div>`;
-  $('vMap').classList.add('home');
+    <div class="page r tright">${homeSt?homeDetail(homeSt):trackHtml(nx)}</div>`;
   $('hGo').onclick=nx.f;
-  $('mProg').onclick=openProgress;
-  $('vMap').querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>{ homeSt=b.dataset.hs; renderSelfHome(); });
-  $('vMap').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>openStation(b.dataset.st,+b.dataset.lv));
-  $('vMap').querySelectorAll('[data-br]').forEach(b=>b.onclick=(e)=>{ e.stopPropagation(); openBridge(b.dataset.br, bState(b.dataset.br)===0?'before':'after'); });
-  $('vMap').querySelectorAll('[data-final]').forEach(b=>b.onclick=()=>show('final'));
+  if($('hSkip')) $('hSkip').onclick=()=>{ G.diag={rec:'warm',skipped:true,t:Date.now()}; save(); show('warm'); };
+  if($('hRe')) $('hRe').onclick=openDiag;
+  $('hTrace').onclick=openTrace;
+  $('hSpeak').onclick=()=>speak(`一條邊有多長？學完四站，你能看圖找出邊長，並寫成最簡根式。下一步：${nx.lab.replace(/[▶★]/g,'')}。`+STATIONS.map(s=>`第${s.no}站，${s.name}：${HOME_Q[s.id]}`).join('。'));
+  $('hBig').onclick=()=>{ A11Y.big=!A11Y.big; a11ySave(); renderSelfHome(); };
+  $('hCalm').onclick=()=>{ A11Y.calm=!A11Y.calm; a11ySave(); renderSelfHome(); };
+  V.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>{ homeSt=b.dataset.hs; renderSelfHome(); });
+  V.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>openStation(b.dataset.st,+b.dataset.lv));
+  V.querySelectorAll('[data-br]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); openBridge(b.dataset.br, bState(b.dataset.br)===0?'before':'after'); });
+  V.querySelectorAll('[data-final]').forEach(b=>b.onclick=()=>show('final'));
+  V.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>openSay(b.dataset.say,()=>{ if(view==='map') renderMap(); }));
   if($('hBack')) $('hBack').onclick=()=>{ homeSt=null; renderSelfHome(); };
+  if(!homeSt){ drawTrack(); requestAnimationFrame(drawTrack); }
+}
+
+/* ---------- 進門先試一題 ---------- */
+function openDiag(){
+  let a1=null;
+  const done=(rec,a2)=>{ G.diag={a1,a2:a2||null,rec,t:Date.now()}; save();
+    RT.log({st:'診',lv:'',type:'diag',ok:rec==='choose',detail:`${a1}|${a2||''}→${rec}`});
+    const R=DIAG_R[rec];
+    modal(`<div class="sayw"><div class="k">你的起點</div><h2>建議從「${esc(R.st)}」開始</h2><p class="sub">${radHtml(esc(R.why))}</p>
+      <div class="acts"><button class="btn alt" id="dgSelf">我想自己選</button><button class="btn gbtn sm" id="dgGo">出發 ▶</button></div></div>`,()=>{
+      $('dgSelf').onclick=()=>{ closeModal(); renderMap(); };
+      $('dgGo').onclick=()=>{ closeModal(); renderMap(); homeNext().f(); }; }); };
+  modal(`<div class="sayw dg"><div class="k">先試一題・不計分</div><h2>這個正方形的邊長是多少？ <button class="spk" id="dgSpk" title="朗讀">🔊</button></h2>
+    <div class="dgrow"><div class="dgpic">${heroSvg()}</div><div class="dgopts">
+      ${[['4','4'],['r8','√8'],['2r2','2√2'],['28','大約 2.8'],['no','我還不知道']].map(([k,t])=>`<button class="opt dgo" data-k="${k}">${radHtml(esc(t))}</button>`).join('')}
+    </div></div><p class="sub">選你心裡想的答案就好，這一題只是幫你找到最適合的起點。</p>
+    <div class="acts"><button class="btn alt" id="dgX">先不要</button></div></div>`,()=>{
+    $('dgX').onclick=closeModal; $('dgSpk').onclick=()=>speak('面積是 8 的正方形，邊長是多少？');
+    document.querySelectorAll('.dgo').forEach(b=>b.onclick=()=>{ a1=b.dataset.k;
+      if(a1==='4'||a1==='no') return done('warm');
+      if(a1==='r8'||a1==='28') return done('blk');
+      modal(`<div class="sayw dg"><div class="k">答對了！再一題</div><h2>面積 18 的正方形，邊長是多少？</h2><p class="sub">請寫成最簡根式：前格填根號外的數，後格填根號內的數。</p>
+        <div class="dgin"><input class="sf" id="dA" inputmode="numeric" aria-label="根號外"><span class="R"><input class="sf" id="dB" inputmode="numeric" aria-label="根號內"></span></div>
+        <div class="err" id="dErr"></div><div class="acts"><button class="btn alt" id="dNo">我不確定</button><button class="btn" id="dOk">確定</button></div></div>`,()=>{
+        $('dNo').onclick=()=>done('cut','?');
+        $('dOk').onclick=()=>{ const A=$('dA').value.trim(), B=$('dB').value.trim(); if(!B){ $('dErr').textContent='根號內還沒填。'; return; }
+          done(A==='3'&&B==='2'?'choose':'cut', `${A||1}√${B}`); }; }); }); });
+}
+
+/* ---------- 我的學習軌跡 ---------- */
+const SAY_M={choice:'選一句',frame:'填空說',type:'打字',voice:'說出來',draw:'畫出來'};
+function sayPreview(y){ if(!y) return '<span class="trnone">還沒說明</span>';
+  return `<span class="trm">${SAY_M[y.mode]||'選一句'}</span>${y.draw?`<img src="${y.draw}" alt="我畫的說明">`:''}${y.text?`<q>${radHtml(esc(y.text))}</q>`:''}`; }
+function openTrace(){
+  const rows=STATIONS.map(s=>{ const {d,n}=stProg(s.id), y=G.say[s.id], b=STATION_BRIDGE[s.id], [a,c]=HG[s.id];
+    return `<div class="trow"><div class="trh"><span class="trn" style="background:linear-gradient(135deg,${a},${c})">0${s.no}</span><b>${esc(s.name)}</b><span class="trp">${d} / ${n} 關</span><span class="trp">過橋 ${B_ICON[bState(b)]}</span><button class="lnk" data-say="${s.id}">${y?'換一種說法':'💬 我會說明'}</button></div>
+      <div class="trs">${sayPreview(y)}</div></div>`; }).join('');
+  const dg=G.diag&&!G.diag.skipped?`起點：${DIAG_R[G.diag.rec].st}`:'';
+  const fin=G.final&&G.final.done?`最後挑戰：第一次就答對 ${G.final.first.filter(Boolean).length} / 5 題`:'最後挑戰：還沒挑戰';
+  modal(`<div class="sayw"><div class="k">紀錄只存在這台裝置</div><h2>我的學習軌跡</h2>${dg?`<p class="trd">${esc(dg)}</p>`:''}<div class="trl">${rows}</div><p class="trd">${fin}</p>
+    <div class="acts"><button class="btn alt" id="trDl">下載我的紀錄</button><button class="btn" id="trX">關閉</button></div></div>`,()=>{
+    $('trX').onclick=closeModal; $('trDl').onclick=downloadTrace;
+    document.querySelectorAll('.modal [data-say]').forEach(b=>b.onclick=()=>openSay(b.dataset.say,()=>{ if(view==='map') renderMap(); openTrace(); }));
+  });
+}
+function downloadTrace(){
+  const d=new Date(), ds=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const rows=STATIONS.map(s=>{ const {d:dd,n}=stProg(s.id), y=G.say[s.id];
+    return `<section><h2>第 ${s.no} 站 ${esc(s.name)}</h2><p>完成 ${dd} / ${n} 關；過橋題：${B_TXT[bState(STATION_BRIDGE[s.id])]}</p>${y?`<p>我的說明（${SAY_M[y.mode]||'選一句'}）：${esc(y.text||'')}</p>${y.draw?`<img src="${y.draw}" alt="">`:''}`:'<p>還沒說明</p>'}</section>`; }).join('');
+  const fin=G.final&&G.final.done?`第一次就答對 ${G.final.first.filter(Boolean).length} / 5 題`:'還沒挑戰';
+  const html=`<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title>我的學習軌跡 ${ds}</title><style>body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;max-width:760px;margin:30px auto;padding:0 20px;color:#1B1B3A}h1{font-size:28px}section{border:1px solid #dde;border-radius:14px;padding:12px 18px;margin:12px 0}h2{font-size:20px;margin:4px 0}img{max-width:100%;border:1px solid #eee;border-radius:8px}</style><\/head><body><h1>一條邊有多長？我的學習軌跡</h1><p>日期：${ds}${G.diag&&!G.diag.skipped?'　起點：'+esc(DIAG_R[G.diag.rec].st):''}</p>${rows}<p>最後挑戰：${fin}</p></body></html>`;
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([html],{type:'text/html'})); a.download=`我的學習軌跡_${ds}.html`; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },500);
 }
 
 function renderSimpleMap(){
@@ -1298,20 +1569,137 @@ function bridgeResult(id){
   });
 }
 
-/* ---------- 我會說明 ---------- */
+/* ---------- 我會說明：多元方式、分層鷹架 ---------- */
+const SAY2={
+  blk:{q:'你怎麼知道大正方形的邊長？用積木說說看。',
+    frame:{ex:'5×5 塊、每塊面積 3 的積木拼成一個大正方形。', parts:['一條邊有 ',{a:5},' 段，每段長 ',{a:3,r:1},'，所以邊長是 ',{a:5},{a:3,r:1},'。']},
+    hint:'數一數：一條邊上有幾塊積木？每塊積木的邊長是多少？',
+    keys:['一條邊由幾段接成（段數）','每段長是小正方形的邊長（√每塊面積）','段數寫在根號外面'],
+    model:'一條邊由 k 段接成，每段長 √a，所以邊長是 k√a。例如 5 段、每段 √3，邊長就是 5√3。',
+    words:['一條邊','段','每段長','根號外面']},
+  cut:{q:'什麼時候還能繼續化簡？你是怎麼切的？',
+    frame:{ex:'把 √12 化成最簡根式。', parts:['12 = ',{a:4},' × 3，',{a:4},' 是完全平方數，所以 √12 = ',{a:2},{a:3,r:1},'。']},
+    hint:'12 裡面藏著哪一個完全平方數（1、4、9、16……）？它是誰的平方？',
+    keys:['找出根號裡的完全平方因數','把正方形切成 k×k 塊','根號裡沒有大於 1 的完全平方因數，才是最簡'],
+    model:'找出根號裡最大的完全平方因數 k²，把正方形切成 k×k 塊，就得到 k√a；根號裡沒有大於 1 的完全平方因數，才是最簡。',
+    words:['完全平方','因數','切成','最簡']},
+  sq:{q:'拼法改變了，正方形的邊長怎麼決定？',
+    frame:{ex:'幾片拼板拼成一個面積 50 的正方形。', parts:['面積是 ',{a:50},'，所以邊長 = √50 = ',{a:5},{a:2,r:1},'。']},
+    hint:'50 = 25 × 2，25 是誰的平方？',
+    keys:['不管怎麼拼，總面積不變','正方形的邊長 = √總面積','最後化成最簡根式'],
+    model:'不管怎麼拼，總面積不變；正方形的邊長 = √總面積，再化成最簡根式。',
+    words:['總面積','不變','邊長','最簡']},
+  pen:{q:'哪些長度可以相加？為什麼？',
+    frame:{ex:'兩段 3√2 在同一直線上首尾相接。', parts:['3√2 + 3√2 是 ',{a:6},' 個 √2，所以總長 = ',{a:6},{a:2,r:1},'。']},
+    hint:'3 個 √2 再加 3 個 √2，一共是幾個 √2？根號裡的 2 要不要相加？',
+    keys:['線段要在同一直線上、首尾相接','根號裡相同才能合併（數有幾個 √2）','根號裡的數不相加：4√2 + 4√2 = 8√2'],
+    model:'在同一直線上首尾相接的線段才能相加；4√2 + 4√2 是 8 個 √2，等於 8√2，根號裡的 2 不相加。',
+    words:['同一直線','首尾相接','幾個','√2']}
+};
+function stopRec(){ if(SREC){ try{ SREC.stop(); }catch(e){} SREC=null; } }
+function drawTemplate(cx,st,W,H){
+  cx.fillStyle='#fff'; cx.fillRect(0,0,W,H); cx.strokeStyle='#C7CCE4'; cx.lineWidth=3; cx.setLineDash([]);
+  const s=Math.min(300,H-60), x0=(W-s)/2, y0=(H-s)/2;
+  if(st==='sq'){ const c=[W/2,H/2], R=s/2+10; cx.beginPath(); cx.moveTo(c[0],c[1]-R); cx.lineTo(c[0]+R,c[1]); cx.lineTo(c[0],c[1]+R); cx.lineTo(c[0]-R,c[1]); cx.closePath(); cx.stroke(); cx.strokeRect(c[0]-R/2,c[1]-R/2,R,R); return; }
+  if(st==='pen'){ const y=H/2+70, L=W/2-280; cx.beginPath(); cx.moveTo(L,y); cx.lineTo(L+280,y-140); cx.lineTo(L+560,y-280+140); cx.stroke();
+    cx.setLineDash([10,8]); cx.beginPath(); cx.moveTo(L,y); cx.lineTo(L+280,y); cx.lineTo(L+280,y-140); cx.moveTo(L+280,y-140); cx.lineTo(L+560,y-140); cx.lineTo(L+560,y); cx.lineTo(L+280,y); cx.stroke(); cx.setLineDash([]);
+    cx.fillStyle='#C7CCE4'; cx.beginPath(); cx.arc(L+280,y-140,7,0,7); cx.fill(); return; }
+  cx.strokeRect(x0,y0,s,s); cx.lineWidth=1.5; for(let k=1;k<3;k++){ cx.beginPath(); cx.moveTo(x0+k*s/3,y0); cx.lineTo(x0+k*s/3,y0+s); cx.moveTo(x0,y0+k*s/3); cx.lineTo(x0+s,y0+k*s/3); cx.stroke(); }
+}
 function openSay(st,then){
-  const S0=SAY[st], ord=shuffle([...S0.opts.keys()]); let tries=0;
-  modal(`<div class="k">第 ${SMAP[st].no} 站・${esc(SMAP[st].name)}</div><h2>我會說明</h2>
-    <div class="q">${esc(S0.q)}</div>
-    <div class="opts col">${ord.map(i=>`<button class="opt" data-i="${i}">${esc(S0.opts[i])}</button>`).join('')}</div>
-    <div class="err" id="sErr"></div>
-    <div class="acts"><button class="btn alt" id="sLater">先不要</button></div>`,()=>{
-    $('sLater').onclick=closeModal;
-    document.querySelectorAll('.modal .opt').forEach(b=>b.onclick=()=>{ const v=+b.dataset.i; tries++;
-      RT.log({st,lv:'',type:'say',ok:v===0,detail:S0.opts[v].slice(0,40)});
-      if(v===0){ G.say[st]={ok:tries===1,t:Date.now()}; save(); closeModal(); then&&then(); }
-      else { b.classList.add('bad'); $('sErr').textContent='想一想剛才的操作：圖上哪個數量對應到這句話？再選一次。'; } });
-  });
+  const D=SAY2[st], S0=SAY[st], s=SMAP[st];
+  const head=`<div class="k">第 ${s.no} 站・${esc(s.name)}</div><h2>我會說明 <button class="spk" id="sSpk" title="朗讀題目">🔊</button></h2><div class="q">${radHtml(esc(D.q))}</div>`;
+  const back='<button class="lnk sback" id="sBack">← 換一種方式</button>';
+  const bindHead=()=>{ $('sSpk').onclick=()=>speak(D.q); if($('sBack')) $('sBack').onclick=()=>{ stopRec(); menu(); }; };
+  const finish=rec=>{ stopRec(); G.say[st]=Object.assign({t:Date.now()},rec); save();
+    RT.log({st,lv:'',type:'say',ok:!!rec.ok,detail:`[${SAY_M[rec.mode]}] ${rec.text||''}`});
+    closeModal(); renderTop(); if(view==='map') renderMap(); then&&then(); };
+  function menu(){
+    modal(`<div class="sayw">${head}<p class="sub">選一種你最順手的方式說明：</p>
+      <div class="smodes">${[['choice','☑','選一句','從三句裡挑出正確的'],['frame','✎','填空說','我會算，但說不出來'],['type','⌨','打字','用自己的話寫'],['voice','🎤','說出來','說話自動變成文字'],['draw','🖌','畫出來','在圖上畫給大家看']].map(([k,ic,t,d])=>`<button class="smode" data-m="${k}"><i>${ic}</i><b>${t}</b><span>${d}</span></button>`).join('')}</div>
+      <div class="sscale"><span>◀ 比較簡單</span><span>說得更完整 ▶</span></div>
+      <div class="acts"><button class="btn alt" id="sLater">先不要</button></div></div>`,()=>{
+      bindHead(); $('sLater').onclick=closeModal;
+      document.querySelectorAll('.smode').forEach(b=>b.onclick=()=>({choice, frame, type:()=>write(false), voice:()=>write(true), draw:()=>draw(null)})[b.dataset.m]()); });
+  }
+  function choice(){
+    const ord=shuffle([...S0.opts.keys()]); let tries=0;
+    modal(`<div class="sayw">${head}${back}<p class="sub">${radHtml(esc(S0.q))}</p><div class="opts col">${ord.map(i=>`<button class="opt" data-i="${i}">${radHtml(esc(S0.opts[i]))}</button>`).join('')}</div><div class="err" id="sErr"></div></div>`,()=>{
+      bindHead();
+      document.querySelectorAll('.modal .opt').forEach(b=>b.onclick=()=>{ const v=+b.dataset.i; tries++;
+        if(v===0) return finish({mode:'choice',ok:tries===1,text:S0.opts[0]});
+        b.classList.add('bad'); RT.log({st,lv:'',type:'say',ok:false,detail:'[選一句] '+S0.opts[v]});
+        $('sErr').textContent='想一想剛才的操作：圖上哪個數量對應到這句話？再選一次。'; }); });
+  }
+  function frame(){
+    const F=D.frame;
+    const html=F.parts.map(p=>typeof p==='string'?radHtml(esc(p)):(p.r?`<span class="R"><input class="sf" data-a="${p.a}" inputmode="numeric"></span>`:`<input class="sf" data-a="${p.a}" inputmode="numeric">`)).join('');
+    modal(`<div class="sayw">${head}${back}<p class="sub">會算，就會說！看例子，把空格填好，這句話就是你的說明。</p>
+      <div class="sfex">例子：${radHtml(esc(F.ex))}</div><div class="sfs">${html}</div><div class="err" id="sErr"></div>
+      <div class="acts"><button class="btn" id="sChk">完成</button></div></div>`,()=>{
+      bindHead();
+      $('sChk').onclick=()=>{ let ok=true; document.querySelectorAll('.sf').forEach(i=>{ const g=i.value.trim()===i.dataset.a; i.classList.toggle('bad',!g); if(!g) ok=false; });
+        if(!ok){ $('sErr').textContent=D.hint; RT.log({st,lv:'',type:'say',ok:false,detail:'[填空說] 有空格不對'}); return; }
+        finish({mode:'frame',ok:true,text:F.parts.map(p=>typeof p==='string'?p:(p.r?'√'+p.a:p.a)).join('')}); }; });
+  }
+  function write(voice,init){
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    modal(`<div class="sayw">${head}${back}
+      ${voice?`<div class="svoice"><button class="mic" id="sMic" aria-label="開始說話">🎤</button><span id="sMicT">${SR?'按一下麥克風開始說，說完再按一下。':'這個瀏覽器不支援網頁語音輸入。可以點下面的框，用鍵盤上的麥克風（聽寫）說話。'}</span></div>`:''}
+      <textarea id="sTxt" class="stxt" placeholder="${voice?'說的話會出現在這裡，可以再修改。':'用自己的話寫：你是怎麼知道的？'}">${esc(init||'')}</textarea>
+      <div class="swords"><span>可以用到的詞：</span>${D.words.map(w=>`<button class="wchip">${radHtml(esc(w))}</button>`).join('')}</div>
+      <div class="err" id="sErr"></div><div class="acts"><button class="btn" id="sNext">下一步：對照看看</button></div></div>`,()=>{
+      bindHead();
+      document.querySelectorAll('.wchip').forEach(b=>b.onclick=()=>{ const t=$('sTxt'); t.value+=b.textContent; t.focus(); });
+      if(voice&&SR) $('sMic').onclick=()=>{
+        if(SREC){ stopRec(); return; }
+        try{ const rec=new SR(), base=$('sTxt').value; rec.lang='zh-TW'; rec.interimResults=true; rec.continuous=true;
+          rec.onresult=e=>{ let t=''; for(let i=0;i<e.results.length;i++) t+=e.results[i][0].transcript; const x=$('sTxt'); if(x) x.value=base+t; };
+          rec.onend=()=>{ SREC=null; const m=$('sMic'); if(m){ m.classList.remove('on'); $('sMicT').textContent='按一下麥克風可以再說；也可以直接修改文字。'; } };
+          rec.onerror=ev=>{ const m=$('sMicT'); if(m) m.textContent=ev.error==='not-allowed'?'麥克風沒有開啟權限，可以改用打字或鍵盤上的聽寫。':'沒聽清楚，再按一次麥克風試試。'; };
+          rec.start(); SREC=rec; $('sMic').classList.add('on'); $('sMicT').textContent='正在聽……說完再按一下麥克風。';
+        }catch(e){ $('sMicT').textContent='語音輸入無法啟動，可以改用打字。'; } };
+      $('sNext').onclick=()=>{ const v=$('sTxt').value.trim(); if(v.length<4){ $('sErr').textContent='再多說一點：至少寫出一句完整的話。'; return; } check({mode:voice?'voice':'type',text:v}); }; });
+  }
+  function draw(prev){
+    const cols=['#1B1B3A','#E11D48','#2563EB','#16A34A'];
+    modal(`<div class="sayw">${head}${back}<p class="sub">在圖上畫一畫：圈出、標出你看到的長度，畫給大家看。</p>
+      <div class="dtools">${cols.map((c,i)=>`<button class="dcol ${i===1?'on':''}" data-c="${c}" style="background:${c}" aria-label="顏色"></button>`).join('')}<button class="dbtn" id="dEr">橡皮擦</button><button class="dbtn" id="dUn">↶ 復原</button><button class="dbtn" id="dCl">清除</button></div>
+      <canvas id="sCan" class="scan" width="1000" height="400"></canvas>
+      <input id="sCap" class="scap" placeholder="用一句話說明這張圖（可以不寫）" value="${prev&&prev.text?esc(prev.text):''}">
+      <div class="err" id="sErr"></div><div class="acts"><button class="btn" id="sNext">下一步：對照看看</button></div></div>`,()=>{
+      bindHead();
+      const cv=$('sCan'), cx=cv.getContext('2d'); let col=cols[1], er=false, strokes=[], cur=null, bg=null;
+      const redraw=()=>{ if(bg) cx.drawImage(bg,0,0,cv.width,cv.height); else drawTemplate(cx,st,cv.width,cv.height); strokes.forEach(paint); };
+      function paint(s){ cx.lineCap='round'; cx.lineJoin='round'; cx.setLineDash([]); cx.strokeStyle=s.er?'#fff':s.c; cx.lineWidth=s.er?30:7; cx.beginPath();
+        s.p.forEach((q,i)=>i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1])); if(s.p.length===1) cx.lineTo(s.p[0][0]+.1,s.p[0][1]); cx.stroke(); }
+      if(prev&&prev.draw){ const im=new Image(); im.onload=()=>{ bg=im; redraw(); }; im.src=prev.draw; }
+      redraw();
+      const pt=e=>{ const r=cv.getBoundingClientRect(); return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]; };
+      cv.addEventListener('pointerdown',e=>{ e.preventDefault(); try{ cv.setPointerCapture(e.pointerId); }catch(x){} cur={c:col,er,p:[pt(e)]}; strokes.push(cur); paint(cur); });
+      cv.addEventListener('pointermove',e=>{ if(!cur) return; cur.p.push(pt(e)); paint({c:cur.c,er:cur.er,p:cur.p.slice(-2)}); });
+      const up=()=>{ cur=null; }; cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+      document.querySelectorAll('.dcol').forEach(b=>b.onclick=()=>{ col=b.dataset.c; er=false; document.querySelectorAll('.dcol,#dEr').forEach(x=>x.classList.remove('on')); b.classList.add('on'); });
+      $('dEr').onclick=()=>{ er=true; document.querySelectorAll('.dcol').forEach(x=>x.classList.remove('on')); $('dEr').classList.add('on'); };
+      $('dUn').onclick=()=>{ strokes.pop(); redraw(); };
+      $('dCl').onclick=()=>{ strokes=[]; bg=null; prev=null; redraw(); };
+      $('sNext').onclick=()=>{ if(!strokes.length && !bg){ $('sErr').textContent='先在圖上畫一畫，再按下一步。'; return; }
+        const o=document.createElement('canvas'); o.width=600; o.height=240; o.getContext('2d').drawImage(cv,0,0,600,240);
+        let url=''; try{ url=o.toDataURL('image/jpeg',.72); }catch(x){}
+        check({mode:'draw',draw:url,text:$('sCap').value.trim()}); }; });
+  }
+  function check(rec){
+    stopRec();
+    modal(`<div class="sayw">${head}<p class="sub">對照看看：你的說明有提到下面這些嗎？有的就勾起來。</p>
+      <div class="smine">${rec.draw?`<img src="${rec.draw}" alt="我畫的說明">`:''}${rec.text?`<q>${radHtml(esc(rec.text))}</q>`:''}</div>
+      <div class="skeys">${D.keys.map((k,i)=>`<label class="skey"><input type="checkbox" data-i="${i}"><span>${radHtml(esc(k))}</span></label>`).join('')}</div>
+      <details class="smodel"><summary>看看參考說法</summary><p>${radHtml(esc(D.model))}</p></details>
+      <div class="acts"><button class="btn alt" id="sRe">回去修改</button><button class="btn" id="sDone">完成</button></div></div>`,()=>{
+      $('sSpk').onclick=()=>speak(D.q);
+      $('sRe').onclick=()=>rec.mode==='draw'?draw(rec):write(rec.mode==='voice',rec.text);
+      $('sDone').onclick=()=>finish(Object.assign({},rec,{ok:true,checks:[...document.querySelectorAll('.skey input')].filter(x=>x.checked).length})); });
+  }
+  menu();
 }
 
 /* ---------- 彈窗 ---------- */
