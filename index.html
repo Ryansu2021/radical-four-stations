@@ -178,8 +178,20 @@ input,textarea{font-family:inherit;color:var(--ink)}
 .item.extra{opacity:.75}
 .item.extra .dot{border-style:dotted}
 .linkbtn{border:0;background:none;color:var(--chalk);font-size:16px;font-weight:800;text-decoration:underline;padding:8px 4px;min-height:44px}
-.page.solo{flex:none;width:100%;max-width:none;padding-left:calc(50% - 360px);padding-right:calc(50% - 360px);background:var(--paper)}
-.page.solo .tasks{max-width:none}
+.page.solo{flex:none;width:100%;max-width:none;padding:40px max(70px,calc(50% - 620px));background:var(--paper);display:flex;flex-direction:column;justify-content:center}
+.page.solo .tasks{max-width:none;gap:16px;margin-top:24px}
+.page.solo .kicker{font-size:24px}
+.page.solo .title{font-size:84px}
+.page.solo .bar{width:170px;height:12px}
+.page.solo .lead{font-size:27px;max-width:none}
+.page.solo .task{font-size:28px;padding:22px 28px;gap:18px;border-radius:16px}
+.page.solo .task .tdot{font-size:30px}
+.page.solo .task small{font-size:21px;margin-top:4px}
+.page.solo .bigacts{margin-top:28px}
+.page.solo .btn.big{min-height:84px;font-size:30px;padding:0 44px;border-radius:18px}
+.page.solo .smallacts{gap:30px;margin-top:16px}
+.page.solo .linkbtn{font-size:22px}
+.portrait .page.solo{padding:50px 60px}
 .modal .mine{margin-top:6px}
 .tasks{display:flex;flex-direction:column;gap:12px;margin-top:20px;max-width:640px}
 .task{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 18px;font-size:20px;font-weight:700;color:var(--ink2)}
@@ -201,7 +213,16 @@ input,textarea{font-family:inherit;color:var(--ink)}
 .mrow .mb{font-size:15px;color:var(--ink2);white-space:nowrap}
 .legend{font-size:15px;color:var(--ink3);font-weight:700;margin-top:14px}
 .wr{display:flex;flex-direction:column;align-items:center;justify-content:center}
-.wsvg{width:100%;max-width:560px;height:auto}
+.wsvg{width:100%;max-width:760px;height:auto}
+#vWarm .page.l{overflow-y:auto}
+#vWarm .page.l .title{font-size:58px!important}
+#vWarm .page.l .lead{font-size:23px}
+#vWarm .wb{min-height:78px;font-size:27px;padding:0 26px}
+#vWarm .wbtns{gap:14px;margin-top:24px}
+#vWarm .wfb{font-size:24px;padding:14px 20px}
+#vWarm .wcmp{font-size:30px}
+#vWarm .page.r .lead{font-size:22px}
+#vWarm .btn.big{min-height:80px;font-size:28px;padding:0 40px}
 .wbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .wb{border:2px solid var(--line);background:#fff;border-radius:12px;min-height:60px;padding:0 20px;font-size:21px;font-weight:900}
 .wb.on{border-color:var(--teal);background:var(--teal-soft);color:var(--teal)}
@@ -216,6 +237,15 @@ input,textarea{font-family:inherit;color:var(--ink)}
 .fin{width:110px;height:64px;border:2.5px solid #9aa0ad;border-radius:12px;font-size:30px;text-align:center;font-weight:900}
 .ffb{min-height:20px}
 .tip{font-size:15.5px;color:var(--ink3);font-weight:700;margin-top:10px}
+.fwrap{width:1240px}
+.fwrap .kicker{font-size:24px}
+.fwrap .fq{font-size:48px;margin:18px 0 26px}
+.fwrap .frow{font-size:36px;gap:16px}
+.fwrap .fin{width:150px;height:84px;font-size:40px}
+.fwrap .frow .btn{min-height:70px;font-size:28px;padding:0 30px}
+.fwrap .ffb{font-size:24px;margin-top:14px}
+.fwrap .tip{font-size:20px;margin-top:14px}
+.fwrap .btn.big{min-height:80px;font-size:28px;padding:0 40px}
 .abil{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:10px 0 16px}
 .ab{background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px;font-size:17px;font-weight:800;text-align:center}
 .ab b{display:block;font-size:22px;margin-bottom:4px}
@@ -596,8 +626,11 @@ const frames={};
 function fit(){
   const portrait = innerHeight > innerWidth*1.05;
   document.documentElement.classList.toggle('portrait',portrait);
-  const W = portrait?1000:1600, H = portrait?1600:1000;
+  /* 舞台高度固定，寬度跟著視窗比例伸縮（橫放 1400～2200），整個視窗都用上，不留左右空白 */
+  const ar = innerWidth/innerHeight;
+  const W = portrait?Math.round(Math.min(1150,Math.max(860,1600*ar))):Math.round(Math.min(2200,Math.max(1400,1000*ar))), H = portrait?1600:1000;
   const s = Math.min(innerWidth/W, innerHeight/H), st=$('stage');
+  st.style.width=W+'px'; st.style.height=H+'px';
   st.style.transform=`scale(${s})`; st.style.left=((innerWidth-W*s)/2)+'px'; st.style.top=((innerHeight-H*s)/2)+'px';
   $('rotateHint').classList.toggle('hidden', !(portrait && innerWidth<600 && !sessionStorage.getItem('rad4_portrait_ok')));
 }
@@ -912,7 +945,7 @@ function renderWarm(){
   if(s){ const sq=s*s;
     if(sq===A) msg=`<div class="wfb ok">✔ ${s} × ${s} = ${A}，面積 ${A} 的正方形，邊長是 ${s}。</div>`;
     else msg=`<div class="wfb ${sq<A?'lo':'hi'}">${s} × ${s} = ${sq}，${sq<A?'比':'比'} ${A} ${sq<A?'小':'大'}。</div>`; }
-  if(twoDone) msg+=`<div class="wfb ok">邊長 1 太小（面積 1），邊長 2 太大（面積 4）。面積 2 的正方形，邊長介於 1 和 2 之間，<b>沒有整數</b>。我們把這個數寫成 <b>√2</b>：√2 × √2 = 2，√2 ≈ 1.414。</div><div class="wcmp">面積　1 &lt; <b>2</b> &lt; 4<br>邊長　1 &lt; <b>√2</b> &lt; 2</div>`;
+  if(twoDone) msg=`<div class="wfb ok">邊長 1 太小（面積 1），邊長 2 太大（面積 4）。面積 2 的正方形，邊長介於 1 和 2 之間，<b>沒有整數</b>。我們把這個數寫成 <b>√2</b>：√2 × √2 = 2，√2 ≈ 1.414。</div><div class="wcmp">面積　1 &lt; <b>2</b> &lt; 4<br>邊長　1 &lt; <b>√2</b> &lt; 2</div>`;
   const ok = s && s*s===A;
   $('vWarm').innerHTML=`<div class="page l"><div class="kicker">暖身 ${W.i+1} / ${WARM.length}</div>
       <div class="title" style="font-size:44px">面積 ${A} 的正方形，邊長是多少？</div><div class="bar"></div>
