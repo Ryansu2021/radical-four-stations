@@ -178,6 +178,9 @@ input,textarea{font-family:inherit;color:var(--ink)}
 .item.extra{opacity:.75}
 .item.extra .dot{border-style:dotted}
 .linkbtn{border:0;background:none;color:var(--chalk);font-size:16px;font-weight:800;text-decoration:underline;padding:8px 4px;min-height:44px}
+.page.solo{flex:none;width:100%;max-width:none;padding-left:calc(50% - 360px);padding-right:calc(50% - 360px);background:var(--paper)}
+.page.solo .tasks{max-width:none}
+.modal .mine{margin-top:6px}
 .tasks{display:flex;flex-direction:column;gap:12px;margin-top:20px;max-width:640px}
 .task{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 18px;font-size:20px;font-weight:700;color:var(--ink2)}
 .task.now{border:2.5px solid var(--teal);color:var(--ink);box-shadow:0 6px 16px -10px rgba(18,115,105,.6)}
@@ -847,7 +850,7 @@ function renderSimpleMap(){
     : `<div class="task now"><span class="tdot">★</span><span><b>課堂任務都完成了！</b><small>去挑戰「最後挑戰」，看看自己真的會了沒有。</small></span></div>`;
   const left = L ? L.items.filter(i=>!i.extra).length : 0, doneN = L ? L.items.filter(i=>!i.extra&&itemDone(i)).length : 0;
   $('vMap').innerHTML = `
-    <div class="page l">
+    <div class="page l solo">
       <div class="kicker">八年級數學・最簡根式</div>
       <div class="title">今天的任務</div>
       <div class="bar"></div>
@@ -856,22 +859,26 @@ function renderSimpleMap(){
       <div class="bigacts">
         <button class="btn big" id="mGo">${started?'繼續上次學習 →':'開始今天的任務 →'}</button>
       </div>
-      <div class="smallacts"><button class="linkbtn" id="mFull">看完整學習地圖（自由選關）</button><button class="linkbtn" id="mFinal">最後挑戰</button></div>
+      <div class="smallacts"><button class="linkbtn" id="mProg">我的進度 ▸</button><button class="linkbtn" id="mFull">看完整學習地圖（自由選關）</button><button class="linkbtn" id="mFinal">最後挑戰</button></div>
     </div>
-    <div class="page r">
-      <div class="rhead"><h2>我的進度</h2></div>
+    </div>`;
+  $('mGo').onclick=()=>{ if(!started && todo.length) openItem(todo[0]); else continueLearning(); };
+  $('mFull').onclick=()=>{ G.mapFull=true; save(); renderMap(); };
+  $('mProg').onclick=openProgress;
+  $('mFinal').onclick=()=>show('final');
+}
+
+function openProgress(){
+  modal(`<h2>我的進度</h2>${PROG_HTML()}<div class="acts"><button class="btn" id="pgClose">關閉</button></div>`,()=>{ $('pgClose').onclick=closeModal; });
+}
+function PROG_HTML(){ return `
       <div class="mine">${STATIONS.map(s=>{ const {d,n}=stProg(s.id); const b=STATION_BRIDGE[s.id];
         return `<div class="mrow"><span class="mno" style="background:${s.hex}">${s.no}</span><span class="mname">${esc(s.name)}</span>
           <i><b style="width:${Math.round(d/n*100)}%;background:${s.hex}"></b></i><span class="mn">${d}/${n}</span>
           <span class="mb" title="過橋題：${B_TXT[bState(b)]}">橋 ${B_ICON[bState(b)]}</span><span class="mb" title="我會說明">${G.say[s.id]?'💬✔':'💬'}</span></div>`; }).join('')}
         <div class="mrow"><span class="mno" style="background:#1c2130">★</span><span class="mname">最後挑戰</span><span class="mn wide">${G.final&&G.final.done?`第一次就答對 ${G.final.first.filter(Boolean).length} / 5 題`:'還沒挑戰'}</span></div>
       </div>
-      <p class="legend">過橋題：○ 尚未預測　◐ 等待驗證　◕ 等待說明　● 完成</p>
-    </div>`;
-  $('mGo').onclick=()=>{ if(!started && todo.length) openItem(todo[0]); else continueLearning(); };
-  $('mFull').onclick=()=>{ G.mapFull=true; save(); renderMap(); };
-  $('mFinal').onclick=()=>show('final');
-}
+      <p class="legend">過橋題：○ 尚未預測　◐ 等待驗證　◕ 等待說明　● 完成</p>`; }
 
 /* ---------- 暖身：面積 9、16、4 → 面積 2 找不到整數邊長 ---------- */
 const WARM=[9,16,4,2];
