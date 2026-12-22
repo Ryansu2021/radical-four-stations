@@ -273,19 +273,20 @@ input,textarea{font-family:inherit;color:var(--ink)}
 .tl.cls{align-content:stretch;align-items:stretch;overflow:hidden}
 .tl.cls .col{display:flex;flex-direction:column;min-height:0}
 .tl.cls .blk{display:flex;flex-direction:column;flex:1 1 auto}
-.tl.cls .item{flex:1 1 auto;min-height:44px;max-height:86px;gap:12px}
+.tl.cls .item{flex:1 1 auto;min-height:44px;max-height:110px;gap:14px}
 .tl.one{grid-template-columns:1fr}
 .tl.one .lesson{display:none}
-.tl.cls.one .item .tx b{font-size:25px}
-.tl.cls.one .item .tx small{font-size:18px}
+.tl.cls.one .item .tx b{font-size:33px}
+.tl.cls.one .item .tx small{font-size:23px}
 .ltabs{display:flex;gap:8px;margin:2px 0 6px}
 .ltabs button{flex:1;border:2px solid var(--line-b);background:#fff;border-radius:10px;padding:6px 10px;font-weight:900;font-size:15px;color:var(--ink2);text-align:left}
 .ltabs button span{display:block;font-family:var(--f-display);font-size:19px;color:var(--ink)}
 .ltabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .ltabs button.on span{color:#fff}
-.tl.cls .item .dot{width:36px;height:36px;font-size:16px;border-width:3px}
-.tl.cls .item .tx b{font-size:21px;line-height:1.25}
-.tl.cls .item .tx small{font-size:16px;color:var(--ink2);line-height:1.3}
+.tl.cls .item .dot{width:38px;height:38px;font-size:17px;border-width:3px}
+.tl.cls.one .item .dot{width:50px;height:50px;font-size:22px}
+.tl.cls .item .tx b{font-size:25px;line-height:1.2}
+.tl.cls .item .tx small{font-size:18.5px;color:var(--ink2);line-height:1.3}
 .tl.cls .item .min{font-size:16px;color:var(--ink2)}
 .tl.cls .lesson{font-size:17px;margin:4px 0 4px}
 .tl.cls .lesson span{font-size:25px}
@@ -825,7 +826,7 @@ $('tTeacher').onclick=()=>{ if(teacher){ if(view==='dash') show('map'); else sho
 function curRoute(){ return ROUTES[G.route]||ROUTES.core2; }
 function stProg(st){ const p=G.prog[st]||{}; const n=SMAP[st].levels.length; const d=Object.values(p).filter(k=>k!=='demo').length; return {d,n}; }
 function bState(id){ const r=G.bridges[id]; if(!r||r.pred==null) return 0; if(!r.verified) return 1; if(r.final==null) return 2; return 3; }
-const B_ICON=['○','◐','◕','●'], B_TXT=['尚未預測','等待驗證','等待說明','完成'];
+const B_ICON=['○','◐','◕','✔'], B_TXT=['尚未預測','等待驗證','等待說明','完成'];
 function itemDone(it){
   if(it.warm) return !!G.warm;
   if(it.final) return !!(G.final&&G.final.done);
@@ -862,12 +863,12 @@ function renderMap(){
       <div class="prog"><i><b style="width:${Math.round(d/n*100)}%;background:${s.hex}"></b></i>${d} / ${n} 關</div></button>`; }).join('');
   let right='', k=0;
   if(R!=='self'){
-    right = curRoute().lessons.map(L=>`<div class="blk"><div class="lesson">${L.lesson}<span>${L.name}</span><em>${L.items.filter(i=>!i.extra).reduce((a,i)=>a+i.min,0)} 分</em></div>` + L.items.map(it=>{
+    right = curRoute().lessons.map(L=>`<div class="blk"><div class="lesson">${L.lesson}<span>${L.name}</span></div>` + L.items.map(it=>{
       k++; const s=it.st?SMAP[it.st]:null, c=s?s.hex:(it.bridge?'#b4532f':(it.final?'#1c2130':'#6f7486')); const d=itemDone(it);
       const mark = it.bridge? B_ICON[bState(it.bridge)] : (d?'✔':k);
       return `<button class="item ${d?'done':''} ${it.bridge?'bridge':''} ${it.extra?'extra':''}" data-ri="${k-1}">
         <span class="dot" style="border-color:${c};color:${c}">${mark}</span>
-        <span class="tx"><b>${esc(it.txt)}</b><small>${it.bridge?B_TXT[bState(it.bridge)]+'・':''}${esc(it.sub)}</small></span><span class="min">${it.extra?'加深':it.min+' 分'}</span></button>`; }).join('')+'</div>');
+        <span class="tx"><b>${esc(it.txt)}</b><small>${it.bridge?B_TXT[bState(it.bridge)]+'・':''}${esc(it.sub)}</small></span>${it.extra?'<span class="min">加深</span>':''}</button>`; }).join('')+'</div>');
   } else {
     right = STATIONS.map(s=>`<div class="blk"><div class="lesson">第 ${s.no} 站<span>${esc(s.name)}</span></div>`+
       s.levels.map((nm,i)=>{ const kk=(G.prog[s.id]||{})[i]; const d=kk&&kk!=='demo';
