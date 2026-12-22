@@ -223,6 +223,9 @@ input,textarea{font-family:inherit;color:var(--ink)}
 #vWarm .wbtns{gap:14px;margin-top:24px}
 #vWarm .wfb{font-size:24px;padding:14px 20px}
 #vWarm .wcmp{font-size:30px}
+.wq{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:900;margin-top:20px}
+.wq .fin{width:110px;height:72px;font-size:34px}
+.wq .btn{min-height:64px;font-size:24px;padding:0 26px}
 #vWarm .page.r .lead{font-size:22px}
 #vWarm .btn.big{min-height:80px;font-size:28px;padding:0 40px}
 .wbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
@@ -564,7 +567,7 @@ const FINAL = [
 const ROUTES = {
   core2:{name:'兩節核心版', lessons:[
     {lesson:'第一節', name:'從積木到最簡根式', items:[
-      {warm:1, txt:'暖身：面積 9、4、2 的正方形', sub:'先感受為什麼需要根號', min:6},
+      {warm:1, txt:'暖身：面積 9、4、2 的正方形', sub:'整數邊長拼得出來嗎？', min:6},
       {st:'blk', lv:0, txt:'積木 第 1 關 √8', sub:'每塊面積 2，每邊 2 塊', min:4},
       {st:'blk', lv:1, txt:'積木 第 2 關 √18', sub:'固定每塊面積 2，只改每邊塊數', min:4},
       {st:'blk', lv:3, txt:'積木 第 4 關 √12', sub:'固定每邊 2 塊，只改每塊面積', min:4},
@@ -582,7 +585,7 @@ const ROUTES = {
   ]},
   full3:{name:'三節完整版', lessons:[
     {lesson:'第一節', name:'拼與切', items:[
-      {warm:1, txt:'暖身：面積 9、4、2 的正方形', sub:'先感受為什麼需要根號', min:6},
+      {warm:1, txt:'暖身：面積 9、4、2 的正方形', sub:'整數邊長拼得出來嗎？', min:6},
       {st:'blk', lv:0, txt:'積木 第 1 關 √8', sub:'每塊面積 2，每邊 2 塊', min:4},
       {st:'blk', lv:1, txt:'積木 第 2 關 √18', sub:'固定每塊面積 2，只改每邊塊數', min:4},
       {st:'blk', lv:2, txt:'積木 第 3 關 √72', sub:'一路拆到最小', min:5},
@@ -761,7 +764,7 @@ function renderTop(){
   $('tWho').textContent = G.user?'換人':'登入';
   const s=SMAP[view];
   $('midLabel').innerHTML = s?`<span class="tag" style="background:${s.hex}">第 ${s.no} 站</span>${esc(s.name)}・${esc(s.idea)}`:
-    ({dash:'教師看板',warm:'暖身：為什麼需要根號？',final:'最後挑戰：我真的會了嗎？'}[view]||'學習地圖');
+    ({dash:'教師看板',warm:'暖身：正方形的邊長是多少？',final:'最後挑戰：我真的會了嗎？'}[view]||'學習地圖');
   renderSync();
 }
 function renderTools(){
@@ -918,28 +921,14 @@ function PROG_HTML(){ return `
 
 /* ---------- 暖身：面積 9、16、4 → 面積 2 找不到整數邊長 ---------- */
 const WARM=[9,16,4,2];
-let W={i:0,s:null,tried:{}};
+let W={i:0,s:null,tried:{},p:0};
 function renderWarm(){
-  const A=WARM[W.i], s=W.s, two=A===2, cell=two?96:46, n=two?3:6, ox=40, oy=30;
-  let g=`<svg viewBox="0 0 ${n*cell+(two?200:80)} ${n*cell+(two?110:60)}" class="wsvg">`;
+  const A=WARM[W.i], s=W.s, two=A===2;
+  if(two) return renderWarm2();
+  const cell=46, n=6, ox=40, oy=30;
+  let g=`<svg viewBox="0 0 ${n*cell+80} ${n*cell+60}" class="wsvg">`;
   for(let i=0;i<=n;i++){ g+=`<line x1="${ox+i*cell}" y1="${oy}" x2="${ox+i*cell}" y2="${oy+n*cell}" stroke="#e3e1da"/><line x1="${ox}" y1="${oy+i*cell}" x2="${ox+n*cell}" y2="${oy+i*cell}" stroke="#e3e1da"/>`; }
-  const twoDone = two && W.tried[1] && W.tried[2];
-  if(two){
-    /* 面積 2：試過的正方形都留在圖上，從同一個角疊放，直接比大小 */
-    const sqs=[1,2,3].filter(v=>W.tried[v]).map(v=>({v,side:v,c:v===1?'#3d6fb0':(v===2?'#b4532f':'#7a3017'),lab:'面積 '+v*v,dash:''}));
-    if(twoDone) sqs.push({v:'r',side:Math.SQRT2,c:'#127369',lab:'面積 2',dash:'9 6'});
-    const mx=Math.max(0,...sqs.map(q=>q.side)), lx=ox+mx*cell+34;
-    sqs.sort((a,b)=>b.side-a.side).forEach(q=>{ const w=q.side*cell, y=oy+n*cell-w;
-      g+=`<rect x="${ox}" y="${y}" width="${w}" height="${w}" fill="${q.c}" fill-opacity="${q.v==='r'?.22:.10}" stroke="${q.c}" stroke-width="${q.v==='r'?5:4}" ${q.dash?`stroke-dasharray="${q.dash}"`:''}/>`; });
-    sqs.forEach(q=>{ const w=q.side*cell, y=oy+n*cell-w;
-      g+=`<circle cx="${ox+w}" cy="${y}" r="5" fill="${q.c}"/><line x1="${ox+w}" y1="${y}" x2="${lx-6}" y2="${y}" stroke="${q.c}" stroke-width="2" stroke-dasharray="3 4"/>`;
-      g+=`<text x="${lx}" y="${y+8}" font-size="22" font-weight="900" fill="${q.c}">${q.lab}</text>`; });
-    /* 底邊尺：0、1、√2、2、3 */
-    const yb=oy+n*cell;
-    [0,1,2,3].forEach(t=>{ g+=`<line x1="${ox+t*cell}" y1="${yb}" x2="${ox+t*cell}" y2="${yb+10}" stroke="#6f7486" stroke-width="2"/><text x="${ox+t*cell}" y="${yb+32}" text-anchor="middle" font-size="20" font-weight="800" fill="#4f5668">${t}</text>`; });
-    if(twoDone){ const xr=ox+Math.SQRT2*cell; g+=`<line x1="${xr}" y1="${yb-6}" x2="${xr}" y2="${yb+14}" stroke="#127369" stroke-width="4"/><text x="${xr}" y="${yb+56}" text-anchor="middle" font-size="22" font-weight="900" fill="#127369">√2</text>`; }
-  }
-  if(s && !two){ const sq=s*s, c= sq===A?'#127369':(sq<A?'#3d6fb0':'#b4532f');
+  if(s){ const sq=s*s, c= sq===A?'#127369':(sq<A?'#3d6fb0':'#b4532f');
     g+=`<rect x="${ox}" y="${oy+(n-s)*cell}" width="${s*cell}" height="${s*cell}" fill="${c}" fill-opacity=".18" stroke="${c}" stroke-width="4"/>`;
     g+=`<text x="${ox+s*cell/2}" y="${oy+(n-s)*cell+s*cell/2+8}" text-anchor="middle" font-size="24" font-weight="900" fill="${c}">面積 ${sq}</text>`;
     g+=`<text x="${ox+s*cell/2}" y="${oy+n*cell+30}" text-anchor="middle" font-size="20" font-weight="800" fill="${c}">邊長 ${s}</text>`; }
@@ -947,19 +936,80 @@ function renderWarm(){
   let msg='';
   if(s){ const sq=s*s;
     if(sq===A) msg=`<div class="wfb ok">✔ ${s} × ${s} = ${A}，面積 ${A} 的正方形，邊長是 ${s}。</div>`;
-    else msg=`<div class="wfb ${sq<A?'lo':'hi'}">${s} × ${s} = ${sq}，${sq<A?'比':'比'} ${A} ${sq<A?'小':'大'}。</div>`; }
-  if(twoDone) msg=`<div class="wfb ok">邊長 1 太小（面積 1），邊長 2 太大（面積 4）。面積 2 的正方形，邊長介於 1 和 2 之間，<b>沒有整數</b>。我們把這個數寫成 <b>√2</b>：√2 × √2 = 2，√2 ≈ 1.414。</div><div class="wcmp">面積　1 &lt; <b>2</b> &lt; 4<br>邊長　1 &lt; <b>√2</b> &lt; 2</div>`;
+    else msg=`<div class="wfb ${sq<A?'lo':'hi'}">${s} × ${s} = ${sq}，比 ${A} ${sq<A?'小':'大'}。</div>`; }
   const ok = s && s*s===A;
   $('vWarm').innerHTML=`<div class="page l"><div class="kicker">暖身 ${W.i+1} / ${WARM.length}</div>
       <div class="title" style="font-size:44px">面積 ${A} 的正方形，邊長是多少？</div><div class="bar"></div>
       <p class="lead">點下面的邊長，左下角會畫出那個大小的正方形。找找看哪個邊長剛好拼出面積 ${A}。</p>
-      <div class="wbtns">${(two?[1,2,3]:[1,2,3,4,5]).map(v=>`<button class="wb ${s===v?'on':''}" data-v="${v}">邊長 ${v}</button>`).join('')}</div>
+      <div class="wbtns">${[1,2,3,4,5].map(v=>`<button class="wb ${s===v?'on':''}" data-v="${v}">邊長 ${v}</button>`).join('')}</div>
       ${msg}
-      <div class="bigacts">${ok&&W.i<3?`<button class="btn big" id="wNext">下一題 →</button>`:''}${twoDone?`<button class="btn big" id="wEnd">我知道了，去拼面積 8 →</button>`:''}</div>
-    </div><div class="page r wr">${g}<p class="lead" style="text-align:center">${two?(twoDone?'正方形都疊在同一個角：面積 2 夾在面積 1 和面積 4 中間，邊長也夾在 1 和 2 中間。':'試過的正方形會留在圖上。試試邊長 1 和邊長 2，再比一比。'):'一小格的面積是 1。'}</p></div>`;
-  $('vWarm').querySelectorAll('.wb').forEach(b=>b.onclick=()=>{ W.s=+b.dataset.v; if(A===2) W.tried[W.s]=true; RT.log({st:'暖',lv:A,type:'answer',ok:W.s*W.s===A?1:(A===2?'':0),detail:'邊長'+W.s}); renderWarm(); });
-  if($('wNext')) $('wNext').onclick=()=>{ W.i++; W.s=null; renderWarm(); };
-  if($('wEnd')) $('wEnd').onclick=()=>{ G.warm=Date.now(); save(); RT.log({st:'暖',lv:'',type:'done',ok:1,detail:'warm'}); W={i:0,s:null,tried:{}}; openStation('blk',0); };
+      <div class="bigacts">${ok?`<button class="btn big" id="wNext">下一題 →</button>`:''}</div>
+    </div><div class="page r wr">${g}<p class="lead" style="text-align:center">一小格的面積是 1。</p></div>`;
+  $('vWarm').querySelectorAll('.wb').forEach(b=>b.onclick=()=>{ W.s=+b.dataset.v; RT.log({st:'暖',lv:A,type:'answer',ok:W.s*W.s===A?1:0,detail:'邊長'+W.s}); renderWarm(); });
+  if($('wNext')) $('wNext').onclick=()=>{ W.i++; W.s=null; W.p=0; renderWarm(); };
+}
+
+/* 面積 2：一步一步來，√2 留到最後才出現
+   p0 試整數邊長 1、2（3）→ p1 圖上出現面積 2 的正方形，邊長「？」介於哪兩個整數
+   → p2 試小數 1.3～1.6 → p3 介紹新記號 √2 */
+function renderWarm2(){
+  const p=W.p||0, cell=96, n=3, ox=40, oy=30, yb=oy+n*cell, fmt=v=>String(v);
+  const tried=W.tried, dec=W.dec||{};
+  let g=`<svg viewBox="0 0 ${n*cell+200} ${n*cell+110}" class="wsvg">`;
+  for(let i=0;i<=n;i++){ g+=`<line x1="${ox+i*cell}" y1="${oy}" x2="${ox+i*cell}" y2="${yb}" stroke="#e3e1da"/><line x1="${ox}" y1="${oy+i*cell}" x2="${ox+n*cell}" y2="${oy+i*cell}" stroke="#e3e1da"/>`; }
+  const sqs=[1,2,3].filter(v=>tried[v]).map(v=>({side:v,c:v===1?'#3d6fb0':(v===2?'#b4532f':'#7a3017'),lab:'面積 '+v*v,w:4}));
+  if(p>=2) Object.keys(dec).forEach(k=>{ const v=+k, a=+(v*v).toFixed(2); sqs.push({side:v,c:a<2?'#5b7fb8':'#c9744f',lab:`面積 ${a}`,w:2,thin:1}); });
+  if(p>=1) sqs.push({side:Math.SQRT2,c:'#127369',lab:'面積 2',w:5,dash:'9 6',fill:.22});
+  sqs.sort((a,b)=>b.side-a.side).forEach(q=>{ const w=q.side*cell;
+    g+=`<rect x="${ox}" y="${yb-w}" width="${w}" height="${w}" fill="${q.c}" fill-opacity="${q.fill||(q.thin?0:.10)}" stroke="${q.c}" stroke-width="${q.w}" ${q.dash?`stroke-dasharray="${q.dash}"`:''}/>`; });
+  /* 標籤：只標整數正方形與面積 2，小數的寫在左邊訊息裡，避免擠在一起 */
+  const mx=Math.max(1,...sqs.map(q=>q.side)), lx=ox+mx*cell+34;
+  sqs.filter(q=>!q.thin).forEach(q=>{ const w=q.side*cell, y=yb-w;
+    g+=`<circle cx="${ox+w}" cy="${y}" r="5" fill="${q.c}"/><line x1="${ox+w}" y1="${y}" x2="${lx-6}" y2="${y}" stroke="${q.c}" stroke-width="2" stroke-dasharray="3 4"/><text x="${lx}" y="${y+8}" font-size="22" font-weight="900" fill="${q.c}">${q.lab}</text>`; });
+  [0,1,2,3].forEach(t=>{ g+=`<line x1="${ox+t*cell}" y1="${yb}" x2="${ox+t*cell}" y2="${yb+10}" stroke="#6f7486" stroke-width="2"/><text x="${ox+t*cell}" y="${yb+32}" text-anchor="middle" font-size="20" font-weight="800" fill="#4f5668">${t}</text>`; });
+  if(p>=1){ const xr=ox+Math.SQRT2*cell; g+=`<line x1="${xr}" y1="${yb-6}" x2="${xr}" y2="${yb+14}" stroke="#127369" stroke-width="4"/><text x="${xr}" y="${yb+58}" text-anchor="middle" font-size="24" font-weight="900" fill="#127369">${p>=3?'√2':'？'}</text>`; }
+  g+='</svg>';
+
+  let lead='', body='', acts='', cap='';
+  const has12 = tried[1] && tried[2];
+  if(p===0){
+    lead='點下面的邊長，左下角會畫出那個大小的正方形。試過的會留在圖上。';
+    body=`<div class="wbtns">${[1,2,3].map(v=>`<button class="wb ${W.s===v?'on':''}" data-v="${v}">邊長 ${v}</button>`).join('')}</div>`;
+    if(W.s) body+=`<div class="wfb ${W.s*W.s<2?'lo':'hi'}">${W.s} × ${W.s} = ${W.s*W.s}，比 2 ${W.s*W.s<2?'小':'大'}。</div>`;
+    if(has12){ body+=`<div class="wfb ok">邊長 1 → 面積 1，太小；邊長 2 → 面積 4，太大。整數邊長都拼不出面積 2。</div>`;
+      acts=`<button class="btn big" id="wP1">那面積 2 的正方形在哪裡？→</button>`; }
+    cap= has12?'面積 2 應該比面積 1 大、比面積 4 小。':'先試邊長 1 和邊長 2。';
+  } else if(p===1){
+    lead='綠色虛線就是面積 2 的正方形。它的邊長「？」，在尺上哪兩個整數之間？';
+    body=`<div class="wq"><input class="fin" id="wa" inputmode="numeric"> &lt; 邊長？ &lt; <input class="fin" id="wb2" inputmode="numeric"><button class="btn" id="wChk">確認</button></div>${W.fb||''}`;
+    cap='比一比：綠色正方形夾在藍色和紅色中間。';
+  } else if(p===2){
+    lead='邊長在 1 和 2 之間，那會是 1 點多少？選一個小數試試看。';
+    body=`<div class="wbtns">${[1.3,1.4,1.5,1.6].map(v=>`<button class="wb ${dec[v]?'on':''}" data-d="${v}">邊長 ${v}</button>`).join('')}</div>`;
+    const ks=Object.keys(dec).map(Number).sort((a,b)=>a-b);
+    if(ks.length) body+=`<div class="wfb">${ks.map(v=>{const a=+(v*v).toFixed(2);return `${v} × ${v} = ${a}，${a<2?'比 2 小':'比 2 大'}`}).join('<br>')}</div>`;
+    if(dec[1.4]&&dec[1.5]){ body+=`<div class="wfb ok">1.4 還太小，1.5 又太大。再試 1.41（面積 1.9881）、1.42（面積 2.0164）也一樣：<b>怎麼試都不剛好等於 2。</b></div>`;
+      acts=`<button class="btn big" id="wP3">那這個邊長要怎麼寫？→</button>`; }
+    cap='細線是你試的小數正方形，看看它們離綠色虛線多近。';
+  } else {
+    lead='這個邊長寫不成整數，也寫不成剛好的小數。數學家給它一個新記號：';
+    body=`<div class="wfb ok">面積 2 的正方形，邊長寫成 <b>√2</b>，讀作「根號 2」。<br>√2 × √2 = 2，√2 ≈ 1.414</div><div class="wcmp">面積　1 &lt; <b>2</b> &lt; 4<br>邊長　1 &lt; <b>√2</b> &lt; 2</div>`;
+    acts=`<button class="btn big" id="wEnd">我知道了，去拼面積 8 →</button>`;
+    cap='尺上的「？」就是 √2。';
+  }
+  $('vWarm').innerHTML=`<div class="page l"><div class="kicker">暖身 ${W.i+1} / ${WARM.length}　步驟 ${p+1} / 4</div>
+      <div class="title" style="font-size:44px">面積 2 的正方形，邊長是多少？</div><div class="bar"></div>
+      <p class="lead">${lead}</p>${body}<div class="bigacts">${acts}</div>
+    </div><div class="page r wr">${g}<p class="lead" style="text-align:center">${cap}</p></div>`;
+  $('vWarm').querySelectorAll('.wb[data-v]').forEach(b=>b.onclick=()=>{ W.s=+b.dataset.v; W.tried[W.s]=true; RT.log({st:'暖',lv:2,type:'answer',ok:'',detail:'邊長'+W.s}); renderWarm(); });
+  $('vWarm').querySelectorAll('.wb[data-d]').forEach(b=>b.onclick=()=>{ W.dec=W.dec||{}; W.dec[+b.dataset.d]=true; RT.log({st:'暖',lv:2,type:'answer',ok:'',detail:'小數'+b.dataset.d}); renderWarm(); });
+  if($('wP1')) $('wP1').onclick=()=>{ W.p=1; W.fb=''; renderWarm(); };
+  if($('wChk')) $('wChk').onclick=()=>{ const a=+$('wa').value, b=+$('wb2').value, ok=a===1&&b===2;
+    RT.log({st:'暖',lv:2,type:'answer',step:'between',ok:ok?1:0,detail:a+'<?<'+b});
+    if(ok){ W.p=2; W.fb=''; } else W.fb=`<div class="wfb hi">${(a&&b&&a<b)?'看尺上綠色的刻度「？」，它的左邊、右邊各是哪個整數？':'請填兩個整數，左邊小、右邊大。'}</div>`;
+    renderWarm(); };
+  if($('wP3')) $('wP3').onclick=()=>{ W.p=3; renderWarm(); };
+  if($('wEnd')) $('wEnd').onclick=()=>{ G.warm=Date.now(); save(); RT.log({st:'暖',lv:'',type:'done',ok:1,detail:'warm'}); W={i:0,s:null,tried:{},p:0}; openStation('blk',0); };
 }
 
 /* ---------- 最後挑戰 ---------- */
