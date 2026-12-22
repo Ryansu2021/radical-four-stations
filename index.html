@@ -296,6 +296,67 @@ input,textarea{font-family:inherit;color:var(--ink)}
 .tl.self .item .dot{width:32px;height:32px;font-size:15px}
 .tl.self .lesson span{font-size:22px}
 .credit{margin-top:8px;padding-top:6px;border-top:1px solid var(--line-b);font-size:21px;font-weight:700;color:var(--ink2)}
+
+/* 自學首頁 */
+.home .page{display:flex;flex-direction:column;min-height:0}
+.home-l{padding:28px 48px 20px!important}
+.home-l .title{font-size:52px;margin:2px 0 0;white-space:nowrap}
+.home-l .hq{flex:1 1 auto;min-height:120px;display:flex;justify-content:center;align-items:center;margin:4px 0}
+.home-l .hq svg{height:100%;max-height:380px;width:auto;max-width:100%}
+.hgoal{font-size:22px;font-weight:700;color:var(--ink2);line-height:1.5;margin:4px 0 12px}
+.hgoal b{color:var(--teal)}
+.home-l .btn.big{align-self:flex-start;font-size:24px;padding:14px 30px}
+.home-l .smallacts{margin-top:10px;align-items:center;gap:14px}
+.home-l .selfhint{font-size:15px;color:var(--ink3);font-weight:700}
+.home-l .credit{font-size:16px}
+.home-r{padding:22px 34px 18px!important;gap:6px}
+.hrow-lab{font-size:17px;font-weight:900;color:var(--ink2);margin-top:2px}
+.hrow{flex:1 1 0;min-height:0;display:flex;align-items:stretch;gap:10px}
+.hcard{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px;text-align:left}
+.hcard:hover{border-color:var(--c)}
+.hcard.hi{border:3px solid var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 18%,transparent)}
+.hcard.pulse{animation:hpulse .5s 3}
+@keyframes hpulse{50%{transform:scale(1.03)}}
+.hcard .pic{flex:1 1 auto;min-height:0;max-height:150px;width:100%;display:flex;justify-content:center}
+.hcard .pic svg{height:100%;width:auto;max-width:100%}
+.hcard .txt{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;min-width:0}
+.hcard .no{display:none;color:#fff;font-weight:900;font-size:14px;border-radius:5px;padding:1px 8px}
+.hcard b{font-family:var(--f-display);font-size:26px;font-weight:900;line-height:1.2}
+.hcard em{font-style:normal;font-size:18px;font-weight:800;color:var(--ink2);line-height:1.3}
+.hcard .dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-top:3px}
+.hcard .dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--c);background:#fff}
+.hcard .dots i.on{background:var(--c)}
+.hcard .tag{position:absolute;top:-11px;right:12px;background:var(--c);color:#fff;font-size:13px;font-weight:900;border-radius:20px;padding:2px 10px}
+.hcard .tag.ok{background:var(--teal)}
+.hcard.sdone:not(.hi){opacity:.85}
+.harrow,.hgap{flex:0 0 auto;width:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:var(--ink3);gap:4px}
+.hgap{font-size:0}
+.bchip{border:1.5px dashed #b4532f;background:#fff7f2;color:#7a3017;font-size:14px;font-weight:800;border-radius:8px;padding:3px 7px;line-height:1.3;max-width:100%}
+.bchip.done{border-style:solid;background:#eaf6f0;border-color:#3f8f6b;color:#0d4f48}
+.harrow .bchip,.hgap .bchip{white-space:normal;text-align:center}
+.hmid{display:flex;justify-content:center}
+.hfinal{display:flex;align-items:center;gap:12px;justify-content:flex-end;margin-top:4px}
+.hstar{flex:1;max-width:520px;border:2.5px solid #1c2130;background:#fff;border-radius:12px;font-size:20px;font-weight:900;padding:9px 16px}
+.hstar.hi{background:#1c2130;color:#fff}
+.hstar.sdone{border-color:var(--teal);color:var(--teal)}
+.hd-top{display:flex;align-items:center;gap:16px}
+.hd-name{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:28px;font-weight:900}
+.hd-name .no{color:#fff;font-size:16px;border-radius:6px;padding:2px 10px;font-family:inherit}
+.hd-body{flex:1;min-height:0;display:flex;gap:18px;align-items:stretch;margin-top:10px}
+.hd-pic{flex:0 0 auto;width:150px;display:flex;align-items:flex-start}
+.hd-pic svg{width:100%}
+.hd-tiles{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:10px}
+.ltile{position:relative;background:#fff;border:2.5px solid var(--c);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px}
+.ltile .lv{font-size:19px;font-weight:900;color:var(--ink3)}
+.ltile .nm{font-size:36px;font-weight:900;color:var(--ink)}
+.ltile .st{font-size:14px;font-weight:900;color:var(--ink3);min-height:18px}
+.ltile.done{background:var(--c);border-color:var(--c)}
+.ltile.done .lv,.ltile.done .nm,.ltile.done .st{color:#fff}
+.hd-foot{display:flex;justify-content:flex-end;margin-top:8px}
+.hd-foot .bchip{font-size:15px;padding:6px 12px}
+.portrait .home-l{flex:0 0 auto!important}
+.portrait .home-l .hq{height:230px;flex:none}
+.portrait .home-r{flex:1}
 </style>
 <script>
 /* 根號：把文字裡的 √8、√(k²×a) 換成「勾＋上橫線一筆連成」的根號。
@@ -855,6 +916,8 @@ function continueLearning(){
 /* ---------- 學習地圖：學生簡易模式／完整地圖 ---------- */
 let mapLesson=null;
 function renderMap(){
+  $('vMap').classList.remove('home');
+  if(!teacher && !G.user) return renderSelfHome();
   const full = teacher || G.mapFull;
   const selfMode = !teacher && !G.user, R = selfMode ? 'self' : G.route;
   if(!full) return renderSimpleMap();
@@ -919,6 +982,86 @@ function twoCols(blocks){
   if(cut===0) cut=1;
   return `<div class="col">${blocks.slice(0,cut).join('')}</div><div class="col">${blocks.slice(cut).join('')}</div>`;
 }
+
+/* ---------- 自學首頁：圖為主、文字為輔 ---------- */
+let homeSt=null;
+const HOME_Q={blk:'一邊由幾段接成？', cut:'怎麼切才最簡？', sq:'重拼之後，邊長多少？', pen:'兩段接起來有多長？'};
+function homePic(id,c){
+  const S='<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">';
+  if(id==='blk'){ let g=''; for(let i=0;i<2;i++) for(let j=0;j<2;j++) g+=`<rect x="${22+i*38}" y="${14+j*38}" width="36" height="36" rx="3" fill="${c}" fill-opacity=".22" stroke="${c}" stroke-width="3"/>`;
+    return S+g+`<path d="M22 100v8h74v-8" fill="none" stroke="${c}" stroke-width="3.5"/><text x="59" y="104" text-anchor="middle" font-size="0" fill="${c}"></text></svg>`; }
+  if(id==='cut'){ let g=`<rect x="18" y="14" width="84" height="84" fill="#fff" stroke="${c}" stroke-width="4"/><rect x="18" y="14" width="28" height="28" fill="${c}" fill-opacity=".25"/>`;
+    for(let k=1;k<3;k++) g+=`<line x1="${18+k*28}" y1="14" x2="${18+k*28}" y2="98" stroke="${c}" stroke-width="2.5" stroke-dasharray="6 5"/><line x1="18" y1="${14+k*28}" x2="102" y2="${14+k*28}" stroke="${c}" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+    return S+g+'</svg>'; }
+  if(id==='sq'){ return S+`<polygon points="60,8 112,60 60,112 8,60" fill="${c}" fill-opacity=".12" stroke="${c}" stroke-width="3.5"/><rect x="34" y="34" width="52" height="52" fill="${c}" fill-opacity=".3" stroke="${c}" stroke-width="3"/><polygon points="34,34 86,34 60,8" fill="#f2b366" stroke="${c}" stroke-width="2.5"/><polygon points="34,86 86,86 60,112" fill="#ee8a7e" stroke="${c}" stroke-width="2.5"/><polygon points="34,34 34,86 8,60" fill="#f2a6d0" stroke="${c}" stroke-width="2.5"/><polygon points="86,34 86,86 112,60" fill="#7fd99a" stroke="${c}" stroke-width="2.5"/></svg>`; }
+  return S+`<polygon points="60,10 108,58 60,58" fill="#ef9a7c" stroke="#333" stroke-width="2"/><polygon points="60,10 36,34 60,58" fill="#f2a6d0" stroke="#333" stroke-width="2"/><polygon points="36,34 12,58 36,82 60,82 60,58" fill="#f6c142" stroke="#333" stroke-width="2"/><polygon points="60,58 108,58 60,106 60,82" fill="#6ad47f" stroke="#333" stroke-width="2"/>
+    <line x1="12" y1="58" x2="36" y2="34" stroke="${c}" stroke-width="6" stroke-linecap="round"/><line x1="36" y1="34" x2="60" y2="10" stroke="#b4532f" stroke-width="6" stroke-linecap="round"/></svg>`;
+}
+function stDone(id){ const {d,n}=stProg(id); return d>=n; }
+function stNextLv(id){ const p=G.prog[id]||{}, n=SMAP[id].levels.length; for(let i=0;i<n;i++){ const k=p[i]; if(!k||k==='demo') return i; } return 0; }
+function homeNext(){
+  if(!itemDone({warm:1})) return {lab:'從第 1 站開始 ▶', f:()=>show('warm'), hi:['blk']};
+  if(!stDone('blk')) return {lab:(stProg('blk').d?'繼續第 1 站 ▶':'從第 1 站開始 ▶'), f:()=>openStation('blk',stNextLv('blk')), hi:['blk']};
+  if(!stDone('cut')) return {lab:'前往第 2 站 ▶', f:()=>openStation('cut',stNextLv('cut')), hi:['cut']};
+  const rest=['sq','pen'].filter(id=>!stDone(id));
+  if(rest.length===2) return {lab:'選第 3 或第 4 站 ▶', f:()=>{ document.querySelectorAll('.hcard.hi').forEach(c=>{ c.classList.remove('pulse'); void c.offsetWidth; c.classList.add('pulse'); }); }, hi:rest};
+  if(rest.length===1) return {lab:`前往第 ${SMAP[rest[0]].no} 站 ▶`, f:()=>openStation(rest[0],stNextLv(rest[0])), hi:rest};
+  if(!itemDone({final:1})) return {lab:'最後挑戰 ★', f:()=>show('final'), hi:['final']};
+  return {lab:'四站都完成了！挑一站複習', f:()=>{}, hi:[]};
+}
+function bChip(b){ const s=bState(b); return `<button class="bchip ${s===3?'done':''}" data-br="${b}" title="過橋題：${esc(BRIDGES[b].title)}">🌉 ${B_ICON[s]} ${esc(BRIDGES[b].title)}</button>`; }
+function hCard(id,nx){
+  const s=SMAP[id], p=G.prog[id]||{};
+  const dots=s.levels.map((_,i)=>{ const k=p[i]; return `<i class="${k&&k!=='demo'?'on':''}" style="--c:${s.hex}"></i>`; }).join('');
+  return `<button class="hcard ${nx.hi.includes(id)?'hi':''} ${stDone(id)?'sdone':''}" data-hs="${id}" style="--c:${s.hex}">
+    <span class="pic">${homePic(id,s.hex)}</span>
+    <span class="txt"><span class="no" style="background:${s.hex}">0${s.no}</span><b><span style="color:${s.hex}">0${s.no}</span> ${esc(s.name)}</b><em>${esc(HOME_Q[id])}</em><span class="dots">${dots}</span></span>
+    ${nx.hi.includes(id)?'<span class="tag">建議下一站</span>':''}${stDone(id)?'<span class="tag ok">✔ 完成</span>':''}</button>`;
+}
+function homeDetail(id){
+  const s=SMAP[id], p=G.prog[id]||{}, b=STATION_BRIDGE[id];
+  const tiles=s.levels.map((nm,i)=>{ const k=p[i], d=k&&k!=='demo';
+    return `<button class="ltile ${d?'done':''}" data-st="${id}" data-lv="${i}" style="--c:${s.hex}"><span class="lv">第 ${i+1} 關</span><span class="nm">${esc(nm)}</span><span class="st">${d?'✔':(k==='demo'?'看過示範':'')}</span></button>`; }).join('');
+  return `<div class="hd-top"><button class="linkbtn" id="hBack">← 回到四站路線</button><span class="hd-name"><span class="no" style="background:${s.hex}">0${s.no}</span>${esc(s.name)}</span></div>
+    <div class="hd-body"><span class="hd-pic">${homePic(id,s.hex)}</span><div class="hd-tiles" style="grid-template-columns:repeat(${s.levels.length<=4?2:3},1fr)">${tiles}</div></div>
+    <div class="hd-foot">${bChip(b)}</div>`;
+}
+function radHtml(t){ return t.replace(/√(\d+)/g,'<span class="rad"><span class="r">√</span><span class="ov">$1</span></span>'); }
+function renderSelfHome(){
+  const nx=homeNext(), fd=itemDone({final:1});
+  const right = homeSt ? homeDetail(homeSt) : `
+    <div class="hrow-lab">① 先學這兩站</div>
+    <div class="hrow">${hCard('blk',nx)}<span class="harrow">→${bChip('b1')}</span>${hCard('cut',nx)}</div>
+    <div class="hmid">${bChip('b2')}</div>
+    <div class="hrow-lab">② 再選一站挑戰（先做哪一站都可以）</div>
+    <div class="hrow">${hCard('sq',nx)}<span class="hgap">${bChip('b3')}</span>${hCard('pen',nx)}</div>
+    <div class="hfinal">${bChip('b4')}<button class="hstar ${nx.hi.includes('final')?'hi':''} ${fd?'sdone':''}" data-final="1">★ 最後挑戰：我真的會了嗎？${fd?' ✔':''}</button></div>`;
+  $('vMap').innerHTML = `
+    <div class="page l home-l">
+      <div class="kicker">八年級數學・最簡根式</div>
+      <div class="title">一條邊<em>有多長？</em></div>
+      <div class="hq"><svg viewBox="0 -14 300 248" xmlns="http://www.w3.org/2000/svg">
+        <rect x="70" y="50" width="170" height="170" fill="#e7f3f1" stroke="#127369" stroke-width="6"/>
+        <text x="155" y="128" text-anchor="middle" font-size="24" font-weight="800" fill="#475569">面積</text>
+        <text x="155" y="178" text-anchor="middle" font-size="56" font-weight="900" fill="#1c2130">8</text>
+        <path d="M70 34v-10h170v10" fill="none" stroke="#b4532f" stroke-width="5"/>
+        <text x="155" y="16" text-anchor="middle" font-size="28" font-weight="900" fill="#b4532f">邊長 = ？</text></svg></div>
+      <p class="hgoal">學完四站，你能<b>看圖找出邊長</b>，並寫成<b>最簡根式</b>。</p>
+      <button class="btn big" id="hGo">${nx.lab}</button>
+      <div class="smallacts"><button class="linkbtn" id="mProg">我的進度 ▸</button><span class="selfhint">要跟老師的課堂流程，請按下方「登入」。</span></div>
+      <div class="credit">本內容參考來源：盧昭雯老師補強課程教案與蘇漢哲老師互動式網頁發想。</div>
+    </div>
+    <div class="page r home-r ${homeSt?'detail':''}">${right}</div>`;
+  $('vMap').classList.add('home');
+  $('hGo').onclick=nx.f;
+  $('mProg').onclick=openProgress;
+  $('vMap').querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>{ homeSt=b.dataset.hs; renderSelfHome(); });
+  $('vMap').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>openStation(b.dataset.st,+b.dataset.lv));
+  $('vMap').querySelectorAll('[data-br]').forEach(b=>b.onclick=(e)=>{ e.stopPropagation(); openBridge(b.dataset.br, bState(b.dataset.br)===0?'before':'after'); });
+  $('vMap').querySelectorAll('[data-final]').forEach(b=>b.onclick=()=>show('final'));
+  if($('hBack')) $('hBack').onclick=()=>{ homeSt=null; renderSelfHome(); };
+}
+
 function renderSimpleMap(){
   const {L,todo}=nextItems();
   const started = doneCount()>0 || !!G.warm || !!G.last;
