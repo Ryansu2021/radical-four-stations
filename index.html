@@ -267,6 +267,33 @@ input,textarea{font-family:inherit;color:var(--ink)}
 #rotateHint button{border:2px solid #fff;background:none;color:#fff;border-radius:12px;min-height:48px;padding:0 18px;font-size:16px;font-weight:800}
 .portrait .abil{grid-template-columns:repeat(3,1fr)}
 .portrait .mrow .mname{width:110px}
+
+/* 課堂路線：撐滿高度、字放大、完成的圓圈一律白勾 */
+.item.done .dot{color:#fff!important}
+.tl.cls{align-content:stretch;align-items:stretch;overflow:hidden}
+.tl.cls .col{display:flex;flex-direction:column;min-height:0}
+.tl.cls .blk{display:flex;flex-direction:column;flex:1 1 auto}
+.tl.cls .item{flex:1 1 auto;min-height:44px;max-height:86px;gap:12px}
+.tl.one{grid-template-columns:1fr}
+.tl.one .lesson{display:none}
+.tl.cls.one .item .tx b{font-size:25px}
+.tl.cls.one .item .tx small{font-size:18px}
+.ltabs{display:flex;gap:8px;margin:2px 0 6px}
+.ltabs button{flex:1;border:2px solid var(--line-b);background:#fff;border-radius:10px;padding:6px 10px;font-weight:900;font-size:15px;color:var(--ink2);text-align:left}
+.ltabs button span{display:block;font-family:var(--f-display);font-size:19px;color:var(--ink)}
+.ltabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.ltabs button.on span{color:#fff}
+.tl.cls .item .dot{width:36px;height:36px;font-size:16px;border-width:3px}
+.tl.cls .item .tx b{font-size:21px;line-height:1.25}
+.tl.cls .item .tx small{font-size:16px;color:var(--ink2);line-height:1.3}
+.tl.cls .item .min{font-size:16px;color:var(--ink2)}
+.tl.cls .lesson{font-size:17px;margin:4px 0 4px}
+.tl.cls .lesson span{font-size:25px}
+.tl.cls .lesson em{font-size:16px}
+.tl.self .item .tx b{font-size:18px}
+.tl.self .item .tx small{font-size:14.5px;color:var(--ink2)}
+.tl.self .item .dot{width:32px;height:32px;font-size:15px}
+.tl.self .lesson span{font-size:22px}
 </style>
 <script>
 /* 根號：把文字裡的 √8、√(k²×a) 換成「勾＋上橫線一筆連成」的根號。
@@ -640,7 +667,7 @@ function fit(){
   st.style.transform=`scale(${s})`; st.style.left=((innerWidth-W*s)/2)+'px'; st.style.top=((innerHeight-H*s)/2)+'px';
   $('rotateHint').classList.toggle('hidden', !(portrait && innerWidth<600 && !sessionStorage.getItem('rad4_portrait_ok')));
 }
-addEventListener('resize',fit);
+addEventListener('resize',()=>{ fit(); if(view==='map'&&(teacher||G.mapFull)){ clearTimeout(window.__rmT); window.__rmT=setTimeout(renderMap,200); } });
 
 /* ---------- 紀錄：本機一份；有登入且有雲端網址時才上傳，收到回覆才算同步 ---------- */
 function gasUrl(){ return localStorage.getItem('rad4_gas') || GAS_URL_DEFAULT; }
@@ -824,6 +851,7 @@ function continueLearning(){
 }
 
 /* ---------- 學習地圖：學生簡易模式／完整地圖 ---------- */
+let mapLesson=null;
 function renderMap(){
   const full = teacher || G.mapFull;
   const selfMode = !teacher && !G.user, R = selfMode ? 'self' : G.route;
@@ -849,7 +877,13 @@ function renderMap(){
         return `<button class="item bridge ${bState(b)===3?'done':''}" data-br="${b}"><span class="dot" style="border-color:#b4532f;color:#b4532f">${B_ICON[bState(b)]}</span><span class="tx"><b>過橋題：${esc(BRIDGES[b].title)}</b><small>${B_TXT[bState(b)]}</small></span></button>`})():'')+'</div>')
       .concat([`<div class="blk"><div class="lesson">總結<span>最後挑戰</span></div><button class="item ${itemDone({final:1})?'done':''}" data-final="1"><span class="dot" style="border-color:#1c2130;color:#1c2130">${itemDone({final:1})?'✔':'★'}</span><span class="tx"><b>最後挑戰：我真的會了嗎？</b><small>5 題，不看圖、不給提示</small></span></button></div>`]);
   }
-  right = R==='self' ? `<div class="col">${right[0]}</div><div class="col">${right[1]}</div><div class="col">${right.slice(2).join('')}</div>` : twoCols(right);
+  let lessonTabs='';
+  const oneLes = R==='full3' || (R==='core2' && innerWidth/innerHeight<1.7);
+  if(oneLes){ const Ls=curRoute().lessons;
+    if(mapLesson==null||mapLesson>=Ls.length){ mapLesson=Ls.findIndex(L=>L.items.some(it=>!it.extra&&!itemDone(it))); if(mapLesson<0) mapLesson=0; }
+    lessonTabs=`<div class="ltabs">${Ls.map((L,i)=>`<button data-les="${i}" class="${i===mapLesson?'on':''}">${L.lesson}<span>${esc(L.name)}</span></button>`).join('')}</div>`;
+    right=[right[mapLesson]]; }
+  right = R==='self' ? `<div class="col">${right[0]}</div><div class="col">${right[1]}</div><div class="col">${right.slice(2).join('')}</div>` : (oneLes ? `<div class="col">${right[0]}</div>` : twoCols(right));
   const portrait=document.documentElement.classList.contains('portrait');
   $('vMap').innerHTML = `
     <div class="page l">
@@ -863,7 +897,7 @@ function renderMap(){
     <div class="page r">
       <div class="rhead"><h2>${R==='self'?'自學：全部關卡':curRoute().name}</h2>
         ${selfMode?'<span class="seg-note">自學模式</span>':`<span class="seg"><button data-route="core2" class="${G.route==='core2'?'on':''}">兩節核心</button><button data-route="full3" class="${G.route==='full3'?'on':''}">三節完整</button><button data-route="self" class="${G.route==='self'?'on':''}">自學</button></span>`}</div>
-      <div class="tl ${R!=='self'?'cls':'self'}">${right}</div>
+      ${lessonTabs}<div class="tl ${R!=='self'?'cls':'self'} ${oneLes?'one':''}">${right}</div>
       <div class="rfoot">${teacher?'':`<button class="linkbtn" id="mSimple">← 回到今天的任務</button>`}${selfMode?'<span class="selfhint">要跟著老師的課堂流程，請按下方「登入」。</span>':''}</div>
     </div>`;
   const items=curRoute().lessons.flatMap(L=>L.items);
@@ -872,6 +906,7 @@ function renderMap(){
   $('vMap').querySelectorAll('[data-br]').forEach(b=>b.onclick=()=>openBridge(b.dataset.br, bState(b.dataset.br)===0?'before':'after'));
   $('vMap').querySelectorAll('[data-final]').forEach(b=>b.onclick=()=>show('final'));
   $('vMap').querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>{ G.route=b.dataset.route; save(); renderMap(); });
+  $('vMap').querySelectorAll('[data-les]').forEach(b=>b.onclick=()=>{ mapLesson=+b.dataset.les; renderMap(); });
   if($('mSimple')) $('mSimple').onclick=()=>{ G.mapFull=false; save(); renderMap(); };
 }
 /* 把各段平均分到左右兩欄（照順序、不拆段），整張清單不必捲動 */
