@@ -1188,13 +1188,13 @@ function stDone(id){ const {d,n}=stProg(id); return d>=n; }
 function stNextLv(id){ const p=G.prog[id]||{}, n=SMAP[id].levels.length; for(let i=0;i<n;i++){ const k=p[i]; if(!k||k==='demo') return i; } return 0; }
 const DIAG_R={
   warm:{st:'暖身＋第 1 站', why:'先用暖身弄清楚「面積」和「邊長」的關係，再到第 1 站看邊長怎麼由一段一段接成。'},
-  blk:{st:'第 1 站 積木拼貼', why:'你已經知道邊長和面積的關係了！到第 1 站看看：根號外面的數，就是一條邊上有幾段。'},
-  cut:{st:'第 2 站 摺紙與切割', why:'你會把 √8 寫成 2√2，面積 18 還差一點。到第 2 站練習「怎麼切才最簡」。'},
-  choose:{st:'第 3 或第 4 站', why:'兩題都對，很厲害！可以直接挑戰第 3 或第 4 站；想複習，前兩站也隨時可以點。'}
+  blk:{st:'第 1 站 積木拼貼', why:'你知道邊長和面積有關係！到第 1 站看看：同一個長度可以有不同寫法，根號外面的數，就是一條邊上有幾段。'},
+  cut:{st:'第 2 站 摺紙與切割', why:'你知道根式可以換一種寫法，但還沒每次都化到最簡。到第 2 站練習「怎麼切才最簡」。'},
+  choose:{st:'第 3 或第 4 站', why:'三題都對，很厲害！可以直接挑戰第 3 或第 4 站；想複習，前兩站也隨時可以點。'}
 };
 function homeNext(){
   const d=G.diag, rec=d&&d.rec, started=!!G.warm||doneCount()>0;
-  if(!d && !started) return {lab:'先試一題，找到你的起點 ▶', f:openDiag, hi:['blk'], diag:1};
+  if(!d && !started) return {lab:'先做幾題，找到你的起點 ▶', f:openDiag, hi:['blk'], diag:1};
   const skipWarm=rec&&rec!=='warm', skipBlk=rec==='cut'||rec==='choose', skipCut=rec==='choose';
   if(!G.warm && !skipWarm && !stDone('blk') && !stProg('blk').d) return {lab:'從第 1 站開始 ▶', f:()=>show('warm'), hi:['blk']};
   if(!stDone('blk') && !skipBlk) return {lab:stProg('blk').d?'繼續第 1 站 ▶':'從第 1 站開始 ▶', f:()=>openStation('blk',stNextLv('blk')), hi:['blk']};
@@ -1253,7 +1253,7 @@ function homeDetail(id){
 function renderSelfHome(){
   setAurora(true);
   const nx=homeNext(), V=$('vMap'); V.classList.add('home2'); V.classList.toggle('det',!!homeSt);
-  const dg=G.diag&&!G.diag.skipped?`<div class="hdiag">起點建議：<b>${esc(DIAG_R[G.diag.rec].st)}</b><button class="lnk" id="hRe">重新試一題</button></div>`:'';
+  const dg=G.diag&&!G.diag.skipped?`<div class="hdiag">起點建議：<b>${esc(DIAG_R[G.diag.rec].st)}</b><button class="lnk" id="hRe">重新找起點</button></div>`:'';
   V.innerHTML=`<div class="page l hero">
       <div class="hk">八年級數學・最簡根式</div>
       <div class="ht">一條邊<span>有多長？</span></div>
@@ -1281,31 +1281,46 @@ function renderSelfHome(){
   if(!homeSt){ drawTrack(); requestAnimationFrame(drawTrack); }
 }
 
-/* ---------- 進門先試一題 ---------- */
+/* ---------- 找起點：最多 3 題，不計分 ---------- */
 function openDiag(){
-  let a1=null;
-  const done=(rec,a2)=>{ G.diag={a1,a2:a2||null,rec,t:Date.now()}; save();
-    RT.log({st:'診',lv:'',type:'diag',ok:rec==='choose',detail:`${a1}|${a2||''}→${rec}`});
+  const ans=[];
+  const done=rec=>{ G.diag={ans,rec,t:Date.now()}; save();
+    RT.log({st:'診',lv:'',type:'diag',ok:rec==='choose',detail:ans.join('|')+'→'+rec});
     const R=DIAG_R[rec];
     modal(`<div class="sayw"><div class="k">你的起點</div><h2>建議從「${esc(R.st)}」開始</h2><p class="sub">${radHtml(esc(R.why))}</p>
       <div class="acts"><button class="btn alt" id="dgSelf">我想自己選</button><button class="btn gbtn sm" id="dgGo">出發 ▶</button></div></div>`,()=>{
       $('dgSelf').onclick=()=>{ closeModal(); renderMap(); };
       $('dgGo').onclick=()=>{ closeModal(); renderMap(); homeNext().f(); }; }); };
-  modal(`<div class="sayw dg"><div class="k">先試一題・不計分</div><h2>這個正方形的邊長是多少？ <button class="spk" id="dgSpk" title="朗讀">🔊</button></h2>
-    <div class="dgrow"><div class="dgpic">${heroSvg()}</div><div class="dgopts">
-      ${[['4','4'],['r8','√8'],['2r2','2√2'],['28','大約 2.8'],['no','我還不知道']].map(([k,t])=>`<button class="opt dgo" data-k="${k}">${radHtml(esc(t))}</button>`).join('')}
-    </div></div><p class="sub">選你心裡想的答案就好，這一題只是幫你找到最適合的起點。</p>
-    <div class="acts"><button class="btn alt" id="dgX">先不要</button></div></div>`,()=>{
-    $('dgX').onclick=closeModal; $('dgSpk').onclick=()=>speak('面積是 8 的正方形，邊長是多少？');
-    document.querySelectorAll('.dgo').forEach(b=>b.onclick=()=>{ a1=b.dataset.k;
-      if(a1==='4'||a1==='no') return done('warm');
-      if(a1==='r8'||a1==='28') return done('blk');
-      modal(`<div class="sayw dg"><div class="k">答對了！再一題</div><h2>面積 18 的正方形，邊長是多少？</h2><p class="sub">請寫成最簡根式：前格填根號外的數，後格填根號內的數。</p>
-        <div class="dgin"><input class="sf" id="dA" inputmode="numeric" aria-label="根號外"><span class="R"><input class="sf" id="dB" inputmode="numeric" aria-label="根號內"></span></div>
-        <div class="err" id="dErr"></div><div class="acts"><button class="btn alt" id="dNo">我不確定</button><button class="btn" id="dOk">確定</button></div></div>`,()=>{
-        $('dNo').onclick=()=>done('cut','?');
-        $('dOk').onclick=()=>{ const A=$('dA').value.trim(), B=$('dB').value.trim(); if(!B){ $('dErr').textContent='根號內還沒填。'; return; }
-          done(A==='3'&&B==='2'?'choose':'cut', `${A||1}√${B}`); }; }); }); });
+  const kick=n=>`<div class="k">找起點・第 ${n} 題（最多 3 題，不計分）</div>`;
+  const pick=(n,q,say,opts,pic,on)=>{
+    const ord=shuffle(opts.slice(0,-1)).concat([opts[opts.length-1]]);
+    modal(`<div class="sayw dg">${kick(n)}<h2>${radHtml(esc(q))} <button class="spk" id="dgSpk" title="朗讀">🔊</button></h2>
+      <div class="dgrow">${pic?`<div class="dgpic">${pic}</div>`:''}<div class="dgopts">${ord.map(([k,t])=>`<button class="opt dgo" data-k="${k}">${radHtml(esc(t))}</button>`).join('')}</div></div>
+      <p class="sub">${n===1?'選你心裡想的答案就好，這幾題只是幫你找到最適合的起點。':'再看一題。'}</p>
+      <div class="acts"><button class="btn alt" id="dgX">先不要</button></div></div>`,()=>{
+      $('dgX').onclick=closeModal; $('dgSpk').onclick=()=>speak(say);
+      document.querySelectorAll('.dgo').forEach(b=>b.onclick=()=>{ ans.push(`Q${n}:${b.textContent}`); on(b.dataset.k); }); }); };
+  const fill=(n,q,say,tip,two,on)=>{
+    modal(`<div class="sayw dg">${kick(n)}<h2>${radHtml(esc(q))} <button class="spk" id="dgSpk" title="朗讀">🔊</button></h2><p class="sub">${esc(tip)}</p>
+      <div class="dgin">${two?'<input class="sf" id="dA" inputmode="numeric" aria-label="根號外"><span class="R"><input class="sf" id="dB" inputmode="numeric" aria-label="根號內"></span>':'<input class="sf" id="dA" inputmode="decimal" aria-label="答案">'}</div>
+      <div class="err" id="dErr"></div><div class="acts"><button class="btn alt" id="dNo">我不確定</button><button class="btn" id="dOk">確定</button></div></div>`,()=>{
+      $('dgSpk').onclick=()=>speak(say);
+      $('dNo').onclick=()=>{ ans.push(`Q${n}:不確定`); on(null); };
+      $('dOk').onclick=()=>{ const A=$('dA').value.trim(), B=two?$('dB').value.trim():'';
+        if(!A&&!B){ $('dErr').textContent='還沒填答案；不確定也沒關係，可以按「我不確定」。'; return; }
+        if(two&&!B){ $('dErr').textContent='根號內還沒填。'; return; }
+        ans.push(`Q${n}:${two?(A||'')+'√'+B:A}`); on([A,B]); }; }); };
+  const q3=()=>fill(3,'把 √72 寫成最簡根式。','把根號 72 寫成最簡根式。','前格填根號外的數，後格填根號內的數。',true,v=>{
+    if(!v) return done('cut');
+    const a=+(v[0]||1), b=+v[1];
+    if(a===6&&b===2) return done('choose');
+    if(a>0&&b>0&&a*a*b===72) return done('cut');
+    done('blk'); });
+  const q2=()=>pick(2,'√18 和哪一個一樣長？','根號 18 和哪一個一樣長？',
+    [['y','3√2'],['n1','9√2'],['n2','2√3'],['n3','不能寫成別的樣子'],['no','我還不知道']],'',k=>k==='y'?q3():done('blk'));
+  const q1b=()=>fill(2,'面積 9 的正方形，邊長是多少？','面積是 9 的正方形，邊長是多少？','填一個數就好。',false,v=>done(v&&v[0]==='3'?'blk':'warm'));
+  pick(1,'這個正方形的邊長是多少？','面積是 8 的正方形，邊長是多少？',
+    [['4','4'],['r8','√8'],['2r2','2√2'],['28','大約 2.8'],['no','我還不知道']],heroSvg(),k=>(k==='4'||k==='no')?q1b():q2());
 }
 
 /* ---------- 我的學習軌跡 ---------- */
