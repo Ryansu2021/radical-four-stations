@@ -520,6 +520,8 @@ input,textarea{font-family:inherit;color:var(--ink)}
 .aurora.phone .twarm{font-size:12px;padding:4px 10px 4px 4px;margin-bottom:10px;gap:6px}
 .aurora.phone .twarm b{font-size:12px;padding:2px 8px}
 .aurora.phone .twarm i{font-size:11px}
+.wskip{position:absolute;top:30px;right:40px;z-index:2;border:2px solid var(--teal);background:#fff;color:var(--teal);border-radius:99px;padding:8px 18px;font-size:17px;font-weight:900}
+.wskip:hover{background:var(--teal-soft)}
 </style>
 <script>
 /* 根號：把文字裡的 √8、√(k²×a) 換成「勾＋上橫線一筆連成」的根號。
@@ -1002,7 +1004,12 @@ function show(v){
   if(v==='warm') renderWarm();
   if(v==='final') renderFinal();
 }
+let warmThen=0;
+function warmSkip(){ return `<button class="wskip" id="wSkip">我會了，直接進第 1 站 →</button>`; }
+function bindWarmSkip(){ if($('wSkip')) $('wSkip').onclick=()=>finishWarm(true); }
+function finishWarm(skip){ G.warm=Date.now(); if(skip) G.warmSkip=true; save(); RT.log({st:'暖',lv:'',type:'done',ok:1,detail:skip?'warm-skip':'warm'}); W={i:0,s:null,tried:{},p:0}; const lv=warmThen; warmThen=0; openStation('blk',lv); }
 function openStation(st,lv){
+  if(st==='blk' && !G.warm && !teacher){ warmThen=lv==null?0:lv; show('warm'); return; }
   const f=frameOf(st); show(st);
   G.last={st,lv:lv==null?(G.last&&G.last.st===st?G.last.lv:0):lv}; save();
   if(lv==null) return;
@@ -1040,7 +1047,7 @@ $('tMap').onclick=()=>show('map');
 $('tPrev').onclick=()=>{ const s=SMAP[view]; if(s&&s.no>1) openStation(STATIONS[s.no-2].id); };
 $('tNext').onclick=()=>{
   const s=SMAP[view];
-  if(view==='warm'){ openStation('blk',0); return; }
+  if(view==='warm'){ finishWarm(true); return; }
   if(!s){ continueLearning(); return; }
   if(!G.say[s.id]) return openSay(s.id, ()=>$('tNext').onclick());
   const b=STATION_BRIDGE[s.id];
@@ -1203,8 +1210,8 @@ const DIAG_R={
 function homeNext(){
   const d=G.diag, rec=d&&d.rec, started=!!G.warm||doneCount()>0;
   if(!d && !started) return {lab:'先做幾題，找到你的起點 ▶', f:openDiag, hi:['blk'], diag:1};
-  const skipWarm=rec&&rec!=='warm', skipBlk=rec==='cut'||rec==='choose', skipCut=rec==='choose';
-  if(!G.warm && !skipWarm && !stDone('blk') && !stProg('blk').d) return {lab:'從暖身開始 ▶', f:()=>show('warm'), hi:['warm']};
+  const skipBlk=rec==='cut'||rec==='choose', skipCut=rec==='choose';
+  if(!G.warm && !skipBlk && !stDone('blk')) return {lab:'從暖身開始 ▶', f:()=>show('warm'), hi:['warm']};
   if(!stDone('blk') && !skipBlk) return {lab:stProg('blk').d?'繼續第 1 站 ▶':'從第 1 站開始 ▶', f:()=>openStation('blk',stNextLv('blk')), hi:['blk']};
   if(!stDone('cut') && !skipCut) return {lab:stProg('cut').d?'繼續第 2 站 ▶':'前往第 2 站 ▶', f:()=>openStation('cut',stNextLv('cut')), hi:['cut']};
   const rest=['sq','pen'].filter(id=>!stDone(id));
@@ -1417,7 +1424,7 @@ function renderWarm(){
     if(sq===A) msg=`<div class="wfb ok">✔ ${s} × ${s} = ${A}，面積 ${A} 的正方形，邊長是 ${s}。</div>`;
     else msg=`<div class="wfb ${sq<A?'lo':'hi'}">${s} × ${s} = ${sq}，比 ${A} ${sq<A?'小':'大'}。</div>`; }
   const ok = s && s*s===A;
-  $('vWarm').innerHTML=`<div class="page l"><div class="kicker">暖身 ${W.i+1} / ${WARM.length}</div>
+  $('vWarm').innerHTML=`<div class="page l">${warmSkip()}<div class="kicker">暖身 ${W.i+1} / ${WARM.length}</div>
       <div class="title" style="font-size:44px">面積 ${A} 的正方形，邊長是多少？</div><div class="bar"></div>
       <p class="lead">點下面的邊長，左下角會畫出那個大小的正方形。找找看哪個邊長剛好拼出面積 ${A}。</p>
       <div class="wbtns">${[1,2,3,4,5].map(v=>`<button class="wb ${s===v?'on':''}" data-v="${v}">邊長 ${v}</button>`).join('')}</div>
@@ -1426,6 +1433,7 @@ function renderWarm(){
     </div><div class="page r wr">${g}<p class="lead" style="text-align:center">一小格的面積是 1。</p></div>`;
   $('vWarm').querySelectorAll('.wb').forEach(b=>b.onclick=()=>{ W.s=+b.dataset.v; RT.log({st:'暖',lv:A,type:'answer',ok:W.s*W.s===A?1:0,detail:'邊長'+W.s}); renderWarm(); });
   if($('wNext')) $('wNext').onclick=()=>{ W.i++; W.s=null; W.p=0; renderWarm(); };
+  bindWarmSkip();
 }
 
 /* 面積 2：一步一步來，√2 留到最後才出現
@@ -1476,7 +1484,7 @@ function renderWarm2(){
     acts=`<button class="btn big" id="wEnd">我知道了，去拼面積 8 →</button>`;
     cap='尺上的「？」就是 √2。';
   }
-  $('vWarm').innerHTML=`<div class="page l"><div class="kicker">暖身 ${W.i+1} / ${WARM.length}　步驟 ${p+1} / 4</div>
+  $('vWarm').innerHTML=`<div class="page l">${warmSkip()}<div class="kicker">暖身 ${W.i+1} / ${WARM.length}　步驟 ${p+1} / 4</div>
       <div class="title" style="font-size:44px">面積 2 的正方形，邊長是多少？</div><div class="bar"></div>
       <p class="lead">${lead}</p>${body}<div class="bigacts">${acts}</div>
     </div><div class="page r wr">${g}<p class="lead" style="text-align:center">${cap}</p></div>`;
@@ -1488,7 +1496,8 @@ function renderWarm2(){
     if(ok){ W.p=2; W.fb=''; } else W.fb=`<div class="wfb hi">${(a&&b&&a<b)?'看尺上綠色的刻度「？」，它的左邊、右邊各是哪個整數？':'請填兩個整數，左邊小、右邊大。'}</div>`;
     renderWarm(); };
   if($('wP3')) $('wP3').onclick=()=>{ W.p=3; renderWarm(); };
-  if($('wEnd')) $('wEnd').onclick=()=>{ G.warm=Date.now(); save(); RT.log({st:'暖',lv:'',type:'done',ok:1,detail:'warm'}); W={i:0,s:null,tried:{},p:0}; openStation('blk',0); };
+  if($('wEnd')) $('wEnd').onclick=()=>finishWarm(false);
+  bindWarmSkip();
 }
 
 /* ---------- 最後挑戰 ---------- */
