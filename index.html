@@ -1202,8 +1202,8 @@ function radHtml(t){ return t.replace(/√(\d+)/g,'<span class="rad"><span class
 function stDone(id){ const {d,n}=stProg(id); return d>=n; }
 function stNextLv(id){ const p=G.prog[id]||{}, n=SMAP[id].levels.length; for(let i=0;i<n;i++){ const k=p[i]; if(!k||k==='demo') return i; } return 0; }
 const DIAG_R={
-  warm:{st:'暖身＋第 1 站', why:'先用暖身弄清楚「面積」和「邊長」的關係，再到第 1 站看邊長怎麼由一段一段接成。'},
-  blk:{st:'第 1 站 積木拼貼', why:'你知道邊長和面積有關係！到第 1 站看看：同一個長度可以有不同寫法，根號外面的數，就是一條邊上有幾段。'},
+  warm:{st:'暖身，再到第 1 站', why:'先用暖身弄清楚「面積」和「邊長」的關係，再到第 1 站看邊長怎麼由一段一段接成。'},
+  blk:{st:'暖身，再到第 1 站', why:'先用暖身認識「根號」：面積 2 的正方形，邊長為什麼要寫成 √2。已經會的話，暖身時可以按「我會了」。接著到第 1 站看看：根號外面的數，就是一條邊上有幾段。'},
   cut:{st:'第 2 站 摺紙與切割', why:'你知道根式可以換一種寫法，但還沒每次都化到最簡。到第 2 站練習「怎麼切才最簡」。'},
   choose:{st:'第 3 或第 4 站', why:'三題都對，很厲害！可以直接挑戰第 3 或第 4 站；想複習，前兩站也隨時可以點。'}
 };
@@ -1211,7 +1211,7 @@ function homeNext(){
   const d=G.diag, rec=d&&d.rec, started=!!G.warm||doneCount()>0;
   if(!d && !started) return {lab:'先做幾題，找到你的起點 ▶', f:openDiag, hi:['blk'], diag:1};
   const skipBlk=rec==='cut'||rec==='choose', skipCut=rec==='choose';
-  if(!G.warm && !skipBlk && !stDone('blk')) return {lab:'從暖身開始 ▶', f:()=>show('warm'), hi:['warm']};
+  if(!G.warm && !skipBlk && !stDone('blk')) return {lab:'先暖身，再到第 1 站 ▶', f:()=>show('warm'), hi:['warm']};
   if(!stDone('blk') && !skipBlk) return {lab:stProg('blk').d?'繼續第 1 站 ▶':'從第 1 站開始 ▶', f:()=>openStation('blk',stNextLv('blk')), hi:['blk']};
   if(!stDone('cut') && !skipCut) return {lab:stProg('cut').d?'繼續第 2 站 ▶':'前往第 2 站 ▶', f:()=>openStation('cut',stNextLv('cut')), hi:['cut']};
   const rest=['sq','pen'].filter(id=>!stDone(id));
@@ -1302,7 +1302,7 @@ function renderSelfHome(){
 /* ---------- 找起點：最多 3 題，不計分 ---------- */
 function openDiag(){
   const ans=[];
-  const done=rec=>{ G.diag={ans,rec,t:Date.now()}; save();
+  const done=rec=>{ G.diag={ans,rec,t:Date.now()}; if(rec==='warm'||rec==='blk'){ G.warm=null; G.warmSkip=false; } save();
     RT.log({st:'診',lv:'',type:'diag',ok:rec==='choose',detail:ans.join('|')+'→'+rec});
     const R=DIAG_R[rec];
     modal(`<div class="sayw"><div class="k">你的起點</div><h2>建議從「${esc(R.st)}」開始</h2><p class="sub">${radHtml(esc(R.why))}</p>
