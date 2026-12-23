@@ -1757,7 +1757,7 @@ function loginModal(step){
         <button class="ch alt" id="lgSkip"><b>自己練習</b><span>不必輸入，進度只存在這台裝置。</span></button>
       </div>`,()=>{
       $('lgClass').onclick=()=>loginModal('form');
-      $('lgSkip').onclick=()=>{ closeModal(); if(G.user) switchUser(null); else { G.seen=true; save(); renderTop(); } };
+      $('lgSkip').onclick=()=>{ closeModal(); if(G.user) switchUser(null); else { G.seen=true; save(); renderTop(); } autoDiag(); };
     });
     return;
   }
@@ -1951,7 +1951,8 @@ function demoEvents(){
 /* ---------- 啟動 ---------- */
 $('rotOk').onclick=()=>{ sessionStorage.setItem('rad4_portrait_ok','1'); fit(); };
 fit(); renderTop(); show('map');
-if(!G.seen) loginModal();
+function autoDiag(){ if(window.__diagShown||teacher||G.user||view!=='map'||doneCount()>0) return; window.__diagShown=true; openDiag(); }
+if(!G.seen) loginModal(); else autoDiag();
 flush();
 
 </script>
