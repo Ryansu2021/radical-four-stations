@@ -335,7 +335,7 @@ input,textarea{font-family:inherit;color:var(--ink)}
 .home2 .credit{margin-top:12px;padding-top:8px;border-top:1px solid #E1E3F2;font-size:calc(var(--fs)*15px);font-weight:700;color:var(--ai3)}
 /* 路線軌道 */
 .tright{position:relative}
-.trk{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:46px 1fr 132px 1fr;grid-template-rows:1fr 58px 1fr 58px auto}
+.trk{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:46px 1fr 132px 1fr;grid-template-rows:auto 1fr 58px 1fr 58px auto}
 .trk-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .tr-off{fill:none;stroke:#D4D8EA;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
 .tr-on{fill:none;stroke:url(#tg);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
@@ -346,7 +346,7 @@ input,textarea{font-family:inherit;color:var(--ink)}
 .tlab{position:absolute;left:0;width:40px;transform:translateY(-50%);writing-mode:vertical-rl;font-size:calc(var(--fs)*17px);font-weight:900;color:#fff;background:linear-gradient(180deg,#6366F1,#0FA39A);border-radius:99px;padding:14px 0;text-align:center;letter-spacing:3px;display:flex;align-items:center;justify-content:center}
 .tcard{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px 14px 14px;border-radius:28px;background:var(--glass);border:1.5px solid var(--gl-b);backdrop-filter:blur(16px);box-shadow:0 22px 44px -30px rgba(70,60,160,.55);text-align:center;color:var(--ai);transition:transform .15s,box-shadow .15s;z-index:1}
 .tcard:hover{transform:translateY(-3px);box-shadow:0 26px 50px -26px rgba(70,60,160,.6)}
-.tcard.c-blk{grid-area:1/2}.tcard.c-cut{grid-area:1/4}.tcard.c-sq{grid-area:3/2}.tcard.c-pen{grid-area:3/4}
+.tcard.c-blk{grid-area:2/2}.tcard.c-cut{grid-area:2/4}.tcard.c-sq{grid-area:4/2}.tcard.c-pen{grid-area:4/4}
 .tcard.hi{background:#fff;border:3px solid transparent;background-image:linear-gradient(#fff,#fff),linear-gradient(135deg,var(--g1),var(--g2));background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 0 0 7px color-mix(in srgb,var(--g1) 18%,transparent),0 24px 48px -22px color-mix(in srgb,var(--g2) 70%,transparent)}
 .tcard.pulse{animation:hpulse .55s 3}
 @keyframes hpulse{50%{transform:scale(1.04)}}
@@ -361,7 +361,7 @@ input,textarea{font-family:inherit;color:var(--ink)}
 .tcard .tag{position:absolute;top:-14px;left:18px;font-size:calc(var(--fs)*15px);font-weight:900;color:#fff;border-radius:99px;padding:4px 14px;background:linear-gradient(90deg,var(--g1),var(--g2));box-shadow:0 6px 14px -6px var(--g2)}
 .tcard .tag.ok{left:auto;right:74px;background:#0F766E;box-shadow:none}
 .tcard.sdone:not(.hi) .pic{opacity:.8}
-.tfinal{grid-area:5/2/6/5;justify-self:center;width:min(560px,90%);border:0;border-radius:20px;padding:12px 20px;font-size:calc(var(--fs)*23px);font-weight:900;color:var(--ai);background:var(--glass);border:1.5px solid var(--gl-b);backdrop-filter:blur(14px);box-shadow:0 16px 34px -22px rgba(70,60,160,.55);z-index:1}
+.tfinal{grid-area:6/2/7/5;justify-self:center;width:min(560px,90%);border:0;border-radius:20px;padding:12px 20px;font-size:calc(var(--fs)*23px);font-weight:900;color:var(--ai);background:var(--glass);border:1.5px solid var(--gl-b);backdrop-filter:blur(14px);box-shadow:0 16px 34px -22px rgba(70,60,160,.55);z-index:1}
 .tfinal b{background:linear-gradient(135deg,#F59E0B,#E11D48);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tfinal.hi{background:linear-gradient(100deg,#4F46E5,#0E7490);color:#fff;border-color:transparent}
 .tfinal.hi b{color:#FDE68A;-webkit-text-fill-color:#FDE68A}
@@ -417,7 +417,7 @@ input,textarea{font-family:inherit;color:var(--ink)}
 .aurora.phone .chips{gap:6px;margin-top:10px}
 .aurora.phone .chip{font-size:calc(var(--fs)*14px);padding:5px 10px}
 .aurora.phone .home2 .credit{font-size:12px}
-.aurora.phone .trk{grid-template-columns:30px 1fr 74px 1fr;grid-template-rows:1fr 46px 1fr 46px auto}
+.aurora.phone .trk{grid-template-columns:30px 1fr 74px 1fr;grid-template-rows:auto 1fr 46px 1fr 46px auto}
 .aurora.phone .tlab{width:26px;font-size:13px;padding:8px 0;letter-spacing:1px}
 .aurora.phone .tcard{padding:12px 6px 8px;border-radius:20px}
 .aurora.phone .tcard .nm{font-size:calc(var(--fs)*20px)}
@@ -512,6 +512,14 @@ input,textarea{font-family:inherit;color:var(--ink)}
 .aurora.portrait:not(.phone) .hero .hk{justify-self:start}
 .tcard .pic{align-items:center}
 .tcard .pic svg{max-height:240px}
+.twarm{grid-area:1/2/2/5;justify-self:start;margin-bottom:18px;z-index:1;display:flex;align-items:center;gap:10px;border-radius:99px;padding:7px 18px 7px 8px;font-size:calc(var(--fs)*18px);font-weight:800;color:var(--ai2);background:var(--glass);border:1.5px solid var(--gl-b);backdrop-filter:blur(12px);box-shadow:0 10px 24px -16px rgba(70,60,160,.55);white-space:nowrap}
+.twarm b{color:#fff;background:linear-gradient(135deg,#F59E0B,#E11D48);border-radius:99px;padding:3px 12px;font-size:calc(var(--fs)*17px)}
+.twarm i{font-style:normal;font-size:calc(var(--fs)*14px);color:var(--ai3)}
+.twarm.hi{background:#fff;border:2.5px solid #F59E0B;box-shadow:0 0 0 6px rgba(245,158,11,.18)}
+.twarm.sdone i{color:#0F766E;font-size:calc(var(--fs)*18px)}
+.aurora.phone .twarm{font-size:12px;padding:4px 10px 4px 4px;margin-bottom:10px;gap:6px}
+.aurora.phone .twarm b{font-size:12px;padding:2px 8px}
+.aurora.phone .twarm i{font-size:11px}
 </style>
 <script>
 /* 根號：把文字裡的 √8、√(k²×a) 換成「勾＋上橫線一筆連成」的根號。
@@ -1196,7 +1204,7 @@ function homeNext(){
   const d=G.diag, rec=d&&d.rec, started=!!G.warm||doneCount()>0;
   if(!d && !started) return {lab:'先做幾題，找到你的起點 ▶', f:openDiag, hi:['blk'], diag:1};
   const skipWarm=rec&&rec!=='warm', skipBlk=rec==='cut'||rec==='choose', skipCut=rec==='choose';
-  if(!G.warm && !skipWarm && !stDone('blk') && !stProg('blk').d) return {lab:'從第 1 站開始 ▶', f:()=>show('warm'), hi:['blk']};
+  if(!G.warm && !skipWarm && !stDone('blk') && !stProg('blk').d) return {lab:'從暖身開始 ▶', f:()=>show('warm'), hi:['warm']};
   if(!stDone('blk') && !skipBlk) return {lab:stProg('blk').d?'繼續第 1 站 ▶':'從第 1 站開始 ▶', f:()=>openStation('blk',stNextLv('blk')), hi:['blk']};
   if(!stDone('cut') && !skipCut) return {lab:stProg('cut').d?'繼續第 2 站 ▶':'前往第 2 站 ▶', f:()=>openStation('cut',stNextLv('cut')), hi:['cut']};
   const rest=['sq','pen'].filter(id=>!stDone(id));
@@ -1219,6 +1227,7 @@ function bNode(b){ const s=bState(b); return `<button class="bnode s${s}" data-b
 function trackHtml(nx){
   const fd=itemDone({final:1});
   return `<div class="trk" id="trk"><svg class="trk-svg" id="trkSvg"></svg>
+    <button class="twarm ${nx.hi.includes('warm')?'hi':''} ${G.warm?'sdone':''}" data-warm="1"><b>暖身</b>面積和邊長是什麼關係？<i>${G.warm?'✔':'約 3 分鐘'}</i></button>
     <div class="tlab r1">① 先學這兩站</div><div class="tlab r3">② 任選一站挑戰</div>
     ${tCard('blk',nx)}${tCard('cut',nx)}${tCard('sq',nx)}${tCard('pen',nx)}
     <button class="tfinal ${nx.hi.includes('final')?'hi':''} ${fd?'sdone':''}" data-final="1"><b>★</b> 最後挑戰：我真的會了嗎？${fd?' ✔':''}</button>
@@ -1227,10 +1236,11 @@ function trackHtml(nx){
 function drawTrack(){
   const T=$('trk'); if(!T) return; const svg=$('trkSvg'), q=s=>T.querySelector(s);
   const r=el=>({x:el.offsetLeft,y:el.offsetTop,w:el.offsetWidth,h:el.offsetHeight});
-  const c1=r(q('[data-hs=blk]')),c2=r(q('[data-hs=cut]')),c3=r(q('[data-hs=sq]')),c4=r(q('[data-hs=pen]')),fz=r(q('.tfinal'));
+  const c1=r(q('[data-hs=blk]')),c2=r(q('[data-hs=cut]')),c3=r(q('[data-hs=sq]')),c4=r(q('[data-hs=pen]')),fz=r(q('.tfinal')),wm=r(q('.twarm'));
   const W=T.offsetWidth,H=T.offsetHeight, cx=c=>c.x+c.w/2, cy=c=>c.y+c.h/2;
   const midX=(c1.x+c1.w+c2.x)/2, yB=(c2.y+c2.h+c4.y)/2, yM=(c4.y+c4.h+fz.y)/2, nx=homeNext();
   const segs=[
+    {d:`M${cx(c1)} ${wm.y+wm.h} V${c1.y}`, on:!!G.warm, flow:nx.hi.includes('warm')},
     {d:`M${c1.x+c1.w} ${cy(c1)} H${c2.x}`, on:stDone('blk'), flow:nx.hi.includes('cut')},
     {d:`M${cx(c2)} ${c2.y+c2.h} V${yB} M${cx(c4)} ${yB} H${cx(c3)} V${c3.y} M${cx(c4)} ${yB} V${c4.y}`, on:stDone('cut'), flow:nx.hi.includes('sq')||nx.hi.includes('pen')},
     {d:`M${c3.x+c3.w} ${cy(c3)} H${c4.x}`, on:stDone('sq')||stDone('pen'), dash:1},
@@ -1276,6 +1286,7 @@ function renderSelfHome(){
   V.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>openStation(b.dataset.st,+b.dataset.lv));
   V.querySelectorAll('[data-br]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); openBridge(b.dataset.br, bState(b.dataset.br)===0?'before':'after'); });
   V.querySelectorAll('[data-final]').forEach(b=>b.onclick=()=>show('final'));
+  V.querySelectorAll('[data-warm]').forEach(b=>b.onclick=()=>show('warm'));
   V.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>openSay(b.dataset.say,()=>{ if(view==='map') renderMap(); }));
   if($('hBack')) $('hBack').onclick=()=>{ homeSt=null; renderSelfHome(); };
   if(!homeSt){ drawTrack(); requestAnimationFrame(drawTrack); }
