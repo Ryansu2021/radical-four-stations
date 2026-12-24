@@ -529,6 +529,12 @@ input,textarea{font-family:inherit;color:var(--ink)}
 .aurora.phone .dgpic{width:150px}
 .aurora.phone .dgopts{width:100%}
 .aurora.phone .dgo{font-size:20px!important;min-height:50px!important}
+.dgintro{font-size:20px!important;color:#4F46E5!important;font-weight:900!important;margin:4px 0 2px!important}
+.dg .dgrow{flex-direction:column;gap:10px}
+.dg .dgpic{width:190px}
+.dg .dgopts{width:100%;grid-template-columns:repeat(3,1fr)}
+.aurora.phone .dg .dgopts{grid-template-columns:1fr 1fr}
+.aurora.phone .dg .dgpic{width:150px}
 </style>
 <script>
 /* 根號：把文字裡的 √8、√(k²×a) 換成「勾＋上橫線一筆連成」的根號。
@@ -1323,10 +1329,10 @@ function openDiag(){
   const kick=n=>`<div class="k">找起點・第 ${n} 題（最多 3 題，不計分）</div>`;
   const pick=(n,q,say,opts,pic,on)=>{
     const ord=shuffle(opts.slice(0,-1)).concat([opts[opts.length-1]]);
-    modal(`<div class="sayw dg">${kick(n)}<h2>${radHtml(esc(q))} <button class="spk" id="dgSpk" title="朗讀">🔊</button></h2>
+    modal(`<div class="sayw dg">${kick(n)}${n===1?'<p class="sub dgintro">我們會先利用幾個題目，來幫你找到最適合的起點。</p>':''}<h2>${radHtml(esc(q))} <button class="spk" id="dgSpk" title="朗讀">🔊</button></h2>
       <div class="dgrow">${pic?`<div class="dgpic">${pic}</div>`:''}<div class="dgopts">${ord.map(([k,t])=>`<button class="opt dgo" data-k="${k}">${radHtml(esc(t))}</button>`).join('')}</div></div>
-      <p class="sub">${n===1?'選你心裡想的答案就好，這幾題只是幫你找到最適合的起點。':'再看一題。'}</p>
-      <div class="acts"><button class="btn alt" id="dgX">先不要</button></div></div>`,()=>{
+      <p class="sub">${n===1?'選你心裡想的答案就好，不計分。':'再看一題。'}</p>
+      <div class="acts"><button class="btn alt" id="dgX">跳過找起點，我自己選</button></div></div>`,()=>{
       $('dgX').onclick=closeModal; $('dgSpk').onclick=()=>speak(say);
       document.querySelectorAll('.dgo').forEach(b=>b.onclick=()=>{ ans.push(`Q${n}:${b.textContent}`); on(b.dataset.k); }); }); };
   const fill=(n,q,say,tip,two,on)=>{
@@ -1348,7 +1354,7 @@ function openDiag(){
   const q2=()=>pick(2,'√18 和哪一個一樣長？','根號 18 和哪一個一樣長？',
     [['y','3√2'],['n1','9√2'],['n2','2√3'],['n3','不能寫成別的樣子'],['no','我還不知道']],'',k=>k==='y'?q3():done('blk'));
   const q1b=()=>fill(2,'面積 9 的正方形，邊長是多少？','面積是 9 的正方形，邊長是多少？','填一個數就好。',false,v=>done(v&&v[0]==='3'?'blk':'warm'));
-  pick(1,'這個正方形的邊長是多少？','面積是 8 的正方形，邊長是多少？',
+  pick(1,'如下圖，這個正方形的邊長是多少？','我們會先利用幾個題目，來幫你找到最適合的起點。如下圖，這個正方形的邊長是多少？',
     [['4','4'],['r8','√8'],['2r2','2√2'],['28','大約 2.8'],['no','我還不知道']],heroSvg(),k=>(k==='4'||k==='no')?q1b():q2());
 }
 
