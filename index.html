@@ -1503,8 +1503,8 @@ function renderWarm2(){
       acts=`<button class="btn big" id="wP3">那這個邊長要怎麼寫？→</button>`; }
     cap='細線是你試的小數正方形，看看它們離綠色虛線多近。';
   } else {
-    lead='這個邊長寫不成整數，也寫不成剛好的小數。數學家給它一個新記號：';
-    body=`<div class="wfb ok">面積 2 的正方形，邊長寫成 <b>√2</b>，讀作「根號 2」。<br>√2 × √2 = 2，√2 ≈ 1.414</div><div class="wcmp">面積　1 &lt; <b>2</b> &lt; 4<br>邊長　1 &lt; <b>√2</b> &lt; 2</div>`;
+    lead='我們會遇到一些<b>知道面積，卻一下子找不出邊長</b>的正方形。這時候，我們用一個記號來代表這個正方形的邊長，這個記號稱作<b>根號</b>，寫成「√」。';
+    body=`<div class="wfb ok">所以，面積為 2 的正方形，它的邊長記成 <b>√2</b>，讀作「根號 2」。<br>同理，面積為 6 的正方形，它的邊長可以記成 <b>√6</b>，讀作「根號 6」。</div><div class="wcmp">面積　1 &lt; <b>2</b> &lt; 4<br>邊長　1 &lt; <b>√2</b> &lt; 2<br><small>√2 × √2 = 2，√2 ≈ 1.414</small></div>`;
     acts=`<button class="btn big" id="wEnd">我知道了，去拼面積 8 →</button>`;
     cap='尺上的「？」就是 √2。';
   }
@@ -1992,7 +1992,7 @@ function narrSpeak(t){
 }
 function visible(el){ if(!el.getClientRects().length) return false; if(el.closest('.hidden,[aria-hidden="true"],.done-line,.done1,.s4done,.fold,button,svg')) return false; const cs=el.ownerDocument.defaultView.getComputedStyle(el); return cs.visibility!=='hidden'&&cs.display!=='none'; }
 function narrCollect(doc,sel,key){
-  const out=[]; doc.querySelectorAll(sel).forEach(el=>{ if(!visible(el)) return; if(out.some(o=>o.el.contains(el))) return; const c=el.cloneNode(true); c.querySelectorAll('button').forEach(b=>b.remove()); const t=c.textContent.replace(/\s+/g,' ').trim(); if(!t) return; const k=key+'|'+t; if(NARR.seen.has(k)) return; NARR.seen.add(k); out.push({el,t}); });
+  const out=[]; doc.querySelectorAll(sel).forEach(el=>{ if(!visible(el)) return; if(out.some(o=>o.el.contains(el))) return; const c=el.cloneNode(true); c.querySelectorAll('button').forEach(b=>b.remove()); c.querySelectorAll('input').forEach(i=>i.replaceWith(i.value?' '+i.value+' ':' 多少 ')); c.querySelectorAll('.R').forEach(r=>{ r.textContent='√'+r.textContent.trim(); }); const t=c.textContent.replace(/\s+/g,' ').trim(); if(!t) return; const k=key+'|'+t; if(NARR.seen.has(k)) return; NARR.seen.add(k); out.push({el,t}); });
   return out.map(o=>o.t).join('。 ');
 }
 function narrRun(doc,sel,key){ if(key==='shell'&&$('modalRoot').innerHTML){ sel=MODAL_SEL; key='modal'; } const t=narrCollect(doc,sel,key); if(t) narrSpeak(t); }
