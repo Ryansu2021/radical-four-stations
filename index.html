@@ -1619,6 +1619,7 @@ function renderFinalResult(){
 function bridgeOrder(rec,key,n){ if(!rec[key]||rec[key].length!==n){ rec[key]=shuffle([...Array(n).keys()]); save(); } return rec[key]; }
 function openBridge(id,mode){
   const B=BRIDGES[id], rec=G.bridges[id]||(G.bridges[id]={});
+  const backFrom=()=>{ closeModal(); if(view!==B.from) openStation(B.from); renderTools(); };
   if(mode==='before'){
     let pick=rec.pred==null?null:rec.pred;
     const ord=bridgeOrder(rec,'ord',B.opts.length);
@@ -1628,9 +1629,9 @@ function openBridge(id,mode){
       <label>你覺得呢？選一個（猜錯沒關係）。${esc(B.vnote)}</label>
       <div class="opts">${ord.map(i=>`<button class="opt ${pick===i?'on':''}" data-i="${i}">${esc(B.opts[i])}</button>`).join('')}</div>
       <div class="err" id="bErr"></div>
-      <div class="acts"><button class="btn alt" id="bLater">先不預測，留在這一頁</button><button class="btn rust" id="bGo">記下預測，到「${esc(SMAP[B.to].name)}」站驗證 →</button></div>`, ()=>{
+      <div class="acts"><button class="btn alt" id="bLater">先不預測，回到「${esc(SMAP[B.from].name)}」站</button><button class="btn rust" id="bGo">記下預測，到「${esc(SMAP[B.to].name)}」站驗證 →</button></div>`, ()=>{
       document.querySelectorAll('.modal .opt').forEach(b=>b.onclick=()=>{ pick=+b.dataset.i; document.querySelectorAll('.modal .opt').forEach(x=>x.classList.toggle('on',x===b)); });
-      $('bLater').onclick=closeModal;
+      $('bLater').onclick=backFrom;
       $('bGo').onclick=()=>{ if(pick==null){ $('bErr').textContent='先選一個預測，猜錯沒關係。'; return; }
         if(rec.pred!=null && rec.pred!==pick) rec.verified=false;
         rec.pred=pick; save();
@@ -1644,7 +1645,7 @@ function openBridge(id,mode){
     modal(`<div class="k">過橋題・${esc(B.title)}　${B_ICON[1]} 等待驗證</div><h2>還沒驗證完喔</h2>
       <div class="was">你的預測：<b>${esc(B.opts[rec.pred])}</b></div>
       <p>先到「${esc(SMAP[B.to].name)} ${esc(SMAP[B.to].levels[B.lv])}」把那一關做完，再回來說說你的發現。</p>
-      <div class="acts"><button class="btn alt" id="bClose">先不驗證，留在這一頁</button><button class="btn rust" id="bV">到「${esc(SMAP[B.to].name)}」站驗證 →</button></div>`,()=>{ $('bClose').onclick=closeModal; $('bV').onclick=goVerify; });
+      <div class="acts"><button class="btn alt" id="bClose">先不驗證，回到「${esc(SMAP[B.from].name)}」站</button><button class="btn rust" id="bV">到「${esc(SMAP[B.to].name)}」站驗證 →</button></div>`,()=>{ $('bClose').onclick=backFrom; $('bV').onclick=goVerify; });
     return;
   }
   if(rec.final!=null){ return bridgeResult(id); }
