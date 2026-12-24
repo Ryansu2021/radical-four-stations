@@ -399,6 +399,17 @@ input,textarea{font-family:inherit;color:var(--ink)}
 .tcard .tag.ok{left:auto;right:74px;background:#0F766E;box-shadow:none}
 .tcard.sdone:not(.hi) .pic{opacity:.8}
 .tfinal{grid-area:6/2/7/5;justify-self:center;width:min(560px,90%);border:0;border-radius:20px;padding:12px 20px;font-size:calc(var(--fs)*23px);font-weight:900;color:var(--ai);background:var(--glass);border:1.5px solid var(--gl-b);backdrop-filter:blur(14px);box-shadow:0 16px 34px -22px rgba(70,60,160,.55);z-index:1}
+.tend{grid-area:6/2/7/5;display:flex;gap:12px;justify-content:center;align-items:stretch}
+.tend .tfinal{grid-area:auto;width:auto;flex:0 1 520px;justify-self:auto}
+.tprac{border-radius:20px;padding:12px 20px;font-size:calc(var(--fs)*21px);font-weight:900;color:var(--ai);background:var(--glass);border:1.5px solid var(--gl-b);backdrop-filter:blur(14px);white-space:nowrap;cursor:pointer}
+.tprac b{color:#E11D48}
+.modal .pcards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.modal .pcard{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.modal .pcard>b{font-size:24px}
+.modal .pcard small{font-size:15px;color:var(--ink3);font-weight:700;line-height:1.5}
+.modal .pcard .pst{font-size:16px;font-weight:800;color:var(--teal)}
+.modal .pcard .btn{min-height:52px;font-size:18px}
+.modal .pnote{font-size:16px;font-weight:700;color:var(--ink2);margin-top:6px}
 .tfinal b{background:linear-gradient(135deg,#F59E0B,#E11D48);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tfinal.hi{background:linear-gradient(100deg,#4F46E5,#0E7490);color:#fff;border-color:transparent}
 .tfinal.hi b{color:#FDE68A;-webkit-text-fill-color:#FDE68A}
@@ -939,7 +950,7 @@ const ROUTES = {
 const META_LS='rad4_meta';
 let META=(()=>{ try{ return JSON.parse(localStorage.getItem(META_LS))||{}; }catch(e){ return {}; } })();
 const ukey = u => u ? `${String(u.cls)}_${String(u.seat).padStart(2,'0')}` : 'guest';
-function blankG(){ return {cutV:2, user:null, prog:{blk:{},cut:{},sq:{},pen:{}}, bridges:{}, route:'core2', mapFull:false, warm:null, say:{}, final:null, last:null, seen:false}; }
+function blankG(){ return {cutV:2, user:null, prog:{blk:{},cut:{},sq:{},pen:{}}, bridges:{}, route:'core2', mapFull:false, warm:null, say:{}, final:null, last:null, seen:false, prac:{}, pracSeen:[]}; }
 function loadG(key){
   try{ const s=JSON.parse(localStorage.getItem('rad4_v2_'+key)); if(s&&s.prog){ const g=Object.assign(blankG(),s); if(s.cutV!==2){ g.prog.cut={}; g.cutV=2; if(g.bridges) delete g.bridges.b2; } return g; } }catch(e){}
   if(key==='guest'){ try{ const o=JSON.parse(localStorage.getItem('rad4_v1')); if(o&&o.prog){ const g=Object.assign(blankG(),{prog:o.prog,bridges:{},seen:!!o.seen}); return g; } }catch(e){} }
@@ -1188,7 +1199,7 @@ function renderMap(){
           <span class="tx"><b>第 ${i+1} 關　${esc(nm)}</b><small>${kk==='assisted'?'看過提示或一鍵拼好後完成':(kk==='demo'?'看過示範，還沒自己完成':(d?'自己完成':'還沒開始'))}</small></span></button>`; }).join('')
       + (STATION_BRIDGE[s.id]?(()=>{const b=STATION_BRIDGE[s.id];
         return `<button class="item bridge ${bState(b)===3?'done':''}" data-br="${b}"><span class="dot" style="border-color:#b4532f;color:#b4532f">${B_ICON[bState(b)]}</span><span class="tx"><b>過橋題：${esc(BRIDGES[b].title)}</b><small>${B_TXT[bState(b)]}</small></span></button>`})():'')+'</div>')
-      .concat([`<div class="blk"><div class="lesson">總結<span>最後挑戰</span></div><button class="item ${itemDone({final:1})?'done':''}" data-final="1"><span class="dot" style="border-color:#1c2130;color:#1c2130">${itemDone({final:1})?'✔':'★'}</span><span class="tx"><b>最後挑戰：我真的會了嗎？</b><small>5 題，不看圖、不給提示</small></span></button></div>`]);
+      .concat([`<div class="blk"><div class="lesson">總結<span>最後挑戰</span></div><button class="item ${itemDone({final:1})?'done':''}" data-final="1"><span class="dot" style="border-color:#1c2130;color:#1c2130">${itemDone({final:1})?'✔':'★'}</span><span class="tx"><b>最後挑戰：我真的會了嗎？</b><small>5 題，不看圖、不給提示</small></span></button><button class="item" data-prac="1"><span class="dot" style="border-color:#b4532f;color:#b4532f">✎</span><span class="tx"><b>練習站：最簡根式、合併同類方根</b><small>${esc(pracLine('simp'))}｜${esc(pracLine('add'))}</small></span></button></div>`]);
   }
   let lessonTabs='';
   const oneLes = R==='full3' || (R==='core2' && innerWidth/innerHeight<1.7);
@@ -1218,6 +1229,7 @@ function renderMap(){
   $('vMap').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>openStation(b.dataset.st, b.dataset.lv==null?null:+b.dataset.lv));
   $('vMap').querySelectorAll('[data-br]').forEach(b=>b.onclick=()=>openBridge(b.dataset.br, bState(b.dataset.br)===0?'before':'after'));
   $('vMap').querySelectorAll('[data-final]').forEach(b=>b.onclick=()=>show('final'));
+  $('vMap').querySelectorAll('[data-prac]').forEach(b=>b.onclick=openPrac);
   $('vMap').querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>{ G.route=b.dataset.route; save(); renderMap(); });
   $('vMap').querySelectorAll('[data-les]').forEach(b=>b.onclick=()=>{ mapLesson=+b.dataset.les; renderMap(); });
   if($('mSimple')) $('mSimple').onclick=()=>{ G.mapFull=false; save(); renderMap(); };
@@ -1309,7 +1321,7 @@ function trackHtml(nx){
     <button class="twarm ${nx.hi.includes('warm')?'hi':''} ${G.warm?'sdone':''}" data-warm="1"><b>暖身</b>面積和邊長是什麼關係？<i>${G.warm?'✔':'約 3 分鐘'}</i></button>
     <div class="tlab r1">① 先學這兩站</div><div class="tlab r3">② 任選一站挑戰</div>
     ${tCard('blk',nx)}${tCard('cut',nx)}${tCard('sq',nx)}${tCard('pen',nx)}
-    <button class="tfinal ${nx.hi.includes('final')?'hi':''} ${fd?'sdone':''}" data-final="1"><b>★</b> 最後挑戰：我真的會了嗎？${fd?' ✔':''}</button>
+    <div class="tend"><button class="tfinal ${nx.hi.includes('final')?'hi':''} ${fd?'sdone':''}" data-final="1"><b>★</b> 最後挑戰：我真的會了嗎？${fd?' ✔':''}</button><button class="tprac" data-prac="1"><b>✎</b> 練習站</button></div>
     ${['b1','b2','b3','b4'].map(bNode).join('')}</div>`;
 }
 function drawTrack(){
@@ -1365,6 +1377,7 @@ function renderSelfHome(){
   V.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>openStation(b.dataset.st,+b.dataset.lv));
   V.querySelectorAll('[data-br]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); openBridge(b.dataset.br, bState(b.dataset.br)===0?'before':'after'); });
   V.querySelectorAll('[data-final]').forEach(b=>b.onclick=()=>show('final'));
+  V.querySelectorAll('[data-prac]').forEach(b=>b.onclick=openPrac);
   V.querySelectorAll('[data-warm]').forEach(b=>b.onclick=()=>show('warm'));
   V.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>openSay(b.dataset.say,()=>{ if(view==='map') renderMap(); }));
   if($('hBack')) $('hBack').onclick=()=>{ homeSt=null; renderSelfHome(); };
@@ -1423,7 +1436,7 @@ function openTrace(){
       <div class="trs">${sayPreview(y)}</div></div>`; }).join('');
   const dg=G.diag&&!G.diag.skipped?`起點：${DIAG_R[G.diag.rec].st}`:'';
   const fin=G.final&&G.final.done?`最後挑戰：第一次就答對 ${G.final.first.filter(Boolean).length} / 5 題`:'最後挑戰：還沒挑戰';
-  modal(`<div class="sayw"><div class="k">紀錄只存在這台裝置</div><h2>我的學習軌跡</h2>${dg?`<p class="trd">${esc(dg)}</p>`:''}<div class="trl">${rows}</div><p class="trd">${fin}</p>
+  modal(`<div class="sayw"><div class="k">紀錄只存在這台裝置</div><h2>我的學習軌跡</h2>${dg?`<p class="trd">${esc(dg)}</p>`:''}<div class="trl">${rows}</div><p class="trd">${fin}</p><p class="trd">練習站：最簡根式 ${esc(pracLine('simp'))}；合併同類 ${esc(pracLine('add'))}</p>
     <div class="acts"><button class="btn alt" id="trDl">下載我的紀錄</button><button class="btn" id="trX">關閉</button></div></div>`,()=>{
     $('trX').onclick=closeModal; $('trDl').onclick=downloadTrace;
     document.querySelectorAll('.modal [data-say]').forEach(b=>b.onclick=()=>openSay(b.dataset.say,()=>{ if(view==='map') renderMap(); openTrace(); }));
@@ -1455,7 +1468,7 @@ function renderSimpleMap(){
       <div class="bigacts">
         <button class="btn big" id="mGo">${started?'繼續上次學習 →':'開始今天的任務 →'}</button>
       </div>
-      <div class="smallacts"><button class="linkbtn" id="mProg">我的進度 ▸</button><button class="linkbtn" id="mFull">看完整學習地圖（自由選關）</button><button class="linkbtn" id="mFinal">最後挑戰</button></div>
+      <div class="smallacts"><button class="linkbtn" id="mProg">我的進度 ▸</button><button class="linkbtn" id="mFull">看完整學習地圖（自由選關）</button><button class="linkbtn" id="mFinal">最後挑戰</button><button class="linkbtn" id="mPrac">練習站</button></div>
       <div class="credit">本內容參考來源：盧昭雯老師補強課程教案與蘇漢哲老師互動式網頁發想。</div>
     </div>
     </div>`;
@@ -1463,6 +1476,7 @@ function renderSimpleMap(){
   $('mFull').onclick=()=>{ G.mapFull=true; save(); renderMap(); };
   $('mProg').onclick=openProgress;
   $('mFinal').onclick=()=>show('final');
+  $('mPrac').onclick=openPrac;
 }
 
 function openProgress(){
@@ -1610,9 +1624,10 @@ function renderFinalResult(){
     <div class="fq">第一次就答對 ${r.filter(Boolean).length} / 5 題</div>
     <div class="abil">${FINAL.map((q,i)=>`<div class="ab ${r[i]?'y':'n'}"><b>${r[i]?'✔':'再練習'}</b>${esc(q.ab)}</div>`).join('')}</div>
     <p class="lead">${r.every(Boolean)?'五項能力都掌握了！':'標「再練習」的能力，可以回到對應的站再做一次。'}</p>
-    <div class="bigacts"><button class="btn alt big" id="fAgain">再挑戰一次</button><button class="btn big" id="fMap">回到學習地圖</button></div></div>`;
+    <div class="bigacts"><button class="btn alt big" id="fAgain">再挑戰一次</button><button class="btn alt big" id="fPrac">✎ 到練習站練熟</button><button class="btn big" id="fMap">回到學習地圖</button></div></div>`;
   $('fAgain').onclick=()=>{ F={i:0,tries:0,first:[],shown:false,fb:'',active:true}; renderFinal(); };
   $('fMap').onclick=()=>show('map');
+  $('fPrac').onclick=openPrac;
 }
 
 /* ---------- 過橋題：預測 → 驗證 → 說明（句型選擇）→ 完成 ---------- */
@@ -1818,13 +1833,53 @@ function openSay(st,then){
 function modal(html,bind){ [...NARR.seen].forEach(k=>{ if(k.startsWith('modal|')) NARR.seen.delete(k); }); $('modalRoot').innerHTML=`<div class="mask"><div class="modal"><button class="mvoice" id="mVoice"></button>${html}</div></div>`; $('mVoice').onclick=toggleVoice; renderVoiceBtn(); bind&&bind(); }
 function closeModal(){ $('modalRoot').innerHTML=''; }
 
+/* ---------- 練習站：接形成性檢核系統（八上 2-2），自主練習的成績回到四站紀錄 ---------- */
+const FA_BASE='https://ryansu2021.github.io/formative-check/';
+const PRAC={simp:{name:'化成最簡根式', lv:'簡', ex:'√48、3√8、哪一個已經是最簡', back:'沒化到最簡就停，回第 2 站「摺紙與切割」再切一次。'},
+            add:{name:'合併同類方根', lv:'併', ex:'√12＋√27、2√28−√7', back:'把 √2＋√3 算成 √5，回第 4 站「五巧拼板」看哪些邊能接在一起。'}};
+const PMIS={RO01:'根號內的數相加',RO02:'同類方根相加併根號',RO03:'沒化到最簡就停',RO04:'沒化簡就判斷不同類',RO05:'不同類方根硬合併',RO08:'根號內的數相減',RO10:'提出的數連著寫',RO11:'平方因數整個提出',RO14:'係數相乘變相加',RO17:'係數直接乘進根號',RO22:'提出後根號內沒除掉',RO23:'拆成兩數相加再開方',RO24:'係數沒乘上提出的數',RO25:'有係數就以為是最簡',RO26:'沒看出完全平方數'};
+function pracUrl(k){ return FA_BASE+'practice.html?unit='+encodeURIComponent('八上2-2')+'&rad4='+k+'&r4u='+encodeURIComponent(ukey(G.user)); }
+function pracLine(k){ const r=(G.prac||{})[k]; return r&&r.cnt?`最近 ${r.last.ok}/${r.last.n}・最佳 ${r.best.ok}/${r.best.n}・練了 ${r.cnt} 次`:'還沒練習'; }
+function openPrac(){
+  const local=location.protocol==='file:';
+  const note=local?'<p class="pnote">⚠ 這是桌面檔案版：練習成績不會回到這裡。要讓老師在看板看到，請用線上版網址開啟。</p>'
+    :(!G.user?'<p class="pnote">還沒登入班級座號：成績只記在這台裝置，老師的看板看不到。</p>':'<p class="pnote">交卷後成績會自動回到這裡，老師的看板也看得到。</p>');
+  modal(`<div class="k">練習站・八上 2-2 根式的運算</div><h2>把四站學到的練熟</h2>
+    <div class="pcards">${Object.entries(PRAC).map(([k,c])=>`<div class="pcard"><b>${c.name}</b><small>例：${esc(c.ex)}</small><span class="pst">${pracLine(k)}</span>
+      <button class="btn rust" data-pk="${k}">學生：自主練習 ↗</button><button class="btn alt" data-pt="${k}">老師：開課堂場次 ↗</button><small class="pback">答錯時：${esc(c.back)}</small></div>`).join('')}</div>
+    ${note}<div class="acts"><button class="btn" id="pX">回到學習地圖</button></div>`,()=>{
+    document.querySelectorAll('.modal [data-pk]').forEach(b=>b.onclick=()=>{ RT.log({st:'練',lv:PRAC[b.dataset.pk].lv,type:'pracGo',ok:'',detail:'開啟自主練習'}); window.open(pracUrl(b.dataset.pk),'_blank'); });
+    document.querySelectorAll('.modal [data-pt]').forEach(b=>b.onclick=()=>window.open(FA_BASE+'route-a.html?role=teacher&unit='+encodeURIComponent('八上2-2'),'_blank'));
+    $('pX').onclick=()=>{ closeModal(); if(view!=='map') show('map'); };
+  });
+}
+function pullPrac(){
+  let q; try{ q=JSON.parse(localStorage.getItem('rad4-prac-out')||'[]'); }catch(e){ q=[]; }
+  if(!Array.isArray(q)||!q.length) return;
+  const me=ukey(G.user), seen=new Set(G.pracSeen||[]), keep=[]; let got=0;
+  q.forEach(e=>{ if(!e||!PRAC[e.k]||e.u!==me){ keep.push(e); return; } if(seen.has(e.id)) return;
+    seen.add(e.id); got++;
+    const n=+e.n||0, ok=+e.ok||0, mis=(e.mis||[]).filter(x=>/^[A-Z]{1,3}\d{1,3}$/.test(x)), cnt={}; mis.forEach(m=>cnt[m]=(cnt[m]||0)+1);
+    const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+    const r=G.prac[e.k]||(G.prac[e.k]={cnt:0,best:{ok:0,n:0},last:null});
+    r.cnt++; r.last={ok,n,t:e.t}; if(!r.best.n||ok/n>r.best.ok/r.best.n) r.best={ok,n};
+    RT.log({st:'練',lv:PRAC[e.k].lv,type:'prac',ok:n&&ok===n?1:0,mis:top?top[0]:'',detail:`${ok}/${n}｜第${e.try||1}回｜${mis.join(',')}`});
+  });
+  G.pracSeen=[...seen].slice(-100);
+  try{ localStorage.setItem('rad4-prac-out',JSON.stringify(keep)); }catch(e){}
+  if(got){ save(); if(view==='map') renderMap(); showToast(`練習站的成績已記錄（${got} 筆）。`,[{t:'看練習站',f:()=>{hideToast();openPrac();}},{t:'好',c:'alt',f:hideToast}]); }
+}
+addEventListener('storage',e=>{ if(e.key==='rad4-prac-out') pullPrac(); });
+addEventListener('focus',pullPrac);
+addEventListener('message',e=>{ if(e.origin===location.origin && e.data && e.data.type==='rad4-prac') setTimeout(pullPrac,50); });
+
 /* ---------- 登入／換人：每個人的進度分開存 ---------- */
 function switchUser(u){
   save();
   G=loadG(ukey(u)); G.user=u; G.seen=true;
   hideToast(); retCtx=null; if(teacher) teacherLogout(true);
   closeFrames(); W={i:0,s:null,tried:{}}; F={i:0,tries:0,first:[],shown:false,fb:''};
-  save(); show('map');
+  save(); show('map'); pullPrac();
 }
 function loginModal(step){
   if(step!=='form'){
@@ -1921,13 +1976,17 @@ function aggregate(evs){
     if(!e.seat && e.seat!==0) return;
     if(DASH.cls && String(e.cls)!==DASH.cls) return;
     const key=e.cls+'-'+e.seat;
-    const s=stu[key]||(stu[key]={cls:String(e.cls),seat:+e.seat||e.seat,name:e.name||'',ok:0,bad:0,hint:0,demo:0,mis:{},last:0,pos:'',kind:{},br:{},changed:0,final:null});
+    const s=stu[key]||(stu[key]={cls:String(e.cls),seat:+e.seat||e.seat,name:e.name||'',ok:0,bad:0,hint:0,demo:0,mis:{},last:0,pos:'',kind:{},br:{},changed:0,final:null,prac:{},pmis:{}});
     const lv=String(e.lv||''), st=SHORT2ST[lv[0]], t=+e.t;
-    if(t>s.last){ s.last=t; s.pos= st?`${SMAP[st].name} 第 ${lv.slice(1)} 關${e.type==='done'?' 完成':''}`:({橋:'過橋題',終:'最後挑戰',暖:'暖身'}[lv[0]]||'—'); }
+    if(t>s.last){ s.last=t; s.pos= st?`${SMAP[st].name} 第 ${lv.slice(1)} 關${e.type==='done'?' 完成':''}`:({橋:'過橋題',終:'最後挑戰',暖:'暖身',練:'練習站'}[lv[0]]||'—'); }
     if(e.name) s.name=e.name;
     if(e.type==='answer'){ if(String(e.ok)==='1') s.ok++; else if(String(e.ok)==='0') s.bad++; }
     if(e.type==='hint') s.hint++;
     if(e.type==='demo'||e.type==='solve') s.demo++;
+    if(lv[0]==='練'){ if(e.type==='prac'){ const k=lv[1]==='簡'?'simp':'add', m=String(e.detail||'').match(/^(\d+)\/(\d+)/), r=s.prac[k]||(s.prac[k]={cnt:0,best:null,last:null,lt:0});
+        if(m){ const ok=+m[1], n=+m[2]; r.cnt++; if(t>=r.lt){ r.last={ok,n}; r.lt=t; } if(!r.best||ok/n>r.best.ok/r.best.n) r.best={ok,n}; }
+        (String(e.detail||'').split('｜')[2]||'').split(',').filter(Boolean).forEach(c=>s.pmis[c]=(s.pmis[c]||0)+1); }
+      return; }
     if(e.mis && e.mis[0]!=='E' && e.mis[0]!=='F') s.mis[e.mis]=(s.mis[e.mis]||0)+1;
     if(e.type==='done' && st){ const k=['demo','assisted','independent'].includes(e.detail)?e.detail:(String(e.ok)==='1'?'independent':'demo');
       const id=st+lv.slice(1); if(!(id in s.kind) || rank[k]>rank[s.kind[id]]) s.kind[id]=k; }
@@ -1965,6 +2024,7 @@ function renderDash(){
   $('dOut').onclick=()=>{ clearInterval(DASH.timer); teacherLogout(); };
   if(!DASH.events.length&&!DASH.loading&&!DASH.src) loadDash(); else renderDashBody();
 }
+function pracCell(r){ return r&&r.cnt?`最近 ${r.last.ok}/${r.last.n}・最佳 ${r.best.ok}/${r.best.n}・${r.cnt} 次`:'—'; }
 function renderDashBody(){
   const b=$('dBody'); if(!b) return;
   if(DASH.loading&&!DASH.events.length){ b.innerHTML='<div class="empty">讀取中…</div>'; return; }
@@ -1979,6 +2039,8 @@ function renderDashBody(){
     <div class="kpi"><small>平均完成關數（獨立＋協助）</small><div>${avgI.toFixed(1)} ＋ ${avgA.toFixed(1)}<span class="of"> / ${TOTAL}</span></div></div>
     <div class="kpi"><small>最常見迷思</small><div class="t">${topM?esc(MIS[topM[0]]||topM[0])+'（'+topM[1]+' 次）':'—'}</div></div></div>
   <div class="foot">資料來源：${esc(DASH.src)}｜粗紅框＋「需關注」= 答錯至少 3 次且答對率低於 60%；虛線框＋「久未作答」= 超過 3 分鐘沒有動作｜進度條：深色＝獨立完成，淺色＝提示或一鍵拼好後完成（示範不算）｜√72 寫成 3√8 這類等值中間步驟不算迷思</div>
+  ${(()=>{ const pm={}; list.forEach(s=>Object.entries(s.pmis).forEach(([k,v])=>pm[k]=(pm[k]||0)+v)); const top=Object.entries(pm).sort((a,b)=>b[1]-a[1]).slice(0,3); const np=list.filter(s=>Object.keys(s.prac).length).length;
+    return `<div class="foot">練習站（自主練習）：${np} 人練過${top.length?'｜常見錯誤：'+top.map(([k,v])=>esc(PMIS[k]||k)+' '+v+' 次').join('、'):''}｜逐題作答請到形成性檢核系統看</div>`; })()}
   <div class="scards" data-scroll-ok>`;
   if(!list.length) h+=`<div class="empty">還沒有學生作答紀錄。</div>`;
   list.forEach(s=>{ const ago=Math.round((Date.now()-s.last)/60000);
@@ -1989,13 +2051,14 @@ function renderDashBody(){
       <div>獨立 ${s.ind}｜協助 ${s.asst}｜示範 ${s.dem}</div>
       <div>✔${s.ok} ✘${s.bad} 💡${s.hint}｜過橋 ${['b1','b2','b3','b4'].map(b=>B_ICON[s.br[b]||0]).join('')}${s.changed?`（修正想法 ${s.changed}）`:''}</div>
       <div>最後挑戰：${s.final==null?'—':s.final+' / 5'}</div>
+      <div>練習・最簡：${pracCell(s.prac.simp)}</div><div>練習・合併：${pracCell(s.prac.add)}</div>
       <div class="mis">迷思：${esc(s.topMis)}</div><div style="color:#64748B">最後活動：${ago<1?'剛剛':ago+' 分鐘前'}</div></div>`; });
   b.innerHTML=h+'</div>';
 }
 function exportCSV(){
   const list=aggregate(DASH.events);
-  const rows=[['班級','座號','姓名','獨立完成','協助完成','觀看示範','積木(獨立)','切割(獨立)','拼正方形(獨立)','五巧(獨立)','答對','答錯','提示','過橋題(b1-b4)','修正想法次數','最後挑戰','答對率','最常見迷思','目前位置','最後活動']];
-  list.forEach(s=>rows.push([s.cls,s.seat,s.name,s.ind,s.asst,s.dem,s.byst.blk.i,s.byst.cut.i,s.byst.sq.i,s.byst.pen.i,s.ok,s.bad,s.hint,['b1','b2','b3','b4'].map(b=>B_TXT[s.br[b]||0]).join('/'),s.changed,s.final==null?'':s.final+'/5',s.acc===null?'':Math.round(s.acc*100)+'%',s.topMis,s.pos,new Date(s.last).toLocaleString()]));
+  const rows=[['班級','座號','姓名','獨立完成','協助完成','觀看示範','積木(獨立)','切割(獨立)','拼正方形(獨立)','五巧(獨立)','答對','答錯','提示','過橋題(b1-b4)','修正想法次數','最後挑戰','練習・最簡根式','練習・合併同類','答對率','最常見迷思','目前位置','最後活動']];
+  list.forEach(s=>rows.push([s.cls,s.seat,s.name,s.ind,s.asst,s.dem,s.byst.blk.i,s.byst.cut.i,s.byst.sq.i,s.byst.pen.i,s.ok,s.bad,s.hint,['b1','b2','b3','b4'].map(b=>B_TXT[s.br[b]||0]).join('/'),s.changed,s.final==null?'':s.final+'/5',pracCell(s.prac.simp).replace('—',''),pracCell(s.prac.add).replace('—',''),s.acc===null?'':Math.round(s.acc*100)+'%',s.topMis,s.pos,new Date(s.last).toLocaleString()]));
   rows.push([]); rows.push(['時間','班級','座號','姓名','關卡','步驟','類型','對錯','迷思','內容']);
   DASH.events.forEach(e=>rows.push([new Date(+e.t).toLocaleString(),e.cls,e.seat,e.name,e.lv,e.step,e.type,e.ok,e.mis?(MIS[e.mis]||e.mis):'',e.detail]));
   const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
@@ -2019,6 +2082,8 @@ function demoEvents(){
       ev.push({t:t+1,cls:'801',seat:i+1,name:nm,lv:'橋b'+b,step:'',type:'verify',ok:'',mis:'',detail:''});
       if((i+b)%5) ev.push({t:t+2,cls:'801',seat:i+1,name:nm,lv:'橋b'+b,step:'',type:'explain',ok:1,mis:'',detail:`改變想法:${(i+b)%3?'否':'是'}`}); }
     if(reach>=18) ev.push({t:t+3,cls:'801',seat:i+1,name:nm,lv:'終',step:'',type:'done',ok:1,mis:'',detail:[1,1,(i%3)?1:0,1,(i%2)?1:0].join('')});
+    if(reach>=12){ const pc=['RO03','RO11','RO22','RO23','RO24']; const ok1=5+(i%6); ev.push({t:t+4,cls:'801',seat:i+1,name:nm,lv:'練簡',step:'',type:'prac',ok:ok1===10?1:0,mis:pc[i%5],detail:`${ok1}/10｜第1回｜${pc[i%5]},${pc[(i+2)%5]}`});
+      if(i%2) ev.push({t:t+5,cls:'801',seat:i+1,name:nm,lv:'練併',step:'',type:'prac',ok:0,mis:'RO01',detail:`${4+(i%5)}/10｜第1回｜RO01,RO04`}); }
     const last=ev[ev.length-1].t, shift=(i%7===3?now-6*60000:now-(i%5)*20000)-last;
     for(let j=ev.length-1;j>=0&&ev[j].seat===i+1;j--) ev[j].t+=shift;
   });
@@ -2071,6 +2136,7 @@ $('rotOk').onclick=()=>{ sessionStorage.setItem('rad4_portrait_ok','1'); fit(); 
 fit(); renderTop(); show('map');
 function autoDiag(){ if(window.__diagShown||teacher||G.user||view!=='map'||doneCount()>0) return; window.__diagShown=true; openDiag(); }
 if(!G.seen) loginModal(); else autoDiag();
+setTimeout(pullPrac,600);
 flush();
 
 </script>
