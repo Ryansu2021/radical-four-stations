@@ -409,6 +409,8 @@ input,textarea{font-family:inherit;color:var(--ink)}
 .modal .pcard small{font-size:15px;color:var(--ink3);font-weight:700;line-height:1.5}
 .modal .pcard .pst{font-size:16px;font-weight:800;color:var(--teal)}
 .modal .pcard .btn{min-height:52px;font-size:18px}
+.modal .pclr p{font-size:16px;line-height:1.6;background:#fbefe9;border:1.5px solid var(--rust);border-radius:10px;padding:10px 14px;margin:6px 0}
+.modal .pclr .btn{min-height:46px;font-size:17px;margin-right:8px}
 .modal .pnote{font-size:16px;font-weight:700;color:var(--ink2);margin-top:6px}
 .tfinal b{background:linear-gradient(135deg,#F59E0B,#E11D48);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tfinal.hi{background:linear-gradient(100deg,#4F46E5,#0E7490);color:#fff;border-color:transparent}
@@ -1847,7 +1849,13 @@ function openPrac(){
   modal(`<div class="k">練習站・八上 2-2 根式的運算</div><h2>把四站學到的練熟</h2>
     <div class="pcards">${Object.entries(PRAC).map(([k,c])=>`<div class="pcard"><b>${c.name}</b><small>例：${esc(c.ex)}</small><span class="pst">${pracLine(k)}</span>
       <button class="btn rust" data-pk="${k}">學生：自主練習 ↗</button><button class="btn alt" data-pt="${k}">老師：開課堂場次 ↗</button><small class="pback">答錯時：${esc(c.back)}</small></div>`).join('')}</div>
-    ${note}<div class="acts"><button class="btn" id="pX">回到學習地圖</button></div>`,()=>{
+    ${note}<div class="pclr" id="pClrBox"></div><div class="acts"><button class="btn alt" id="pClr">清除練習紀錄</button><button class="btn" id="pX">回到學習地圖</button></div>`,()=>{
+    $('pClr').onclick=()=>{ $('pClrBox').innerHTML=`<p><b>確定要清除「${esc(G.user?G.user.cls+' 班 '+G.user.seat+' 號':'這台裝置（未登入）')}」的練習紀錄嗎？</b><br>只清除這台裝置上的練習站成績（最近、最佳、次數），四站的關卡進度不受影響；已經送到老師看板的紀錄不會刪除。</p><button class="btn rust" id="pClrY">確定清除</button><button class="btn alt" id="pClrN">取消</button>`;
+      $('pClrN').onclick=()=>{ $('pClrBox').innerHTML=''; };
+      $('pClrY').onclick=()=>{ const me=ukey(G.user);
+        try{ const q=JSON.parse(localStorage.getItem('rad4-prac-out')||'[]'); if(Array.isArray(q)){ q.forEach(e=>{ if(e&&e.u===me&&e.id) (G.pracSeen=G.pracSeen||[]).push(e.id); }); localStorage.setItem('rad4-prac-out',JSON.stringify(q.filter(e=>!e||e.u!==me))); } }catch(e){}
+        G.prac={}; G.pracSeen=(G.pracSeen||[]).slice(-100); save(); RT.log({st:'練',lv:'',type:'pracClear',ok:'',detail:'學生清除這台裝置的練習紀錄'});
+        if(view==='map') renderMap(); openPrac(); showToast('練習紀錄已清除。',[{t:'好',f:hideToast}]); }; };
     document.querySelectorAll('.modal [data-pk]').forEach(b=>b.onclick=()=>{ RT.log({st:'練',lv:PRAC[b.dataset.pk].lv,type:'pracGo',ok:'',detail:'開啟自主練習'}); window.open(pracUrl(b.dataset.pk),'_blank'); });
     document.querySelectorAll('.modal [data-pt]').forEach(b=>b.onclick=()=>window.open(FA_BASE+'route-a.html?role=teacher&unit='+encodeURIComponent('八上2-2'),'_blank'));
     $('pX').onclick=()=>{ closeModal(); if(view!=='map') show('map'); };
