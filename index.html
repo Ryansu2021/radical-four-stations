@@ -1971,10 +1971,12 @@ function sayable(t){
     .replace(/×/g,' 乘 ').replace(/≈/g,' 約等於 ').replace(/=/g,' 等於 ').replace(/</g,' 小於 ').replace(/>/g,' 大於 ').replace(/＋|\+/g,' 加 ')
     .replace(/[▶★✔✕↩←→▾🔊🎤🖌☑✎⌨📈◐]/g,' ').replace(/\s+/g,' ').trim().slice(0,400);
 }
+function pickVoice(){ const vs=speechSynthesis.getVoices(), f=re=>vs.find(v=>re.test(v.name));
+  return f(/HsiaoChen|曉臻/i)||vs.find(v=>/zh[-_]TW/i.test(v.lang)&&/Natural|Online/i.test(v.name))||vs.find(v=>/zh[-_]TW/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null; }
 function narrSpeak(t){
   NARR.last=t; if(!voiceOn()||!t) return;
   try{ const s=window.speechSynthesis; s.cancel(); const u=new SpeechSynthesisUtterance(sayable(t)); u.lang='zh-TW'; u.rate=.95;
-    const v=s.getVoices().find(x=>/zh[-_]TW/i.test(x.lang))||s.getVoices().find(x=>/^zh/i.test(x.lang)); if(v) u.voice=v; s.speak(u); }catch(e){}
+    const v=pickVoice(); if(v){ u.voice=v; u.lang=v.lang; } s.speak(u); }catch(e){}
 }
 function visible(el){ if(!el.getClientRects().length) return false; if(el.closest('.hidden,[aria-hidden="true"],.done-line,.done1,.s4done,.fold,button,svg')) return false; const cs=el.ownerDocument.defaultView.getComputedStyle(el); return cs.visibility!=='hidden'&&cs.display!=='none'; }
 function narrCollect(doc,sel,key){
