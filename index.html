@@ -535,6 +535,12 @@ input,textarea{font-family:inherit;color:var(--ink)}
 .dg .dgopts{width:100%;grid-template-columns:repeat(3,1fr)}
 .aurora.phone .dg .dgopts{grid-template-columns:1fr 1fr}
 .aurora.phone .dg .dgpic{width:150px}
+.modal{position:relative}
+.modal > .mvoice{zoom:1;position:absolute;top:16px;right:20px;border:2px solid #9fd3c7;background:var(--teal-soft);color:var(--teal);border-radius:99px;padding:8px 16px;font-size:20px;font-weight:900;z-index:3}
+.modal > .mvoice:not(.on){border-color:var(--line);background:#fff;color:var(--ink2)}
+.spk{width:auto!important;padding:0 12px;font-size:15px!important;font-weight:800}
+.aurora.phone .modal > .mvoice{font-size:13px;padding:4px 10px;position:static;display:block;margin:0 0 6px auto}
+.spk{white-space:nowrap;flex:0 0 auto}
 </style>
 <script>
 /* 根號：把文字裡的 √8、√(k²×a) 換成「勾＋上橫線一筆連成」的根號。
@@ -1329,14 +1335,14 @@ function openDiag(){
   const kick=n=>`<div class="k">找起點・第 ${n} 題（最多 3 題，不計分）</div>`;
   const pick=(n,q,say,opts,pic,on)=>{
     const ord=shuffle(opts.slice(0,-1)).concat([opts[opts.length-1]]);
-    modal(`<div class="sayw dg">${kick(n)}${n===1?'<p class="sub dgintro">我們會先利用幾個題目，來幫你找到最適合的起點。</p>':''}<h2>${radHtml(esc(q))} <button class="spk" id="dgSpk" title="朗讀">🔊</button></h2>
+    modal(`<div class="sayw dg">${kick(n)}${n===1?'<p class="sub dgintro">我們會先利用幾個題目，來幫你找到最適合的起點。</p>':''}<h2>${radHtml(esc(q))} <button class="spk" id="dgSpk" title="再聽一次">🔁 再聽</button></h2>
       <div class="dgrow">${pic?`<div class="dgpic">${pic}</div>`:''}<div class="dgopts">${ord.map(([k,t])=>`<button class="opt dgo" data-k="${k}">${radHtml(esc(t))}</button>`).join('')}</div></div>
       <p class="sub">${n===1?'選你心裡想的答案就好，不計分。':'再看一題。'}</p>
       <div class="acts"><button class="btn alt" id="dgX">跳過找起點，我自己選</button></div></div>`,()=>{
       $('dgX').onclick=closeModal; $('dgSpk').onclick=()=>speak(say);
       document.querySelectorAll('.dgo').forEach(b=>b.onclick=()=>{ ans.push(`Q${n}:${b.textContent}`); on(b.dataset.k); }); }); };
   const fill=(n,q,say,tip,two,on)=>{
-    modal(`<div class="sayw dg">${kick(n)}<h2>${radHtml(esc(q))} <button class="spk" id="dgSpk" title="朗讀">🔊</button></h2><p class="sub">${esc(tip)}</p>
+    modal(`<div class="sayw dg">${kick(n)}<h2>${radHtml(esc(q))} <button class="spk" id="dgSpk" title="再聽一次">🔁 再聽</button></h2><p class="sub">${esc(tip)}</p>
       <div class="dgin">${two?'<input class="sf" id="dA" inputmode="numeric" aria-label="根號外"><span class="R"><input class="sf" id="dB" inputmode="numeric" aria-label="根號內"></span>':'<input class="sf" id="dA" inputmode="decimal" aria-label="答案">'}</div>
       <div class="err" id="dErr"></div><div class="acts"><button class="btn alt" id="dNo">我不確定</button><button class="btn" id="dOk">確定</button></div></div>`,()=>{
       $('dgSpk').onclick=()=>speak(say);
@@ -1661,7 +1667,7 @@ function drawTemplate(cx,st,W,H){
 }
 function openSay(st,then){
   const D=SAY2[st], S0=SAY[st], s=SMAP[st];
-  const head=`<div class="k">第 ${s.no} 站・${esc(s.name)}</div><h2>我會說明 <button class="spk" id="sSpk" title="朗讀題目">🔊</button></h2><div class="q">${radHtml(esc(D.q))}</div>`;
+  const head=`<div class="k">第 ${s.no} 站・${esc(s.name)}</div><h2>我會說明 <button class="spk" id="sSpk" title="再聽一次">🔁 再聽</button></h2><div class="q">${radHtml(esc(D.q))}</div>`;
   const back='<button class="lnk sback" id="sBack">← 換一種方式</button>';
   const bindHead=()=>{ $('sSpk').onclick=()=>speak(D.q); if($('sBack')) $('sBack').onclick=()=>{ stopRec(); menu(); }; };
   const finish=rec=>{ stopRec(); G.say[st]=Object.assign({t:Date.now()},rec); save();
@@ -1756,7 +1762,7 @@ function openSay(st,then){
 }
 
 /* ---------- 彈窗 ---------- */
-function modal(html,bind){ [...NARR.seen].forEach(k=>{ if(k.startsWith('modal|')) NARR.seen.delete(k); }); $('modalRoot').innerHTML=`<div class="mask"><div class="modal">${html}</div></div>`; bind&&bind(); }
+function modal(html,bind){ [...NARR.seen].forEach(k=>{ if(k.startsWith('modal|')) NARR.seen.delete(k); }); $('modalRoot').innerHTML=`<div class="mask"><div class="modal"><button class="mvoice" id="mVoice"></button>${html}</div></div>`; $('mVoice').onclick=toggleVoice; renderVoiceBtn(); bind&&bind(); }
 function closeModal(){ $('modalRoot').innerHTML=''; }
 
 /* ---------- 登入／換人：每個人的進度分開存 ---------- */
@@ -1971,7 +1977,7 @@ const NARR={seen:new Set(), last:'', timers:new WeakMap()};
 const MODAL_SEL='.modal h2, .modal .q, .modal .sub, .modal .err, #toast:not(.hidden) p';
 const SHELL_SEL='#toast:not(.hidden) p, #vWarm:not(.hidden) .title, #vWarm:not(.hidden) .lead, #vWarm:not(.hidden) .wfb, #vFinal:not(.hidden) .fq, #vFinal:not(.hidden) .ffb, #vFinal:not(.hidden) .lead, #vMap:not(.hidden) .ht, #vMap:not(.hidden) .hgoal, #vMap:not(.hidden) .hd-name, #vMap:not(.hidden) .hd-q';
 const ST_SEL='h1, h2, h3, .q, .big-h, .speech, .s4lead, .fb';
-function voiceOn(){ return A11Y.voice!==false; }
+function voiceOn(){ return A11Y.voice2!==false; }
 function sayable(t){
   return String(t).replace(/\s+/g,' ').replace(/(\d*)\s*√\s*(\d+)/g,(m,a,b)=>(a?a+' ':'')+'根號 '+b)
     .replace(/×/g,' 乘 ').replace(/≈/g,' 約等於 ').replace(/=/g,' 等於 ').replace(/</g,' 小於 ').replace(/>/g,' 大於 ').replace(/＋|\+/g,' 加 ')
@@ -1986,7 +1992,7 @@ function narrSpeak(t){
 }
 function visible(el){ if(!el.getClientRects().length) return false; if(el.closest('.hidden,[aria-hidden="true"],.done-line,.done1,.s4done,.fold,button,svg')) return false; const cs=el.ownerDocument.defaultView.getComputedStyle(el); return cs.visibility!=='hidden'&&cs.display!=='none'; }
 function narrCollect(doc,sel,key){
-  const out=[]; doc.querySelectorAll(sel).forEach(el=>{ if(!visible(el)) return; if(out.some(o=>o.el.contains(el))) return; const t=el.textContent.replace(/\s+/g,' ').trim(); if(!t) return; const k=key+'|'+t; if(NARR.seen.has(k)) return; NARR.seen.add(k); out.push({el,t}); });
+  const out=[]; doc.querySelectorAll(sel).forEach(el=>{ if(!visible(el)) return; if(out.some(o=>o.el.contains(el))) return; const c=el.cloneNode(true); c.querySelectorAll('button').forEach(b=>b.remove()); const t=c.textContent.replace(/\s+/g,' ').trim(); if(!t) return; const k=key+'|'+t; if(NARR.seen.has(k)) return; NARR.seen.add(k); out.push({el,t}); });
   return out.map(o=>o.t).join('。 ');
 }
 function narrRun(doc,sel,key){ if(key==='shell'&&$('modalRoot').innerHTML){ sel=MODAL_SEL; key='modal'; } const t=narrCollect(doc,sel,key); if(t) narrSpeak(t); }
@@ -1996,11 +2002,12 @@ function narrWatch(doc,sel,key,active){
   run();
 }
 function narrReset(){ NARR.seen.clear(); try{ speechSynthesis.cancel(); }catch(e){} }
-function renderVoiceBtn(){ const b=$('tVoice'); if(!b) return; b.textContent=voiceOn()?'🔊 旁白：開':'🔇 旁白：關'; b.classList.toggle('on',voiceOn()); }
+function renderVoiceBtn(){ ['tVoice','mVoice'].forEach(id=>{ const b=$(id); if(!b) return; b.textContent=voiceOn()?'🔊 旁白：開（按一下關閉）':'🔇 旁白：關（按一下開啟）'; b.classList.toggle('on',voiceOn()); }); const t=$('tVoice'); if(t) t.textContent=voiceOn()?'🔊 旁白：開':'🔇 旁白：關'; }
+function toggleVoice(){ A11Y.voice2=!voiceOn(); a11ySave(); renderVoiceBtn(); if(voiceOn()){ NARR.seen.clear(); narrRun(document,SHELL_SEL,'shell'); const f=frames[view]; if(f&&f.contentDocument&&!$('modalRoot').innerHTML) narrRun(f.contentDocument,ST_SEL,view); } else { try{ speechSynthesis.cancel(); }catch(e){} } }
 function initNarr(){
   renderVoiceBtn();
-  $('tVoice').onclick=()=>{ A11Y.voice=!voiceOn(); a11ySave(); renderVoiceBtn(); if(voiceOn()){ NARR.seen.clear(); narrRun(document,SHELL_SEL,'shell'); const f=frames[view]; if(f&&f.contentDocument) narrRun(f.contentDocument,ST_SEL,view); if(!NARR.last) narrSpeak('旁白已開啟。'); } else { try{ speechSynthesis.cancel(); }catch(e){} } };
-  $('tAgain').onclick=()=>{ if(!voiceOn()){ A11Y.voice=true; a11ySave(); renderVoiceBtn(); } NARR.seen.clear(); const f=frames[view]; const md=!!$('modalRoot').innerHTML; const t=[narrCollect(document,md?MODAL_SEL:SHELL_SEL,md?'modal':'shell'), f&&f.contentDocument?narrCollect(f.contentDocument,ST_SEL,view):''].filter(Boolean).join('。 '); narrSpeak(t||NARR.last); };
+  $('tVoice').onclick=toggleVoice;
+  $('tAgain').onclick=()=>{ if(!voiceOn()){ A11Y.voice2=true; a11ySave(); renderVoiceBtn(); } NARR.seen.clear(); const f=frames[view]; const md=!!$('modalRoot').innerHTML; const t=[narrCollect(document,md?MODAL_SEL:SHELL_SEL,md?'modal':'shell'), f&&f.contentDocument?narrCollect(f.contentDocument,ST_SEL,view):''].filter(Boolean).join('。 '); narrSpeak(t||NARR.last); };
   narrWatch(document,SHELL_SEL,'shell',()=>true);
   try{ speechSynthesis.getVoices(); }catch(e){}
 }
