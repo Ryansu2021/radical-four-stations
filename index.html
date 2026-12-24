@@ -522,6 +522,13 @@ input,textarea{font-family:inherit;color:var(--ink)}
 .aurora.phone .twarm i{font-size:11px}
 .wskip{position:absolute;top:30px;right:40px;z-index:2;border:2px solid var(--teal);background:#fff;color:var(--teal);border-radius:99px;padding:8px 18px;font-size:17px;font-weight:900}
 .wskip:hover{background:var(--teal-soft)}
+#tools button.voice.on{background:var(--teal-soft);color:var(--teal);border-color:#9fd3c7}
+.aurora.phone #tFull{display:none}
+.aurora.phone #tools button{padding-left:8px;padding-right:8px}
+.aurora.phone .dgrow{flex-direction:column;gap:10px}
+.aurora.phone .dgpic{width:150px}
+.aurora.phone .dgopts{width:100%}
+.aurora.phone .dgo{font-size:20px!important;min-height:50px!important}
 </style>
 <script>
 /* 根號：把文字裡的 √8、√(k²×a) 換成「勾＋上橫線一筆連成」的根號。
@@ -724,6 +731,9 @@ input,textarea{font-family:inherit;color:var(--ink)}
     <span class="sep"></span>
     <button id="tWho">登入</button>
     <button id="tTeacher">教師</button>
+    <span class="sep"></span>
+    <button id="tVoice" class="voice">🔊 旁白：開</button>
+    <button id="tAgain" aria-label="再聽一次">🔁 再聽</button>
     <button id="tFull">⛶ 滿版</button>
   </div>
   <div id="toast" class="hidden"></div>
@@ -986,11 +996,12 @@ function frameOf(st){
   if(frames[st]) return frames[st];
   const f=document.createElement('iframe'); f.className='frame'; f.title=SMAP[st].name;
   f.srcdoc = ST_SRC[st]; $('vFrames').appendChild(f); frames[st]=f;
+  f.addEventListener('load',()=>{ try{ narrWatch(f.contentDocument,ST_SEL,st,()=>view===st); }catch(e){} });
   if(teacher) f.addEventListener('load',()=>{ try{ f.contentWindow.__st.teacher&&f.contentWindow.__st.teacher(true); }catch(e){} },{once:true});
   return f;
 }
 function show(v){
-  if(v!==view) hideToast();
+  if(v!==view){ hideToast(); narrReset(); }
   if(v!=='map') setAurora(false);
   view=v;
   $('vMap').classList.toggle('hidden',v!=='map');
@@ -1412,12 +1423,13 @@ function renderWarm(){
   const A=WARM[W.i], s=W.s, two=A===2;
   if(two) return renderWarm2();
   const cell=46, n=6, ox=40, oy=30;
-  let g=`<svg viewBox="0 0 ${n*cell+80} ${n*cell+60}" class="wsvg">`;
+  let g=`<svg viewBox="0 0 ${n*cell+230} ${n*cell+90}" class="wsvg">`;
   for(let i=0;i<=n;i++){ g+=`<line x1="${ox+i*cell}" y1="${oy}" x2="${ox+i*cell}" y2="${oy+n*cell}" stroke="#e3e1da"/><line x1="${ox}" y1="${oy+i*cell}" x2="${ox+n*cell}" y2="${oy+i*cell}" stroke="#e3e1da"/>`; }
   if(s){ const sq=s*s, c= sq===A?'#127369':(sq<A?'#3d6fb0':'#b4532f');
     g+=`<rect x="${ox}" y="${oy+(n-s)*cell}" width="${s*cell}" height="${s*cell}" fill="${c}" fill-opacity=".18" stroke="${c}" stroke-width="4"/>`;
-    g+=`<text x="${ox+s*cell/2}" y="${oy+(n-s)*cell+s*cell/2+8}" text-anchor="middle" font-size="24" font-weight="900" fill="${c}">面積 ${sq}</text>`;
-    g+=`<text x="${ox+s*cell/2}" y="${oy+n*cell+30}" text-anchor="middle" font-size="20" font-weight="800" fill="${c}">邊長 ${s}</text>`; }
+    const tx=ox+s*cell, ty=oy+(n-s)*cell, lx=ox+n*cell+26, yb=oy+n*cell;
+    g+=`<circle cx="${tx}" cy="${ty}" r="5" fill="${c}"/><path d="M${tx} ${ty} L${lx-8} ${ty}" stroke="${c}" stroke-width="2.5" stroke-dasharray="4 4"/><path d="M${lx-16} ${ty-6} L${lx-8} ${ty} L${lx-16} ${ty+6}" fill="none" stroke="${c}" stroke-width="2.5"/><text x="${lx}" y="${ty+8}" font-size="24" font-weight="900" fill="${c}">面積 ${sq}</text>`;
+    g+=`<path d="M${ox} ${yb+10} v8 h${s*cell} v-8" fill="none" stroke="${c}" stroke-width="3"/><text x="${ox+s*cell/2}" y="${yb+48}" text-anchor="middle" font-size="22" font-weight="900" fill="${c}">邊長 ${s}</text>`; }
   g+='</svg>';
   let msg='';
   if(s){ const sq=s*s;
@@ -1426,7 +1438,7 @@ function renderWarm(){
   const ok = s && s*s===A;
   $('vWarm').innerHTML=`<div class="page l">${warmSkip()}<div class="kicker">暖身 ${W.i+1} / ${WARM.length}</div>
       <div class="title" style="font-size:44px">面積 ${A} 的正方形，邊長是多少？</div><div class="bar"></div>
-      <p class="lead">點下面的邊長，左下角會畫出那個大小的正方形。找找看哪個邊長剛好拼出面積 ${A}。</p>
+      <p class="lead">找找看哪個邊長剛好拼出面積 ${A}，請先點下面的邊長，左下角會畫出那個大小的正方形。看看是不是剛好面積 ${A}。</p>
       <div class="wbtns">${[1,2,3,4,5].map(v=>`<button class="wb ${s===v?'on':''}" data-v="${v}">邊長 ${v}</button>`).join('')}</div>
       ${msg}
       <div class="bigacts">${ok?`<button class="btn big" id="wNext">下一題 →</button>`:''}</div>
@@ -1738,7 +1750,7 @@ function openSay(st,then){
 }
 
 /* ---------- 彈窗 ---------- */
-function modal(html,bind){ $('modalRoot').innerHTML=`<div class="mask"><div class="modal">${html}</div></div>`; bind&&bind(); }
+function modal(html,bind){ [...NARR.seen].forEach(k=>{ if(k.startsWith('modal|')) NARR.seen.delete(k); }); $('modalRoot').innerHTML=`<div class="mask"><div class="modal">${html}</div></div>`; bind&&bind(); }
 function closeModal(){ $('modalRoot').innerHTML=''; }
 
 /* ---------- 登入／換人：每個人的進度分開存 ---------- */
@@ -1948,7 +1960,45 @@ function demoEvents(){
   return ev;
 }
 
+/* ---------- 旁白語音：每頁自動朗讀主要說明，可關閉 ---------- */
+const NARR={seen:new Set(), last:'', timers:new WeakMap()};
+const MODAL_SEL='.modal h2, .modal .q, .modal .sub, .modal .err, #toast:not(.hidden) p';
+const SHELL_SEL='#toast:not(.hidden) p, #vWarm:not(.hidden) .title, #vWarm:not(.hidden) .lead, #vWarm:not(.hidden) .wfb, #vFinal:not(.hidden) .fq, #vFinal:not(.hidden) .ffb, #vFinal:not(.hidden) .lead, #vMap:not(.hidden) .ht, #vMap:not(.hidden) .hgoal, #vMap:not(.hidden) .hd-name, #vMap:not(.hidden) .hd-q';
+const ST_SEL='h1, h2, h3, .q, .big-h, .speech, .s4lead, .fb';
+function voiceOn(){ return A11Y.voice!==false; }
+function sayable(t){
+  return String(t).replace(/\s+/g,' ').replace(/(\d*)\s*√\s*(\d+)/g,(m,a,b)=>(a?a+' ':'')+'根號 '+b)
+    .replace(/×/g,' 乘 ').replace(/≈/g,' 約等於 ').replace(/=/g,' 等於 ').replace(/</g,' 小於 ').replace(/>/g,' 大於 ').replace(/＋|\+/g,' 加 ')
+    .replace(/[▶★✔✕↩←→▾🔊🎤🖌☑✎⌨📈◐]/g,' ').replace(/\s+/g,' ').trim().slice(0,400);
+}
+function narrSpeak(t){
+  NARR.last=t; if(!voiceOn()||!t) return;
+  try{ const s=window.speechSynthesis; s.cancel(); const u=new SpeechSynthesisUtterance(sayable(t)); u.lang='zh-TW'; u.rate=.95;
+    const v=s.getVoices().find(x=>/zh[-_]TW/i.test(x.lang))||s.getVoices().find(x=>/^zh/i.test(x.lang)); if(v) u.voice=v; s.speak(u); }catch(e){}
+}
+function visible(el){ if(!el.getClientRects().length) return false; if(el.closest('.hidden,[aria-hidden="true"],.done-line,.done1,.s4done,.fold,button,svg')) return false; const cs=el.ownerDocument.defaultView.getComputedStyle(el); return cs.visibility!=='hidden'&&cs.display!=='none'; }
+function narrCollect(doc,sel,key){
+  const out=[]; doc.querySelectorAll(sel).forEach(el=>{ if(!visible(el)) return; if(out.some(o=>o.el.contains(el))) return; const t=el.textContent.replace(/\s+/g,' ').trim(); if(!t) return; const k=key+'|'+t; if(NARR.seen.has(k)) return; NARR.seen.add(k); out.push({el,t}); });
+  return out.map(o=>o.t).join('。 ');
+}
+function narrRun(doc,sel,key){ if(key==='shell'&&$('modalRoot').innerHTML){ sel=MODAL_SEL; key='modal'; } const t=narrCollect(doc,sel,key); if(t) narrSpeak(t); }
+function narrWatch(doc,sel,key,active){
+  const run=()=>{ clearTimeout(NARR.timers.get(doc)); NARR.timers.set(doc,setTimeout(()=>{ if(active()) narrRun(doc,sel,key); },550)); };
+  new MutationObserver(run).observe(doc.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','style']});
+  run();
+}
+function narrReset(){ NARR.seen.clear(); try{ speechSynthesis.cancel(); }catch(e){} }
+function renderVoiceBtn(){ const b=$('tVoice'); if(!b) return; b.textContent=voiceOn()?'🔊 旁白：開':'🔇 旁白：關'; b.classList.toggle('on',voiceOn()); }
+function initNarr(){
+  renderVoiceBtn();
+  $('tVoice').onclick=()=>{ A11Y.voice=!voiceOn(); a11ySave(); renderVoiceBtn(); if(voiceOn()){ NARR.seen.clear(); narrRun(document,SHELL_SEL,'shell'); const f=frames[view]; if(f&&f.contentDocument) narrRun(f.contentDocument,ST_SEL,view); if(!NARR.last) narrSpeak('旁白已開啟。'); } else { try{ speechSynthesis.cancel(); }catch(e){} } };
+  $('tAgain').onclick=()=>{ if(!voiceOn()){ A11Y.voice=true; a11ySave(); renderVoiceBtn(); } NARR.seen.clear(); const f=frames[view]; const md=!!$('modalRoot').innerHTML; const t=[narrCollect(document,md?MODAL_SEL:SHELL_SEL,md?'modal':'shell'), f&&f.contentDocument?narrCollect(f.contentDocument,ST_SEL,view):''].filter(Boolean).join('。 '); narrSpeak(t||NARR.last); };
+  narrWatch(document,SHELL_SEL,'shell',()=>true);
+  try{ speechSynthesis.getVoices(); }catch(e){}
+}
+
 /* ---------- 啟動 ---------- */
+initNarr();
 $('rotOk').onclick=()=>{ sessionStorage.setItem('rad4_portrait_ok','1'); fit(); };
 fit(); renderTop(); show('map');
 function autoDiag(){ if(window.__diagShown||teacher||G.user||view!=='map'||doneCount()>0) return; window.__diagShown=true; openDiag(); }
