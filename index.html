@@ -1839,7 +1839,7 @@ function closeModal(){ $('modalRoot').innerHTML=''; }
 const FA_BASE='https://ryansu2021.github.io/formative-check/';
 const PRAC={simp:{name:'化成最簡根式', lv:'簡', ex:'√48、3√8、哪一個已經是最簡', back:'沒化到最簡就停，回第 2 站「摺紙與切割」再切一次。'},
             add:{name:'合併同類方根', lv:'併', ex:'√12＋√27、2√28−√7', back:'把 √2＋√3 算成 √5，回第 4 站「五巧拼板」看哪些邊能接在一起。'}};
-const PMIS={RO01:'根號內的數相加',RO02:'同類方根相加併根號',RO03:'沒化到最簡就停',RO04:'沒化簡就判斷不同類',RO05:'不同類方根硬合併',RO08:'根號內的數相減',RO10:'提出的數連著寫',RO11:'平方因數整個提出',RO14:'係數相乘變相加',RO17:'係數直接乘進根號',RO22:'提出後根號內沒除掉',RO23:'拆成兩數相加再開方',RO24:'係數沒乘上提出的數',RO25:'有係數就以為是最簡',RO26:'沒看出完全平方數'};
+const PMIS={RO01:'根號內的數相加',RO02:'同類方根相加併根號',RO03:'沒化到最簡就停',RO04:'沒化簡就判斷不同類',RO05:'不同類方根硬合併',RO08:'根號內的數相減',RO10:'提出的數連著寫',RO11:'平方因數整個提出',RO14:'係數相乘變相加',RO17:'係數直接乘進根號',RO18:'分配律漏乘',RO22:'提出後根號內沒除掉',RO23:'拆成兩數相加再開方',RO24:'係數沒乘上提出的數',RO25:'有係數就以為是最簡',RO26:'沒看出完全平方數',RO27:'看到相同數字就當同類',RO28:'相減時連根號也消掉'};
 function pracUrl(k){ return FA_BASE+'practice.html?unit='+encodeURIComponent('八上2-2')+'&rad4='+k+'&r4u='+encodeURIComponent(ukey(G.user)); }
 function pracLine(k){ const r=(G.prac||{})[k]; return r&&r.cnt?`最近 ${r.last.ok}/${r.last.n}・最佳 ${r.best.ok}/${r.best.n}・練了 ${r.cnt} 次`:'還沒練習'; }
 function openPrac(){
